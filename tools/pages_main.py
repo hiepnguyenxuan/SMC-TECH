@@ -1,0 +1,573 @@
+"""Trang chủ, Giới thiệu (1.x), Dịch vụ (2.x), Ngành phục vụ (3.x)."""
+import engine as E
+from engine import (t, L, u, img, esc, btn, link_arrow, heading, section_head, section, page_hero,
+                    subnav, cta_band, tags, badges, note, check_list, spec_table, feature_grid, steps,
+                    faq, aside_cta, rfq_form_short, route, add_route, PHONE, PHONE_HREF, EMAIL, arrow)
+from content_data import SERVICES, INDUSTRIES, EQUIPMENT, PROJECTS, ARTICLES, CATS, NEWS_CATS
+
+SVC = {s["key"]: s for s in SERVICES}
+IND = {i["key"]: i for i in INDUSTRIES}
+PRJ = {p["key"]: p for p in PROJECTS}
+ART = {a["key"]: a for a in ARTICLES}
+
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def fmt_date(iso):
+    y, m, d = iso.split("-")
+    return t(f"{d}/{m}/{y}", f"{MONTHS[int(m) - 1]} {int(d)}, {y}")
+
+
+# ----------------------------------------------------------------- cards
+
+def service_card(s):
+    return f'''<article class="service-card">
+  <a href="{u(s["key"])}" class="service-card__img"><img src="{img(s["img"])}" alt="{esc(L(s["alt"]))}" loading="lazy"></a>
+  <div class="service-card__body">
+    <span class="service-card__num">{s["num"]}</span>
+    <h3 class="service-card__title"><a href="{u(s["key"])}">{s["name"]}</a></h3>
+    <p class="service-card__sub">{L(s["sub"])}</p>
+    <p class="service-card__desc">{L(s["desc"])}</p>
+    {tags(L(s["tags"]))}
+    {link_arrow(t("Xem chi tiết", "Learn more"), u(s["key"]))}
+  </div>
+</article>'''
+
+
+def industry_tile(i):
+    return f'''<a href="{u(i["key"])}" class="industry">
+  <img src="{img(i["img"])}" alt="" loading="lazy">
+  <div class="industry__body">
+    <h3>{L(i["name"])}</h3>
+    <p>{L(i["desc"])}</p>
+    <span class="link-arrow link-arrow--light">{arrow(t("Tìm hiểu thêm", "Explore"))}</span>
+  </div>
+</a>'''
+
+
+def project_card(p):
+    return f'''<a href="{u(p["key"])}" class="article" data-cat="{p["cat"]}">
+  <div class="article__img"><img src="{img(p["img"])}" alt="{esc(L(p["title"]))}" loading="lazy"></div>
+  {badges([L(CATS[p["cat"]]), p["badge2"]])}
+  <h3 class="article__title">{L(p["title"])}</h3>
+  <p class="article__excerpt">{L(p["excerpt"])}</p>
+  <span class="link-arrow">{arrow(t("Xem dự án", "View project"))}</span>
+</a>'''
+
+
+def article_card(a):
+    return f'''<a href="{u(a["key"])}" class="article" data-cat="{a["cat"]}">
+  <div class="article__img"><img src="{img(a["img"])}" alt="" loading="lazy"></div>
+  <p class="article__meta"><span class="article__cat">{L(NEWS_CATS[a["cat"]])}</span><time datetime="{a["date"]}">·&nbsp; {fmt_date(a["date"])}</time></p>
+  <h3 class="article__title">{L(a["title"])}</h3>
+  <p class="article__excerpt">{L(a["excerpt"])}</p>
+</a>'''
+
+
+def equip_rows(keys, dark=True):
+    rows = []
+    for k in keys:
+        name, model, qty, _ = EQUIPMENT[k]
+        rows.append(f'<li><span class="equip__name">{L(name)}</span><span class="equip__model">{L(model)}</span>'
+                    f'<span class="equip__qty">{qty}</span></li>')
+    cls = "equip" if dark else "equip equip--light"
+    return f'<ul class="{cls}">' + "".join(rows) + "</ul>"
+
+
+def stats_band(dark=True):
+    items = [("2018", t("Năm thành lập", "Founded")),
+             ("100+", t("Kỹ sư &amp; công nhân", "Engineers &amp; technicians")),
+             (t("1–3 ngày", "1–3 days"), t("Lead time gia công", "Production lead time")),
+             (t("8.000 m²", "8,000 m²"), t("Diện tích nhà xưởng", "Factory floor area")),
+             ("ISO 9001", t("Hệ thống QMS 2015", "Quality management 2015")),
+             ("100%", t("Xử lý bề mặt nội bộ", "In-house finishing"))]
+    inner = "".join(f'<div class="stat"><strong>{a}</strong><span>{b}</span></div>' for a, b in items)
+    return f'<div class="container stats">{inner}</div>'
+
+
+def process_steps():
+    return steps([
+        (t("Tiếp nhận &amp; DFM", "Drawing review &amp; DFM"), t("Review bản vẽ, tư vấn tối ưu thiết kế cho sản xuất.", "Drawing review and design-for-manufacturing advice.")),
+        (t("Cắt &amp; đột", "Cutting &amp; punching"), t("Laser fiber Bystronic, đột CNC Amada VIPROS.", "Bystronic fiber laser, Amada VIPROS CNC punch.")),
+        (t("Chấn &amp; ép PEM", "Bending &amp; PEM"), t("Máy chấn Amada HM1003, ép PEMserter.", "Amada HM1003 press brakes, PEMserter.")),
+        (t("Hàn khung", "Frame welding"), t("Hàn TIG/MIG và robot hàn Yaskawa.", "TIG/MIG and Yaskawa robotic welding.")),
+        (t("Xử lý bề mặt", "Surface treatment"), t("Sơn tĩnh điện, anode, chromate, in lụa.", "Powder coating, anodizing, chromate, silk screen.")),
+        (t("QC &amp; đóng gói", "QC &amp; packing"), t("Kiểm tra theo ISO 9001:2015, giao hàng.", "Inspection to ISO 9001:2015, then delivery.")),
+    ])
+
+
+def logos_grid():
+    names = ["ipg", "hyosung", "canon", "ges", "fab9", "ard1"]
+    labels = ["IPG", "Hyosung", "Canon", "GES", "Fab9", "ARD1"]
+    li = "".join(f'<li><img src="{img("logo-" + n + ".png")}" alt="{lb}" loading="lazy"></li>' for n, lb in zip(names, labels))
+    return f'<ul class="logos">{li}</ul>' + note(t("Logo đối tác lấy từ smctech.vn – cần khách hàng xác nhận quyền sử dụng.",
+                                                    "Partner logos sourced from smctech.vn – usage rights to be confirmed by the client."))
+
+
+def sample_note():
+    return note(t("Nội dung mẫu – thay bằng thông tin thực tế của khách hàng.",
+                  "Sample content – to be replaced with the client's real information."))
+
+
+def page(title, desc, nav, body):
+    return dict(title=title, desc=desc, nav=nav, body=body)
+
+
+# ================================================================== 00 HOME
+
+@route("home", "vi/", "en/")
+def home():
+    hero = f'''<section class="hero">
+  <div class="container hero__main">
+    <div class="hero__text">
+      <p class="eyebrow">{t("GIA CÔNG KIM LOẠI TẤM &amp; KHUNG MÁY · TỪ 2018", "SHEET METAL &amp; MACHINE FRAME MANUFACTURING · SINCE 2018")}</p>
+      <h1 class="hero__title">{t("Gia công kim loại tấm chính xác. Đúng hạn, đúng chi phí.", "Precision sheet metal. On time. On budget.")}</h1>
+      <p class="hero__lead">{t("Đối tác một điểm đến cho nhà sản xuất thiết bị tự động hóa, bán dẫn và điện – điện tử: cắt laser, đột, chấn, hàn khung, xử lý bề mặt đến đóng gói, tất cả trong nhà máy 8.000 m² tại KCN Bá Thiện.", "A one-stop manufacturing partner for automation, semiconductor and electrical equipment makers: laser cutting, punching, bending, frame welding, surface treatment and packing, all under one roof in our 8,000 m² factory at Ba Thien Industrial Park.")}</p>
+      <div class="hero__actions">
+        {btn(t("Gửi bản vẽ nhận báo giá", "Send a drawing for a quote"), u("rfq"))}
+        {btn(t("Tải hồ sơ năng lực", "Download company profile"), u("doc-request") + "?doc=profile", "outline-dark", False)}
+      </div>
+    </div>
+    <div class="hero__media">
+      <img src="{img("hero.jpg")}" alt="{t("Gia công cắt kim loại tấm tại nhà máy SMCTech", "Sheet metal cutting at the SMCTech factory")}" width="876" height="620">
+      <span class="hero__accent"></span>
+    </div>
+  </div>
+  <div class="hero__stats">{stats_band()}</div>
+</section>'''
+
+    services = section(
+        section_head(t("DỊCH VỤ", "SERVICES"),
+                     t("Gia công trọn gói, từ tấm phôi đến thành phẩm", "End-to-end manufacturing, from sheet blank to finished part"),
+                     t("Ba nhóm dịch vụ khép kín trong một nhà máy giúp rút ngắn thời gian, giảm chi phí vận chuyển và kiểm soát chất lượng xuyên suốt.",
+                       "Three integrated service lines in one factory shorten lead times, cut logistics costs and keep quality under control at every step."),
+                     btn(t("Tất cả dịch vụ", "All services"), u("services"), "outline-light"))
+        + '<div class="grid-3">' + "".join(service_card(s) for s in SERVICES) + "</div>", id_="dich-vu")
+
+    process = section(
+        heading(t("MỘT ĐIỂM ĐẾN", "ONE-STOP SERVICE"), t("Toàn bộ quy trình trong một nhà máy", "Every process under one roof"),
+                t("Từ bản vẽ đến thành phẩm đóng gói, mọi công đoạn do SMCTech kiểm soát, không phụ thuộc nhà thầu phụ.",
+                  "From drawing to packed finished goods, every step is controlled by SMCTech, with no reliance on subcontractors."))
+        + process_steps(), "section--gray")
+
+    industries = section(
+        section_head(t("NGÀNH PHỤC VỤ", "INDUSTRIES"),
+                     t("Đối tác của nhà sản xuất thiết bị công nghiệp", "Trusted partner to industrial equipment makers"), None,
+                     btn(t("Xem tất cả ngành", "All industries"), u("industries"), "outline-light"))
+        + '<div class="grid-3">' + "".join(industry_tile(i) for i in INDUSTRIES) + "</div>", id_="nganh")
+
+    capability = f'''<section class="section section--dark" id="nang-luc">
+  <div class="container split">
+    <div class="split__text">
+      {heading(t("NĂNG LỰC THIẾT BỊ &amp; QC", "EQUIPMENT &amp; QC"), t("Máy móc hiện đại, quy trình kiểm soát chặt chẽ", "Modern equipment, tightly controlled processes"),
+               t("Hệ thống thiết bị từ các hãng hàng đầu Nhật Bản, Thụy Sĩ và hệ thống quản lý chất lượng đạt ISO 9001:2015.", "Machines from leading Japanese and Swiss manufacturers, backed by a quality management system that meets ISO 9001:2015."))}
+      {equip_rows(["laser", "punch", "brake", "pem", "robot", "welder", "surface"])}
+      {btn(t("Xem danh sách thiết bị", "View equipment list"), u("capability"), "outline-dark")}
+    </div>
+    <div class="split__media gallery">
+      <img class="gallery__main" src="{img("capability-laser.jpg")}" alt="{t("Máy cắt laser fiber Bystronic", "Bystronic fiber laser cutter")}" loading="lazy">
+      <img src="{img("capability-robot.jpg")}" alt="{t("Robot hàn Yaskawa", "Yaskawa welding robot")}" loading="lazy">
+      <img src="{img("capability-press.jpg")}" alt="{t("Công nhân vận hành máy chấn", "Operator at a press brake")}" loading="lazy">
+    </div>
+  </div>
+</section>'''
+
+    p1, p2, p3 = PRJ["prj-frame"], PRJ["prj-cabinet"], PRJ["prj-semi"]
+
+    def sm(p):
+        return f'''<a href="{u(p["key"])}" class="project project--sm">
+  <div class="project__img"><img src="{img(p["img"])}" alt="{esc(L(p["title"]))}" loading="lazy"></div>
+  <div class="project__body">{badges([L(CATS[p["cat"]]), p["badge2"]])}<h3 class="project__title">{L(p["title"])}</h3>
+  <span class="link-arrow">{arrow(t("Xem dự án", "View project"))}</span></div></a>'''
+
+    projects = section(
+        section_head(t("DỰ ÁN &amp; THƯ VIỆN", "PROJECTS &amp; GALLERY"), t("Dự án tiêu biểu", "Featured projects"), None,
+                     btn(t("Xem tất cả dự án", "All projects"), u("projects"), "outline-light"))
+        + f'''<div class="projects">
+  <a href="{u(p1["key"])}" class="project project--lg">
+    <div class="project__img"><img src="{img(p1["img"])}" alt="{esc(L(p1["title"]))}" loading="lazy"></div>
+    {badges([L(CATS[p1["cat"]]), p1["badge2"]])}
+    <h3 class="project__title">{L(p1["title"])}</h3>
+    <p class="project__note">{t("Nội dung mẫu – thay bằng dự án thực tế của khách hàng", "Sample content – to be replaced with real client projects")}</p>
+  </a>
+  <div class="projects__side">{sm(p2)}{sm(p3)}</div>
+</div>''', id_="du-an")
+
+    partners = f'''<section class="section section--gray section--partners">
+  <div class="container">
+    <div class="partners__head">
+      <p class="eyebrow eyebrow--plain">{t("KHÁCH HÀNG &amp; ĐỐI TÁC", "CLIENTS &amp; PARTNERS")}</p>
+      <h2 class="partners__title">{t("Được tin chọn bởi các nhà sản xuất trong và ngoài nước", "Trusted by manufacturers in Vietnam and abroad")}</h2>
+    </div>
+    {logos_grid()}
+  </div>
+</section>'''
+
+    news = section(
+        section_head(t("TIN TỨC &amp; DFM INSIGHTS", "NEWS &amp; DFM INSIGHTS"),
+                     t("Kiến thức thiết kế cho sản xuất", "Design-for-manufacturing know-how"),
+                     t("Chia sẻ kinh nghiệm DFM giúp kỹ sư tối ưu chi phí và rút ngắn thời gian gia công.",
+                       "Practical DFM tips that help engineers cut costs and shorten production time."),
+                     btn(t("Xem tất cả bài viết", "All articles"), u("news"), "outline-light"))
+        + '<div class="grid-3">' + "".join(article_card(a) for a in ARTICLES[:3]) + "</div>"
+        + note(t("Tiêu đề bài viết là nội dung mẫu.", "Article titles are sample content.")), id_="tin-tuc")
+
+    rfq = f'''<section class="rfq" id="rfq">
+  <div class="container split split--center">
+    <div class="split__text rfq__text">
+      <p class="rfq__eyebrow">{t("YÊU CẦU BÁO GIÁ", "REQUEST A QUOTE")}</p>
+      <h2 class="rfq__title">{t("Có bản vẽ? Gửi ngay để nhận báo giá nhanh.", "Have a drawing? Send it for a fast quote.")}</h2>
+      <p class="rfq__lead">{t("Hỗ trợ file STEP, IGES, DWG, DXF, PDF. Kỹ sư SMCTech sẽ phản hồi kèm góp ý DFM nếu cần.", "We accept STEP, IGES, DWG, DXF and PDF files. SMCTech engineers will reply with DFM feedback where needed.")}</p>
+      <div class="rfq__contact">
+        <a href="{PHONE_HREF}" class="rfq__phone">Hotline {PHONE}</a>
+        <a href="mailto:{EMAIL}" class="rfq__mail">{EMAIL}</a>
+      </div>
+    </div>
+    {rfq_form_short()}
+  </div>
+</section>'''
+
+    body = hero + services + process + industries + capability + projects + partners + news + rfq
+    return page(t("SMCTech – Gia công kim loại tấm &amp; cơ khí chính xác", "SMCTech – Precision sheet metal &amp; machine frame manufacturing"),
+                t("SMCTech – đối tác một điểm đến gia công kim loại tấm, khung máy và xử lý bề mặt cho ngành tự động hóa, bán dẫn, điện – điện tử. Nhà máy 8.000 m² tại KCN Bá Thiện.",
+                  "SMCTech – one-stop sheet metal fabrication, machine frames and surface treatment for automation, semiconductor and electrical equipment makers. 8,000 m² factory at Ba Thien Industrial Park."),
+                "", body)
+
+
+# ============================================================== 01 ABOUT
+
+def about_subnav(active):
+    return subnav([("about", t("Câu chuyện SMCTech", "Our story")),
+                   ("ecosystem", t("Hệ sinh thái CNCTech", "CNCTech ecosystem")),
+                   ("factory", t("Nhà máy KCN Bá Thiện", "Ba Thien factory")),
+                   ("certs", t("Chứng chỉ &amp; chất lượng", "Certifications &amp; quality")),
+                   ("clients", t("Khách hàng &amp; đối tác", "Clients &amp; partners")),
+                   ("careers", t("Tuyển dụng", "Careers"))], active)
+
+
+def ABOUT_():
+    return (t("Giới thiệu", "About"), "about")
+
+
+@route("about", "vi/gioi-thieu/", "en/about/")
+def about():
+    hero = page_hero(t("CÂU CHUYỆN SMCTECH", "OUR STORY"),
+                     t("Đối tác gia công kim loại tấm tin cậy từ 2018", "A trusted sheet metal partner since 2018"),
+                     t("SMCTech là thành viên của CNCTech, chuyên gia công kim loại tấm, chế tạo khung máy và xử lý bề mặt cho nhà sản xuất thiết bị công nghiệp.",
+                       "SMCTech is a member of CNCTech, specialising in sheet metal fabrication, machine frames and surface treatment for industrial equipment makers."),
+                     [(t("Giới thiệu", "About"), None)], "hero.jpg", alt=t("Nhà máy SMCTech", "SMCTech factory"))
+    intro = f'''<section class="section"><div class="container split">
+  <div class="split__text">{heading(t("VỀ CHÚNG TÔI", "WHO WE ARE"), t("Một nhà máy, toàn bộ quy trình", "One factory, every process"))}</div>
+  <div class="split__media prose">
+    <p>{t("Thành lập năm 2018, SMCTech bắt đầu từ một xưởng gia công kim loại tấm và nay vận hành nhà máy 8.000 m² tại KCN Bá Thiện, Phú Thọ với hơn 100 kỹ sư và công nhân.", "Founded in 2018, SMCTech started as a sheet metal workshop and now runs an 8,000 m² factory at Ba Thien Industrial Park, Phu Tho, with more than 100 engineers and technicians.")}</p>
+    <p>{t("Chúng tôi đầu tư thiết bị từ Bystronic, Amada, Yaskawa và xây dựng dây chuyền xử lý bề mặt nội bộ để kiểm soát chất lượng và tiến độ từ tấm phôi đến thành phẩm đóng gói.", "We have invested in Bystronic, Amada and Yaskawa equipment and built in-house finishing lines to control quality and schedule from sheet blank to packed product.")}</p>
+    <p>{t("Hệ thống quản lý chất lượng của SMCTech đạt ISO 9001:2015, phục vụ khách hàng trong ngành tự động hóa, bán dẫn và điện – điện tử.", "Our quality management system is certified to ISO 9001:2015, serving customers in automation, semiconductor and electrical equipment.")}</p>
+  </div>
+</div></section>'''
+    stats = f'<section class="section section--dark section--tight">{stats_band()}</section>'
+    values = section(
+        heading(t("GIÁ TRỊ CỐT LÕI", "OUR VALUES"), t("Điều khách hàng nhận được ở SMCTech", "What customers get from SMCTech"))
+        + feature_grid([
+            ("01", t("Chính xác", "Precision"), t("Thiết bị hiện đại và quy trình QC nhiều lớp cho chi tiết đúng bản vẽ.", "Modern equipment and multi-stage QC deliver parts true to drawing.")),
+            ("02", t("Đúng hạn", "On time"), t("Toàn bộ công đoạn trong một nhà máy, chủ động tiến độ giao hàng.", "Every process under one roof keeps delivery in our hands.")),
+            ("03", t("Minh bạch chi phí", "Clear costs"), t("Báo giá rõ ràng, góp ý DFM để tối ưu chi phí ngay từ thiết kế.", "Clear quotes and DFM advice to cut cost from the design stage.")),
+            ("04", t("Đồng hành kỹ thuật", "Engineering support"), t("Kỹ sư làm việc trực tiếp với đội thiết kế của khách hàng.", "Our engineers work directly with your design team.")),
+        ], 4), "section--gray")
+    timeline_items = [
+        ("2018", t("Thành lập SMCTech, tập trung gia công kim loại tấm.", "SMCTech founded, focused on sheet metal fabrication.")),
+        (t("Giai đoạn 2", "Phase 2"), t("Đầu tư máy cắt laser fiber, đột và chấn CNC.", "Invested in fiber laser, CNC punching and bending.")),
+        (t("Giai đoạn 3", "Phase 3"), t("Xây dựng dây chuyền xử lý bề mặt nội bộ, đạt ISO 9001:2015.", "Built in-house finishing lines and achieved ISO 9001:2015.")),
+        (t("Hiện nay", "Today"), t("Nhà máy 8.000 m² tại KCN Bá Thiện, mở rộng năng lực hàn khung máy.", "8,000 m² factory at Ba Thien IP, expanding frame welding capacity.")),
+    ]
+    tl = '<ol class="timeline">' + "".join(
+        f'<li class="timeline__item"><span class="timeline__year">{y}</span><p>{txt}</p></li>' for y, txt in timeline_items) + "</ol>"
+    timeline = section(heading(t("HÀNH TRÌNH", "MILESTONES"), t("Chặng đường phát triển", "How we grew")) + tl
+                       + note(t("Mốc thời gian chi tiết cần khách hàng xác nhận.", "Detailed milestones to be confirmed by the client.")))
+    body = hero + about_subnav("about") + intro + stats + values + timeline + cta_band()
+    return page(t("Câu chuyện SMCTech", "Our story"),
+                t("SMCTech – thành viên CNCTech, gia công kim loại tấm, khung máy và xử lý bề mặt từ 2018.",
+                  "SMCTech – a member of CNCTech, fabricating sheet metal, machine frames and finishes since 2018."), "about", body)
+
+
+@route("ecosystem", "vi/gioi-thieu/he-sinh-thai-cnctech/", "en/about/cnctech-ecosystem/")
+def ecosystem():
+    hero = page_hero(t("HỆ SINH THÁI CNCTECH", "CNCTECH ECOSYSTEM"),
+                     t("Sức mạnh của một hệ sinh thái sản xuất", "The strength of a manufacturing ecosystem"),
+                     t("SMCTech là thành viên của CNCTech Group. Kết nối trong hệ sinh thái giúp khách hàng tiếp cận thêm năng lực kỹ thuật và chuỗi cung ứng.",
+                       "SMCTech is a member of CNCTech Group. Being part of the ecosystem gives customers access to more engineering capability and supply chain strength."),
+                     [ABOUT_(), (t("Hệ sinh thái CNCTech", "CNCTech ecosystem"), None)])
+    benefits = section(
+        heading(t("LỢI ÍCH", "BENEFITS"), t("Khách hàng được gì từ hệ sinh thái?", "What does the ecosystem mean for you?"))
+        + feature_grid([
+            (t("Một đầu mối", "One point of contact"), t("Làm việc với một đầu mối cho nhiều công đoạn gia công.", "Work with one contact across multiple manufacturing processes.")),
+            (t("Năng lực bổ trợ", "Complementary capability"), t("Kết hợp kim loại tấm với các năng lực khác trong nhóm.", "Combine sheet metal with other capabilities in the group.")),
+            (t("Chuỗi cung ứng ổn định", "Stable supply chain"), t("Chia sẻ nguồn vật liệu và nhà cung cấp tin cậy.", "Shared material sources and trusted suppliers.")),
+        ]))
+    members = section(
+        heading(t("THÀNH VIÊN", "MEMBERS"), t("Các đơn vị trong CNCTech Group", "Companies in CNCTech Group"))
+        + f'''<div class="member-grid">
+  <div class="member member--main"><img src="{img("logo-smc-orange.svg")}" alt="SMCTech"><h3>SMCTech</h3>
+  <p>{t("Gia công kim loại tấm, khung máy và xử lý bề mặt.", "Sheet metal fabrication, machine frames and surface treatment.")}</p></div>
+  <div class="member member--placeholder"><h3>{t("Đơn vị thành viên", "Member company")}</h3><p>{t("Đang cập nhật", "Coming soon")}</p></div>
+  <div class="member member--placeholder"><h3>{t("Đơn vị thành viên", "Member company")}</h3><p>{t("Đang cập nhật", "Coming soon")}</p></div>
+</div>'''
+        + note(t("Cần khách hàng cung cấp thông tin các đơn vị thành viên CNCTech.", "Details of CNCTech member companies to be provided by the client.")),
+        "section--gray")
+    body = hero + about_subnav("ecosystem") + benefits + members + cta_band()
+    return page(t("Hệ sinh thái CNCTech", "CNCTech ecosystem"),
+                t("SMCTech là thành viên CNCTech Group, mang đến năng lực gia công và chuỗi cung ứng mở rộng.",
+                  "SMCTech is a member of CNCTech Group, offering extended manufacturing capability and supply chain."), "about", body)
+
+
+@route("factory", "vi/gioi-thieu/nha-may-kcn-ba-thien/", "en/about/ba-thien-factory/")
+def factory():
+    hero = page_hero(t("NHÀ MÁY", "OUR FACTORY"), t("Nhà máy 8.000 m² tại KCN Bá Thiện", "An 8,000 m² factory at Ba Thien IP"),
+                     t("Toàn bộ quy trình từ cắt phôi, chấn, hàn, xử lý bề mặt đến QC và đóng gói diễn ra trong cùng một nhà máy.",
+                       "Every step from cutting, bending and welding to finishing, QC and packing happens in one factory."),
+                     [ABOUT_(), (t("Nhà máy KCN Bá Thiện", "Ba Thien factory"), None)], "capability-laser.jpg",
+                     alt=t("Khu cắt laser tại nhà máy", "Laser cutting area"))
+    zones = [
+        ("capability-laser.jpg", t("Khu cắt &amp; đột", "Cutting &amp; punching"), t("Laser fiber Bystronic, đột CNC Amada.", "Bystronic fiber laser, Amada CNC punch.")),
+        ("capability-press.jpg", t("Khu chấn &amp; ép PEM", "Bending &amp; PEM"), t("3 máy chấn Amada HM1003, 2 máy ép PEM.", "3 Amada HM1003 brakes, 2 PEM presses.")),
+        ("capability-robot.jpg", t("Khu hàn khung", "Frame welding"), t("Robot hàn Yaskawa và 12 máy hàn TIG/MIG.", "Yaskawa robot and 12 TIG/MIG welders.")),
+        ("service-surface.jpg", t("Xử lý bề mặt", "Surface treatment"), t("3 dây chuyền sơn tĩnh điện, anode, tiền xử lý.", "3 lines: powder coating, anodizing, pre-treatment.")),
+        ("project-semiconductor.jpg", t("Khu QC", "QC area"), t("Kiểm tra theo ISO 9001:2015.", "Inspection to ISO 9001:2015.")),
+        ("project-cabinet.jpg", t("Kho &amp; đóng gói", "Storage &amp; packing"), t("Đóng gói theo yêu cầu, giao hàng tận nơi.", "Packing to spec and delivery to your door.")),
+    ]
+    cards = "".join(f'<figure class="zone"><img src="{img(i)}" alt="" loading="lazy"><figcaption><h3>{a}</h3><p>{b}</p></figcaption></figure>'
+                    for i, a, b in zones)
+    zones_sec = section(heading(t("KHU VỰC SẢN XUẤT", "PRODUCTION AREAS"), t("Sáu khu vực, một dòng chảy", "Six areas, one flow"))
+                        + f'<div class="grid-3">{cards}</div>')
+    stats = f'<section class="section section--dark section--tight">{stats_band()}</section>'
+    location = f'''<section class="section section--gray"><div class="container split split--center">
+  <div class="split__text">
+    {heading(t("VỊ TRÍ", "LOCATION"), t("Kết nối thuận tiện tới Hà Nội và các KCN phía Bắc", "Easy access to Hanoi and northern industrial parks"))}
+    {spec_table([(t("Địa chỉ", "Address"), t("Nhà xưởng số 3, KCN Bá Thiện – Khu 1, Bình Nguyên, Phú Thọ", "Factory No.3, Ba Thien IP – Section 1, Binh Nguyen, Phu Tho, Viet Nam")),
+                 (t("Diện tích", "Floor area"), t("8.000 m²", "8,000 m²")), ("Hotline", f'<a href="{PHONE_HREF}">{PHONE}</a>'),
+                 ("Email", f'<a href="mailto:{EMAIL}">{EMAIL}</a>')])}
+    {btn(t("Đặt lịch thăm nhà máy", "Book a factory visit"), u("contact"))}
+  </div>
+  <div class="split__media map"><iframe title="{t("Bản đồ KCN Bá Thiện", "Map of Ba Thien IP")}" src="https://www.google.com/maps?q=KCN+B%C3%A1+Thi%E1%BB%87n+B%C3%ACnh+Xuy%C3%AAn&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</div></section>'''
+    body = hero + about_subnav("factory") + zones_sec + stats + location + cta_band()
+    return page(t("Nhà máy KCN Bá Thiện", "Ba Thien factory"),
+                t("Nhà máy SMCTech 8.000 m² tại KCN Bá Thiện, Phú Thọ: cắt, chấn, hàn, xử lý bề mặt, QC trong một nhà máy.",
+                  "SMCTech's 8,000 m² factory at Ba Thien IP, Phu Tho: cutting, bending, welding, finishing and QC under one roof."), "about", body)
+
+
+@route("certs", "vi/gioi-thieu/chung-chi-chat-luong/", "en/about/certifications/")
+def certs():
+    hero = page_hero(t("CHỨNG CHỈ &amp; CHẤT LƯỢNG", "CERTIFICATIONS &amp; QUALITY"),
+                     t("Chất lượng được kiểm soát ở mọi công đoạn", "Quality controlled at every step"),
+                     t("Hệ thống quản lý chất lượng của SMCTech đạt ISO 9001:2015.", "SMCTech's quality management system is certified to ISO 9001:2015."),
+                     [ABOUT_(), (t("Chứng chỉ &amp; chất lượng", "Certifications &amp; quality"), None)])
+    cert = f'''<section class="section"><div class="container split split--center">
+  <div class="split__text">
+    {heading(t("CHỨNG CHỈ", "CERTIFICATE"), "ISO 9001:2015", t("Tiêu chuẩn quốc tế về hệ thống quản lý chất lượng, áp dụng cho toàn bộ quy trình gia công kim loại tấm, khung máy và xử lý bề mặt tại SMCTech.", "The international standard for quality management, applied to all sheet metal, frame and finishing processes at SMCTech."))}
+    {btn(t("Nhận bản sao chứng chỉ", "Request a copy"), u("doc-request") + "?doc=iso", "outline-light")}
+  </div>
+  <div class="split__media"><div class="cert-card"><span class="cert-card__badge">ISO</span><strong>9001:2015</strong><span>{t("Hệ thống quản lý chất lượng", "Quality management system")}</span></div></div>
+</div></section>'''
+    qc = section(heading(t("QUY TRÌNH QC", "QC PROCESS"), t("Bốn lớp kiểm tra", "Four inspection stages"))
+                 + steps([("IQC", t("Kiểm tra vật liệu đầu vào và chứng chỉ vật liệu.", "Incoming material and mill certificate checks.")),
+                          ("IPQC", t("Kiểm tra trong quá trình cắt, chấn, hàn.", "In-process checks during cutting, bending, welding.")),
+                          ("FQC", t("Kiểm tra kích thước và bề mặt thành phẩm.", "Final dimensional and surface inspection.")),
+                          ("OQC", t("Kiểm tra trước khi đóng gói và giao hàng.", "Outgoing checks before packing and delivery."))])
+                 + f'<p class="section__more">{link_arrow(t("Xem thiết bị đo kiểm &amp; QC", "See inspection equipment &amp; QC"), u("cap-qc"))}</p>',
+                 "section--gray")
+    body = hero + about_subnav("certs") + cert + qc + note_section() + cta_band()
+    return page(t("Chứng chỉ &amp; chất lượng", "Certifications &amp; quality"),
+                t("SMCTech đạt ISO 9001:2015 với quy trình QC bốn lớp IQC, IPQC, FQC, OQC.",
+                  "SMCTech is ISO 9001:2015 certified, with four-stage QC: IQC, IPQC, FQC, OQC."), "about", body)
+
+
+def note_section():
+    return f'<div class="container">{note(t("Bản scan chứng chỉ và các chứng nhận khác (nếu có) cần khách hàng cung cấp.", "Certificate scans and any other certifications to be provided by the client."))}</div>'
+
+
+@route("clients", "vi/gioi-thieu/khach-hang-doi-tac/", "en/about/clients-partners/")
+def clients():
+    hero = page_hero(t("KHÁCH HÀNG &amp; ĐỐI TÁC", "CLIENTS &amp; PARTNERS"),
+                     t("Được tin chọn bởi các nhà sản xuất trong và ngoài nước", "Trusted by manufacturers in Vietnam and abroad"),
+                     t("SMCTech đồng hành cùng nhà sản xuất thiết bị tự động hóa, bán dẫn và điện – điện tử.",
+                       "SMCTech works alongside automation, semiconductor and electrical equipment makers."),
+                     [ABOUT_(), (t("Khách hàng &amp; đối tác", "Clients &amp; partners"), None)])
+    logos = section(logos_grid(), "section--partners")
+    models = section(heading(t("HÌNH THỨC HỢP TÁC", "HOW WE WORK"), t("Linh hoạt theo nhu cầu của bạn", "Flexible to your needs"))
+                     + feature_grid([
+                         ("01", t("Gia công theo bản vẽ", "Build to print"), t("Sản xuất chính xác theo bản vẽ và tiêu chuẩn của khách hàng.", "Manufactured exactly to your drawings and standards.")),
+                         ("02", t("Mẫu thử đến hàng loạt", "Prototype to volume"), t("Hỗ trợ từ mẫu thử, chạy thử đến đơn hàng lặp lại.", "From prototypes and pilot runs to repeat orders.")),
+                         ("03", t("Đối tác OEM dài hạn", "Long-term OEM partner"), t("Kế hoạch sản xuất ổn định, lưu kho theo nhu cầu.", "Stable production planning and stock held to demand.")),
+                     ]), "section--gray")
+    inds = section(section_head(t("NGÀNH PHỤC VỤ", "INDUSTRIES"), t("Lĩnh vực khách hàng của chúng tôi", "Where our customers work"), None,
+                                btn(t("Xem tất cả ngành", "All industries"), u("industries"), "outline-light"))
+                   + '<div class="grid-3">' + "".join(industry_tile(i) for i in INDUSTRIES) + "</div>")
+    body = hero + about_subnav("clients") + logos + models + inds + cta_band()
+    return page(t("Khách hàng &amp; đối tác", "Clients &amp; partners"),
+                t("Khách hàng và đối tác của SMCTech trong ngành tự động hóa, bán dẫn, điện – điện tử.",
+                  "SMCTech's clients and partners in automation, semiconductor and electrical equipment."), "about", body)
+
+
+@route("careers", "vi/gioi-thieu/tuyen-dung/", "en/about/careers/")
+def careers():
+    hero = page_hero(t("TUYỂN DỤNG", "CAREERS"), t("Cùng SMCTech chế tạo những sản phẩm chính xác", "Build precision products with SMCTech"),
+                     t("Môi trường sản xuất hiện đại, thiết bị Nhật Bản – Thụy Sĩ và cơ hội phát triển tay nghề.",
+                       "A modern factory, Japanese and Swiss equipment and room to grow your skills."),
+                     [ABOUT_(), (t("Tuyển dụng", "Careers"), None)], "capability-press.jpg", alt=t("Kỹ thuật viên tại SMCTech", "Technician at SMCTech"))
+    why = section(heading(t("VÌ SAO CHỌN SMCTECH", "WHY SMCTECH"), t("Làm việc tại SMCTech", "Working at SMCTech"))
+                  + feature_grid([
+                      (t("Thiết bị hiện đại", "Modern equipment"), t("Vận hành máy Bystronic, Amada, Yaskawa.", "Work with Bystronic, Amada and Yaskawa machines.")),
+                      (t("Đào tạo tay nghề", "Skills training"), t("Đào tạo tại chỗ, kèm cặp bởi kỹ sư giàu kinh nghiệm.", "On-the-job training and mentoring by experienced engineers.")),
+                      (t("Phát triển lâu dài", "Long-term growth"), t("Lộ trình thăng tiến rõ ràng theo năng lực.", "Clear career progression based on skills.")),
+                  ]), "section--gray")
+    jobs = [
+        (t("Kỹ sư thiết kế / DFM", "Design / DFM engineer"), t("Kỹ thuật", "Engineering"), t("Toàn thời gian", "Full time")),
+        (t("Kỹ thuật viên vận hành máy chấn CNC", "CNC press brake operator"), t("Sản xuất", "Production"), t("Toàn thời gian", "Full time")),
+        (t("Thợ hàn TIG / MIG", "TIG / MIG welder"), t("Sản xuất", "Production"), t("Toàn thời gian", "Full time")),
+        (t("Nhân viên QC", "QC inspector"), t("Chất lượng", "Quality"), t("Toàn thời gian", "Full time")),
+    ]
+    subject = t("Ung tuyen", "Application")
+    rows = "".join(
+        f'<li class="job"><div><h3>{a}</h3><p>{b} · {c} · {t("KCN Bá Thiện, Phú Thọ", "Ba Thien IP, Phu Tho")}</p></div>'
+        f'<a class="btn btn--outline-light" href="mailto:{EMAIL}?subject={subject}">{t("Ứng tuyển", "Apply")}</a></li>'
+        for a, b, c in jobs)
+    jobs_sec = section(heading(t("VỊ TRÍ ĐANG TUYỂN", "OPEN POSITIONS"), t("Cơ hội nghề nghiệp", "Current openings"))
+                       + f'<ul class="jobs">{rows}</ul>'
+                       + note(t("Danh sách vị trí là nội dung mẫu – cần khách hàng cập nhật.", "Positions are sample content – to be updated by the client.")))
+    body = hero + about_subnav("careers") + why + jobs_sec
+    return page(t("Tuyển dụng", "Careers"),
+                t("Cơ hội việc làm tại SMCTech – nhà máy gia công kim loại tấm tại KCN Bá Thiện, Phú Thọ.",
+                  "Careers at SMCTech – a sheet metal factory at Ba Thien IP, Phu Tho."), "about", body)
+
+
+# ============================================================ 02 SERVICES
+
+@route("services", "vi/dich-vu/", "en/services/")
+def services():
+    hero = page_hero(t("DỊCH VỤ", "SERVICES"), t("Gia công trọn gói, từ tấm phôi đến thành phẩm", "End-to-end manufacturing, from sheet blank to finished part"),
+                     t("Ba nhóm dịch vụ khép kín trong một nhà máy giúp rút ngắn thời gian, giảm chi phí vận chuyển và kiểm soát chất lượng xuyên suốt.",
+                       "Three integrated service lines in one factory shorten lead times, cut logistics costs and keep quality under control at every step."),
+                     [(t("Dịch vụ", "Services"), None)])
+    rows = []
+    for i, s in enumerate(SERVICES):
+        rev = " service-row--reverse" if i % 2 else ""
+        caps = check_list([L(c[0]) for c in s["caps"]])
+        rows.append(f'''<article class="service-row{rev}">
+  <a href="{u(s["key"])}" class="service-row__img"><img src="{img(s["img"])}" alt="{esc(L(s["alt"]))}" loading="lazy"></a>
+  <div class="service-row__body">
+    <span class="service-card__num">{s["num"]}</span>
+    <h2 class="service-row__title">{s["name"]}</h2>
+    <p class="service-card__sub">{L(s["sub"])}</p>
+    <p class="service-row__desc">{L(s["intro"])}</p>
+    {caps}
+    {btn(t("Xem chi tiết", "Learn more"), u(s["key"]), "outline-light")}
+  </div>
+</article>''')
+    list_sec = f'<section class="section"><div class="container service-rows">{"".join(rows)}</div></section>'
+    process = section(heading(t("MỘT ĐIỂM ĐẾN", "ONE-STOP SERVICE"), t("Toàn bộ quy trình trong một nhà máy", "Every process under one roof"))
+                      + process_steps(), "section--gray")
+    body = hero + list_sec + process + cta_band()
+    return page(t("Dịch vụ", "Services"),
+                t("Dịch vụ của SMCTech: gia công kim loại tấm, chế tạo khung máy và xử lý bề mặt trong một nhà máy.",
+                  "SMCTech services: sheet metal fabrication, machine frame manufacturing and surface treatment under one roof."), "services", body)
+
+
+def make_service(s):
+    def render():
+        hero = page_hero(f'{t("DỊCH VỤ", "SERVICE")} {s["num"]}', s["name"], L(s["desc"]),
+                         [(t("Dịch vụ", "Services"), "services"), (s["name"], None)], s["img"],
+                         btn(t("Gửi bản vẽ nhận báo giá", "Send a drawing for a quote"), u("rfq")), alt=L(s["alt"]))
+        caps = feature_grid([(f"{i + 1:02d}", L(a), L(b)) for i, (a, b) in enumerate(s["caps"])], 2)
+        specs = spec_table([(L(k), L(v)) for k, v in s["specs"]])
+        overview = f'''<section class="section"><div class="container layout-aside">
+  <div class="layout-aside__main">
+    {heading(t("TỔNG QUAN", "OVERVIEW"), L(s["sub"]), L(s["intro"]))}
+    <h2 class="block-title">{t("Năng lực chính", "Key capabilities")}</h2>
+    {caps}
+    <h2 class="block-title">{t("Thông số tham khảo", "Reference specifications")}</h2>
+    {specs}
+    {note(t("Thông số tham khảo – cần khách hàng xác nhận trước khi công bố.", "Reference specifications – to be confirmed by the client before publishing."))}
+  </div>
+  <aside class="layout-aside__side">
+    {aside_cta()}
+    <div class="aside-card"><h3>{t("Dịch vụ khác", "Other services")}</h3>
+      {"".join(f'<a class="aside-card__link" href="{u(o["key"])}">{arrow(o["name"])}</a>' for o in SERVICES if o is not s)}
+    </div>
+  </aside>
+</div></section>'''
+        equip = f'''<section class="section section--dark"><div class="container">
+  {heading(t("THIẾT BỊ SỬ DỤNG", "EQUIPMENT USED"), t("Máy móc phục vụ dịch vụ này", "Machines behind this service"))}
+  <div class="equip-wrap">{equip_rows(s["equipment"])}</div>
+  {btn(t("Xem toàn bộ thiết bị", "View all equipment"), u("capability"), "outline-dark")}
+</div></section>'''
+        inds = section(heading(t("NGÀNH ỨNG DỤNG", "INDUSTRIES"), t("Phục vụ các ngành", "Industries served"))
+                       + '<div class="grid-3">' + "".join(industry_tile(IND[k]) for k in s["industries"]) + "</div>")
+        prj = section(section_head(t("DỰ ÁN LIÊN QUAN", "RELATED PROJECTS"), t("Dự án tiêu biểu", "Featured projects"), None,
+                                   btn(t("Xem tất cả dự án", "All projects"), u("projects"), "outline-light"))
+                      + '<div class="grid-3">' + "".join(project_card(PRJ[k]) for k in s["projects"]) + "</div>", "section--gray")
+        faq_sec = section(heading(t("CÂU HỎI THƯỜNG GẶP", "FAQ"), t("Giải đáp nhanh", "Quick answers"))
+                          + faq([(L(q), L(a)) for q, a in s["faq"]])
+                          + f'<p class="section__more">{link_arrow(t("Xem tất cả câu hỏi", "See all FAQs"), u("faq"))}</p>')
+        body = hero + overview + equip + inds + prj + faq_sec + cta_band()
+        return page(s["name"], L(s["desc"]), "services", body)
+    return render
+
+
+for _s in SERVICES:
+    add_route(_s["key"], f'vi/dich-vu/{_s["slug"]}/', f'en/services/{_s["slug"]}/', make_service(_s))
+
+
+# ========================================================== 03 INDUSTRIES
+
+@route("industries", "vi/nganh/", "en/industries/")
+def industries():
+    hero = page_hero(t("NGÀNH PHỤC VỤ", "INDUSTRIES"), t("Đối tác của nhà sản xuất thiết bị công nghiệp", "Trusted partner to industrial equipment makers"),
+                     t("Hiểu yêu cầu riêng của từng ngành giúp SMCTech gia công đúng ngay từ lần đầu.",
+                       "Understanding each industry's needs helps SMCTech get it right first time."),
+                     [(t("Ngành phục vụ", "Industries"), None)])
+    tiles = section('<div class="grid-3">' + "".join(industry_tile(i) for i in INDUSTRIES) + "</div>")
+    common = section(heading(t("CAM KẾT CHUNG", "OUR COMMITMENT"), t("Điều mọi ngành đều cần", "What every industry needs"))
+                     + feature_grid([
+                         ("01", t("Chất lượng ổn định", "Consistent quality"), t("QC bốn lớp theo ISO 9001:2015.", "Four-stage QC to ISO 9001:2015.")),
+                         ("02", t("Tiến độ chủ động", "Reliable schedules"), t("Toàn bộ công đoạn trong một nhà máy.", "Every process under one roof.")),
+                         ("03", t("Hỗ trợ kỹ thuật", "Engineering support"), t("Góp ý DFM để tối ưu chi phí.", "DFM feedback to optimise cost.")),
+                     ]), "section--gray")
+    body = hero + tiles + common + cta_band()
+    return page(t("Ngành phục vụ", "Industries"),
+                t("SMCTech phục vụ ngành thiết bị bán dẫn, tự động hóa và điện – điện tử.",
+                  "SMCTech serves semiconductor equipment, automation and electrical industries."), "industries", body)
+
+
+def make_industry(i):
+    def render():
+        name = L(i["name"])
+        hero = page_hero(t("NGÀNH PHỤC VỤ", "INDUSTRY"), name, L(i["desc"]),
+                         [(t("Ngành phục vụ", "Industries"), "industries"), (name, None)], i["img"],
+                         btn(t("Gửi bản vẽ nhận báo giá", "Send a drawing for a quote"), u("rfq")))
+        overview = f'''<section class="section"><div class="container layout-aside">
+  <div class="layout-aside__main">
+    {heading(t("TỔNG QUAN", "OVERVIEW"), t("Hiểu yêu cầu của ngành", "We know what this industry needs"), L(i["intro"]))}
+    <h2 class="block-title">{t("Thách thức &amp; cách SMCTech giải quyết", "Challenges &amp; how we solve them")}</h2>
+    {feature_grid([(f"{n + 1:02d}", L(a), L(b)) for n, (a, b) in enumerate(i["challenges"])], 3)}
+    <h2 class="block-title">{t("Chi tiết tiêu biểu", "Typical parts")}</h2>
+    {check_list(L(i["parts"]), "check-list--2col")}
+  </div>
+  <aside class="layout-aside__side">
+    {aside_cta()}
+    <div class="aside-card"><h3>{t("Ngành khác", "Other industries")}</h3>
+      {"".join(f'<a class="aside-card__link" href="{u(o["key"])}">{arrow(L(o["name"]))}</a>' for o in INDUSTRIES if o is not i)}
+    </div>
+  </aside>
+</div></section>'''
+        svcs = section(heading(t("DỊCH VỤ PHÙ HỢP", "RELEVANT SERVICES"), t("Dịch vụ cho ngành này", "Services for this industry"))
+                       + '<div class="grid-3">' + "".join(service_card(SVC[k]) for k in i["services"]) + "</div>", "section--gray")
+        prj = section(section_head(t("DỰ ÁN LIÊN QUAN", "RELATED PROJECTS"), t("Dự án trong ngành", "Projects in this industry"), None,
+                                   btn(t("Xem tất cả dự án", "All projects"), u("projects"), "outline-light"))
+                      + '<div class="grid-3">' + "".join(project_card(PRJ[k]) for k in i["projects"]) + "</div>")
+        body = hero + overview + svcs + prj + cta_band()
+        return page(name, L(i["desc"]), "industries", body)
+    return render
+
+
+for _i in INDUSTRIES:
+    add_route(_i["key"], f'vi/nganh/{_i["slug"][0]}/', f'en/industries/{_i["slug"][1]}/', make_industry(_i))
