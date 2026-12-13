@@ -52,8 +52,12 @@ python3 tools/build.py
 python3 -m http.server 8000
 ```
 
-Mở http://localhost:8000/ . Trang 404 dùng `<base href="/SMC-TECH/">` cho GitHub Pages; nếu chuyển sang tên miền riêng,
-đổi `BASE` trong `tools/build.py` thành `"/"` rồi build lại.
+Mở http://localhost:8000/ . Trang 404 tự nhận đường dẫn gốc: `/SMC-TECH/` trên GitHub Pages, `/` trên Vercel hoặc tên miền riêng.
+
+## Deploy
+
+- GitHub Pages: nhánh `main`, thư mục gốc.
+- Vercel: import repo, Framework Preset **Other**, không cần build command, Output Directory để mặc định (thư mục gốc).
 
 ## Còn cần làm
 

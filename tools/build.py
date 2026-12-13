@@ -17,9 +17,11 @@ import engine as E          # noqa: E402
 import pages_main           # noqa: E402,F401  (đăng ký route)
 import pages_more           # noqa: E402,F401
 
-# Đường dẫn gốc khi deploy GitHub Pages (dùng cho 404.html, vốn được phục vụ ở mọi URL).
-# Đổi thành "/" nếu dùng tên miền riêng.
-BASE = "/SMC-TECH/"
+# 404.html được phục vụ ở mọi URL nên cần <base> tuyệt đối. Tự nhận gốc:
+# GitHub Pages dự án -> "/SMC-TECH/", Vercel / tên miền riêng -> "/".
+GH_PAGES_BASE = "/SMC-TECH/"
+BASE_SCRIPT = ("<script>document.write('<base href=\"' + (location.pathname.indexOf('%s') === 0 ? '%s' : '/') + '\">');</script>"
+               % (GH_PAGES_BASE, GH_PAGES_BASE))
 
 
 def text_of(body_html, limit=900):
@@ -120,7 +122,7 @@ def not_found():
   </div>
 </div></section>'''
     doc = E.layout(dict(title="Không tìm thấy trang (404)", desc="Không tìm thấy trang.", nav="", body=body))
-    return doc.replace("<head>\n", f'<head>\n  <base href="{BASE}">\n  <meta name="robots" content="noindex">\n', 1)
+    return doc.replace('<meta charset="UTF-8">\n', f'<meta charset="UTF-8">\n  {BASE_SCRIPT}\n  <meta name="robots" content="noindex">\n', 1)
 
 
 if __name__ == "__main__":
