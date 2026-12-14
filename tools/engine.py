@@ -368,8 +368,9 @@ def footer():
     svc = "".join(f'<a href="{u(s["key"])}">{s["name"]}</a>' for s in SERVICES)
     ind = "".join(f'<a href="{u(i["key"])}">{L(i["name"])}</a>' for i in INDUSTRIES)
     cat = "".join(f'<a href="{u(k)}">{lb}</a>' for k, lb in [
-        ("about", t("Giới thiệu", "About")), ("projects", t("Dự án", "Projects")), ("downloads", t("Tài liệu", "Downloads")),
-        ("news", t("Tin tức", "News")), ("contact", t("Liên hệ", "Contact"))])
+        ("about", t("Giới thiệu", "About")), ("projects", t("Dự án & Thư viện", "Projects & Library")),
+        ("downloads", t("Tài liệu tải về", "Downloads")), ("news", t("Tin tức & DFM insights", "News & DFM insights")),
+        ("contact", t("Liên hệ", "Contact"))])
     soc = (f'<a href="#" class="ft__soc ft__soc--fb" aria-label="Facebook"><img src="{img_h("soc-facebook.svg")}" alt="" width="40" height="40"></a>'
            f'<a href="#" class="ft__soc" aria-label="YouTube"><img src="{img_h("soc-youtube.svg")}" alt="" width="22" height="16"></a>'
            f'<a href="#" class="ft__soc" aria-label="TikTok"><img src="{img_h("soc-tiktok.svg")}" alt="" width="18" height="20"></a>'
