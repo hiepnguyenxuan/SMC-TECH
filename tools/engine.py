@@ -285,8 +285,8 @@ def header(active):
     quote = t("Gửi yêu cầu báo giá", "Send quote request")
     vi_href = u(CUR_KEY) if LANG == "vi" else u_other(CUR_KEY)
     en_href = u(CUR_KEY) if LANG == "en" else u_other(CUR_KEY)
-    chevs = (f'<span class="ic-chev" aria-hidden="true"><img src="{img_h("ic-chevron-white.svg")}" alt=""></span>'
-             f'<span class="ic-chev ic-chev--on" aria-hidden="true"><img src="{img_h("ic-chevron-orange.svg")}" alt=""></span>')
+    chevs = (f'<span class="ic-chev" aria-hidden="true"><img src="{img_h("ic-chev-lg-white.svg")}" alt=""></span>'
+             f'<span class="ic-chev ic-chev--on" aria-hidden="true"><img src="{img_h("ic-chev-lg-orange.svg")}" alt=""></span>')
 
     def item(key, label, panel=None):
         cur = " is-current" if key == active and key != "home" else ""

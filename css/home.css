@@ -1005,3 +1005,6 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
 .mnav__bg::after { background: linear-gradient(to top, rgba(244,82,1,.48) 0%, rgba(22,22,22,0) 66.5%); }
 /* Menu mở rộng: ảnh nền đen trắng như Figma */
 .mnav__bg img { filter: grayscale(1); }
+/* Mũi tên menu cấp 1 to hơn như Figma: khung 32, mũi tên 8×16 */
+.mnav__main .ic-chev { width: 32px; height: 32px; }
+.mnav__main .ic-chev img { width: 8px; height: 16px; }
