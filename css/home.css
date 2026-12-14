@@ -1003,3 +1003,5 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
 /* Menu mở rộng: gradient mới trong Figma (cam 48% ở đáy, trong suốt ở 66.5%), nền #1a1d21 */
 .mnav__bg { background: #1a1d21; }
 .mnav__bg::after { background: linear-gradient(to top, rgba(244,82,1,.48) 0%, rgba(22,22,22,0) 66.5%); }
+/* Menu mở rộng: ảnh nền đen trắng như Figma */
+.mnav__bg img { filter: grayscale(1); }
