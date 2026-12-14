@@ -351,7 +351,7 @@ def header(active):
         <div class="mnav__lang">
           <a href="{vi_href}" class="mnav__lang-item{vi_on}" lang="vi" hreflang="vi"><img src="{img_h("flag-vn.svg")}" alt="" width="28" height="20">VIETNAMESE</a>
           <span class="mnav__lang-sep" aria-hidden="true"></span>
-          <a href="{en_href}" class="mnav__lang-item{en_on}" lang="en" hreflang="en"><img src="{img_h("flag-gb.svg")}" alt="" width="28" height="20">ENGLISH</a>
+          <a href="{en_href}" class="mnav__lang-item{en_on}" lang="en" hreflang="en"><img src="{img_h("flag-en.svg")}" alt="" width="28" height="20">ENGLISH</a>
         </div>
       </div>
     </div>
