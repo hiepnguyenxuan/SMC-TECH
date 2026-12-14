@@ -356,7 +356,7 @@ def home():
       </div>
     </article>''' for n, a in enumerate(ARTICLES))
     news = f'''<section class="h2-sec h2-sec--gray h2-sec--carousel" id="tin-tuc">
-  {head(t("TIN TỨC &amp; DFM INSIGHTS", "NEWS &amp; DFM INSIGHTS"), t("Tin tức sự kiện &amp; kiến thức thiết kế cho sản xuất", "News, events &amp; design-for-manufacturing know-how"),
+  {head(t("TIN TỨC &amp; DFM INSIGHTS", "NEWS &amp; DFM INSIGHTS"), t("Tin tức sự kiện<br>&amp; kiến thức thiết kế cho sản xuất", "News, events &amp;<br>design-for-manufacturing know-how"),
         t("Chia sẻ kinh nghiệm DFM giúp kỹ sư tối ưu chi phí và rút ngắn thời gian gia công.", "DFM tips that help engineers cut costs and shorten production time."),
         more(t("Xem tất cả bài viết", "View all articles"), u("news")), split=True)}
   <div class="h2-carousel is-start" data-carousel>
