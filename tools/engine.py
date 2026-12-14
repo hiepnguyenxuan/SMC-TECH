@@ -337,7 +337,7 @@ def header(active):
   </header>
 
   <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="{t("Menu chính", "Main menu")}" hidden>
-    <div class="mnav__bg" aria-hidden="true"><img src="{img_h("menu-bg.jpg")}" alt=""></div>
+    <div class="mnav__bg" aria-hidden="true"><img src="{img_h("menu-bg-v2.jpg")}" alt=""></div>
     <div class="mnav__inner">
       <div class="mnav__grid">
         <nav class="mnav__cols">
@@ -420,6 +420,23 @@ def footer():
   </footer>'''
 
 
+def fab():
+    """Cụm nút nổi chạy theo màn hình (Figma 64:3027): gọi điện, email, lên đầu trang."""
+    call = ('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M3.78 8.16c.95 2.92 3.4 6.24 6.5 8.46 1.6 1.15 3.4 2.04 5.06 2.38.83.17 1.64-.2 2.17-.86l.99-1.25c.4-.5.34-1.22-.13-1.65l-2.06-1.86a1.25 1.25 0 0 0-1.6-.07l-1.1.84c-1.62-.79-3.3-2.47-4.1-4.1l.85-1.1c.36-.47.33-1.14-.07-1.59L8.43 5.3a1.25 1.25 0 0 0-1.66-.13l-1.25.99c-.67.53-1.04 1.34-.87 2.17"/>'
+            '<path d="M14.5 3.5a6.5 6.5 0 0 1 6 6M14 7a3 3 0 0 1 3 3"/></svg>')
+    mail = ('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="m2 6 6.91 3.92c2.55 1.44 3.63 1.44 6.18 0L22 6"/><path d="M2.02 13.48c.06 3.07.1 4.6 1.23 5.74 1.13 1.14 2.7 1.18 5.86 1.26 1.94.05 3.86.05 5.8 0 3.16-.08 4.73-.12 5.86-1.26 1.13-1.14 1.17-2.67 1.23-5.74.02-.98.02-1.96 0-2.96-.06-3.07-.1-4.6-1.23-5.74-1.13-1.14-2.7-1.18-5.86-1.26a115 115 0 0 0-5.8 0c-3.16.08-4.73.12-5.86 1.26C2.12 5.92 2.08 7.45 2.02 10.52c-.02 1-.02 1.98 0 2.96Z"/></svg>')
+    up = ('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+          '<path d="M12 21V8M7 12l5-5 5 5M5 3h14"/></svg>')
+    return (f'\n  <div class="fab" aria-label="{t("Liên hệ nhanh", "Quick contact")}">'
+            f'<a class="fab__btn" href="{PHONE_HREF}" aria-label="{t("Gọi hotline", "Call hotline")}"><span class="fab__tip">(+84) 868 208 111</span>{call}</a>'
+            f'<a class="fab__btn" href="mailto:{FOOTER_EMAIL}" aria-label="{t("Gửi email", "Send email")}"><span class="fab__tip">{FOOTER_EMAIL}</span>{mail}</a>'
+            f'<span class="fab__line" aria-hidden="true"></span>'
+            f'<button type="button" class="fab__btn fab__btn--top" data-totop aria-label="{t("Lên đầu trang", "Back to top")}">{up}</button>'
+            '</div>')
+
+
 def layout(page):
     title = page["title"]
     full_title = title if CUR_KEY == "home" else f"{title} | SMCTech"
@@ -447,6 +464,7 @@ def layout(page):
 {page["body"]}
   </main>
 {footer()}
+{fab()}
 
   <script src="{rel()}js/main.js"></script>
 </body>

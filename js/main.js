@@ -450,3 +450,17 @@
     });
   }
 })();
+
+/* ---- Nút nổi: hiện nút lên đầu trang khi đã cuộn ---- */
+(function () {
+  var fab = document.querySelector('.fab');
+  if (!fab) return;
+  var top = fab.querySelector('[data-totop]');
+  var onScroll = function () { fab.classList.toggle('is-scrolled', window.scrollY > 600); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  top.addEventListener('click', function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+})();

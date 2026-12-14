@@ -144,7 +144,7 @@ def home():
 
     # ---- 1. Hero: slide đầu là video nền chạy lặp, các slide sau là ảnh; nút XEM VIDEO mở popup
     video = img_h("hero-video.mp4")
-    slides = ["cap-2.jpg", "menu-bg.jpg", "process-bg.jpg"]
+    slides = ["cap-2.jpg", "menu-bg-v2.jpg", "process-bg.jpg"]
     parts = [f'<div class="h2-hero__slide h2-hero__slide--video is-active">'
              f'<video class="h2-hero__bgvideo" src="{video}" poster="{img_h("hero-1.jpg")}" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></div>']
     for s_ in slides:
