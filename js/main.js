@@ -11,20 +11,23 @@
     onScroll();
   }
 
-  /* Menu toàn màn hình (thiết kế mới) */
+  /* Menu toàn màn hình: tấm nền trượt xuống, chữ hiện lần lượt */
   var toggle = document.getElementById('navToggle');
   var mnav = document.getElementById('mnav');
   if (toggle && mnav) {
     var label = toggle.querySelector('.hd__menu-label');
-    var setOpen = function (open) {
-      mnav.classList.toggle('is-open', open);
-      document.body.classList.toggle('menu-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      if (label) label.textContent = open ? toggle.dataset.labelClose : toggle.dataset.labelOpen;
-      if (open) { mnav.hidden = false; } else { setTimeout(function () { if (!mnav.classList.contains('is-open')) mnav.hidden = true; }, 250); }
-    };
-    toggle.addEventListener('click', function () { setOpen(!mnav.classList.contains('is-open')); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mnav.classList.contains('is-open')) { setOpen(false); toggle.focus(); } });
+    var sub = mnav.querySelector('.mnav__sub');
+    var feat = mnav.querySelector('.mnav__feat');
+    var bottom = mnav.querySelector('.mnav__bottom');
+    var main = mnav.querySelector('.mnav__main');
+    var canHover = window.matchMedia('(hover: hover) and (min-width: 901px)');
+    var closeTimer = null;
+
+    // thứ tự xuất hiện của từng dòng
+    mnav.querySelectorAll('.mnav__list').forEach(function (ul) {
+      Array.prototype.forEach.call(ul.children, function (li, k) { li.style.setProperty('--i', k); });
+    });
+    var setBase = function (el, ms) { if (el) el.style.setProperty('--base', ms + 'ms'); };
 
     var panelLinks = mnav.querySelectorAll('[data-panel]');
     var showPanel = function (id) {
@@ -35,19 +38,55 @@
       });
       mnav.querySelectorAll('[data-panel-id]').forEach(function (p) { p.classList.toggle('is-active', p.dataset.panelId === id); });
     };
-    var canHover = window.matchMedia('(hover: hover) and (min-width: 901px)');
+    var defaultPanel = function () {
+      var cur = mnav.querySelector('.mnav__item.is-current [data-panel]');
+      return cur ? cur.dataset.panel : (canHover.matches ? 'svc' : null);
+    };
+
+    var lockScroll = function (on) {
+      if (on) {
+        var sw = window.innerWidth - document.documentElement.clientWidth;
+        if (sw > 0) document.body.style.paddingRight = sw + 'px';
+      } else document.body.style.paddingRight = '';
+      document.body.classList.toggle('menu-open', on);
+    };
+    var isOpen = function () { return mnav.classList.contains('is-open') && !mnav.classList.contains('is-closing'); };
+    var open = function () {
+      clearTimeout(closeTimer);
+      mnav.classList.remove('is-closing');
+      showPanel(defaultPanel());
+      setBase(main, 260); setBase(sub, 420); setBase(feat, 520); setBase(bottom, 700);
+      mnav.hidden = false;
+      mnav.scrollTop = 0;
+      void mnav.offsetWidth;            // để transition chạy từ trạng thái đóng
+      mnav.classList.add('is-open');
+      lockScroll(true);
+      toggle.setAttribute('aria-expanded', 'true');
+      if (label) label.textContent = toggle.dataset.labelClose;
+      // sau khi mở xong, đổi menu con thì chữ hiện ngay, không chờ
+      setTimeout(function () { if (isOpen()) setBase(sub, 0); }, 900);
+    };
+    var close = function () {
+      if (!mnav.classList.contains('is-open')) return;
+      mnav.classList.add('is-closing');
+      toggle.setAttribute('aria-expanded', 'false');
+      if (label) label.textContent = toggle.dataset.labelOpen;
+      closeTimer = setTimeout(function () {
+        mnav.classList.remove('is-open', 'is-closing');
+        mnav.hidden = true;
+        lockScroll(false);
+      }, 680);
+    };
+    toggle.addEventListener('click', function () { isOpen() ? close() : open(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { close(); toggle.focus(); } });
+
     panelLinks.forEach(function (l) {
-      l.addEventListener('mouseenter', function () { if (canHover.matches) showPanel(l.dataset.panel); });
-      l.addEventListener('focus', function () { showPanel(l.dataset.panel); });
+      l.addEventListener('mouseenter', function () { if (canHover.matches && !l.classList.contains('is-on')) showPanel(l.dataset.panel); });
+      l.addEventListener('focus', function () { if (!l.classList.contains('is-on')) showPanel(l.dataset.panel); });
       l.addEventListener('click', function (e) {
         if (!l.classList.contains('is-on')) { e.preventDefault(); showPanel(l.dataset.panel); }
       });
     });
-    mnav.querySelectorAll('.mnav__main > .mnav__item > .mnav__link:not([data-panel])').forEach(function (l) {
-      l.addEventListener('mouseenter', function () { if (canHover.matches) showPanel(null); });
-    });
-    var cur = mnav.querySelector('.mnav__item.is-current [data-panel]');
-    showPanel(cur ? cur.dataset.panel : 'svc');
   }
 
   /* Slider Hero (slide đầu là video nền; không tự chuyển để video chạy lặp) */

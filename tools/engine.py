@@ -289,7 +289,7 @@ def header(active):
              f'<span class="ic-chev ic-chev--on" aria-hidden="true"><img src="{img_h("ic-chevron-orange.svg")}" alt=""></span>')
 
     def item(key, label, panel=None):
-        cur = " is-current" if key == active or (key == "home" and CUR_KEY == "home") else ""
+        cur = " is-current" if key == active and key != "home" else ""
         if panel:
             return (f'<li class="mnav__item{cur}"><a href="{u(key)}" class="mnav__link" data-panel="{panel}" '
                     f'aria-expanded="false">{label}{chevs}</a></li>')
