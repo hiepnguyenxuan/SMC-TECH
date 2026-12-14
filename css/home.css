@@ -862,3 +862,12 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
   body:has(.hd.is-compact) .mnav { top: 56px; }
 }
 @media (prefers-reduced-motion: reduce) { .hd, .hd__logo img { transition: none; } }
+
+/* ===== Giới thiệu thu gọn theo Figma (section 938: ảnh 876×560, ô số liệu cao 200) ===== */
+.h2-about__img img { aspect-ratio: 876 / 560; }
+.h2-stat { min-height: 200px; justify-content: center; padding: 0 48px; }
+@media (max-width: 1600px) { .h2-stat { min-height: 180px; padding: 0 32px; } }
+@media (max-width: 1280px) { .h2-stat { min-height: 160px; } }
+@media (max-width: 640px)  { .h2-stat { min-height: 0; padding: 32px 24px; } }
+/* Tiêu đề Giới thiệu: Figma rộng 876 (tràn nhẹ sang gap 72) → giữ 1 dòng ở màn rộng */
+@media (min-width: 1601px) { .h2-about__text > .h2-title { white-space: nowrap; } }
