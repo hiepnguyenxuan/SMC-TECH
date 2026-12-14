@@ -1000,3 +1000,6 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
 .mnav__lang-sep { height: 18px; background: rgba(255,255,255,.12); }
 @media (max-width: 1600px) { .mnav__link { font-size: 24px; line-height: 32px; } }
 @media (max-width: 640px)  { .mnav__link { font-size: 20px; line-height: 28px; padding: 14px 0; } }
+/* Menu mở rộng: gradient mới trong Figma (cam 48% ở đáy, trong suốt ở 66.5%), nền #1a1d21 */
+.mnav__bg { background: #1a1d21; }
+.mnav__bg::after { background: linear-gradient(to top, rgba(244,82,1,.48) 0%, rgba(22,22,22,0) 66.5%); }
