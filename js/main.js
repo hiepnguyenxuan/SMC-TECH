@@ -6,7 +6,14 @@
   /* Header: bóng đổ khi cuộn */
   var header = document.getElementById('header');
   if (header) {
-    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 10); };
+    var compact = false;
+    var onScroll = function () {
+      var y = window.scrollY;
+      header.classList.toggle('is-scrolled', y > 10);
+      /* thu gọn khi đã cuộn qua phần đầu trang; ngưỡng trễ để không nhấp nháy */
+      if (!compact && y > 240) { compact = true; header.classList.add('is-compact'); }
+      else if (compact && y < 120) { compact = false; header.classList.remove('is-compact'); }
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
