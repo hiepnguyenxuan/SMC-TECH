@@ -391,12 +391,15 @@ def footer():
         </div>
         <span class="ft__vline" aria-hidden="true"></span>
         <div class="ft__map">
-          <a class="ft__map-img" href="{MAPS_URL}" target="_blank" rel="noopener" aria-label="{t("Mở bản đồ Google Maps", "Open Google Maps")}">
-            <img src="{img_h("map.jpg")}" alt="" loading="lazy">
-          </a>
-          <div class="ft__map-bar">
-            <p>{t("Bản đồ chỉ đường tới SMC Tech", "Directions to SMC Tech")}</p>
-            <a href="{MAPS_URL}" target="_blank" rel="noopener" class="hbtn hbtn--line-gray">{t("Xem chỉ đường trên Google Maps", "Get directions on Google Maps")}{ic_arrow("gray", "sm")}</a>
+          <div class="ft__map-box">
+            <a class="ft__map-img" href="{MAPS_URL}" target="_blank" rel="noopener" aria-label="{t("Mở bản đồ Google Maps", "Open Google Maps")}">
+              <img src="{img_h("map-v2.jpg")}" alt="" loading="lazy">
+            </a>
+            <span class="ft__map-blur" aria-hidden="true"></span>
+            <div class="ft__map-bar">
+              <p>{t("Bản đồ chỉ đường tới SMC Tech", "Directions to SMC Tech")}</p>
+              <a href="{MAPS_URL}" target="_blank" rel="noopener" class="hbtn hbtn--white-sm">{t("Xem Google Maps", "View Google Maps")}{ic_arrow("gray", "sm")}</a>
+            </div>
           </div>
         </div>
       </div>

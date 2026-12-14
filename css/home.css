@@ -1013,3 +1013,23 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
 .hbtn--line-orange { background: transparent; color: var(--h-orange); border-color: var(--h-orange); }
 .hbtn--line-orange:hover { background: var(--h-orange); color: #fff; }
 .hbtn--line-orange:hover img { filter: brightness(0) invert(1); }
+
+/* Chân trang: bản đồ theo Figma mới (118:1102) – khung 295, bo góc 2, blur mờ dần ở đáy, chú thích + nút nằm đè góc phải dưới */
+.ft__map { gap: 0; }
+.ft__map-box { position: relative; height: 295px; border-radius: 2px; overflow: hidden; background: #a39c90; }
+.ft__map-box .ft__map-img { position: absolute; inset: 0; display: block; height: auto; min-height: 0; border: 0; border-radius: 0; }
+.ft__map-blur { position: absolute; left: 0; right: 0; bottom: 0; height: 90px; pointer-events: none;
+  background: linear-gradient(to top, rgba(0,0,0,.32) 21.5%, rgba(0,0,0,0) 100%);
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.6) 45%, transparent 100%); mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.6) 45%, transparent 100%); }
+.ft__map-box .ft__map-bar { position: absolute; right: 0; bottom: 0; display: flex; align-items: center; gap: 24px; padding: 24px; flex-wrap: nowrap; font: 500 16px/24px var(--f-body); color: #fff; }
+.ft__map-bar p { margin: 0; text-shadow: 0 1px 8px rgba(0,0,0,.25); }
+.hbtn--white-sm { background: #fff; color: var(--h-gray); border-color: #fff; border-radius: 2px; padding: 8px 20px; font: 500 14px/24px var(--f-body); gap: 4px; }
+.hbtn--white-sm:hover { background: var(--h-orange); border-color: var(--h-orange); color: #fff; }
+.hbtn--white-sm:hover img { filter: brightness(0) invert(1); }
+@media (max-width: 900px) { .ft__map-box { height: 260px; } }
+@media (max-width: 640px) {
+  .ft__map-box { height: 240px; }
+  .ft__map-box .ft__map-bar { left: 0; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; }
+  .ft__map-blur { height: 140px; }
+}
