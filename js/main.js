@@ -244,6 +244,19 @@
       kids.forEach(function (el, i) { mark(el, i ? 'right' : 'left'); });
     });
 
+    // Trang con: banner, hàng dịch vụ, năng lực, thông số, aside, thiết bị, FAQ
+    all('.h2-phero__content > *', function (el) { mark(el, 'up'); });
+    all('.h2-svcrow', function (r) {
+      var rev = r.classList.contains('h2-svcrow--rev');
+      mark(r.querySelector('.h2-svcrow__img'), rev ? 'right' : 'left', 'rv-hud');
+      r.querySelectorAll('.h2-svcrow__body > *').forEach(function (el) { mark(el, rev ? 'left' : 'right'); });
+    });
+    all('.h2-feat', function (el, i) { mark(el, i % 2 ? 'right' : 'left', 'rv-hud'); });
+    all('.h2-ov__label, .h2-spec, .h2-ov .h2-note', function (el) { mark(el, 'up'); });
+    all('.h2-aside > *', function (el) { mark(el, 'right'); });
+    all('.h2-equip li', function (el) { mark(el, 'left'); });
+    all('.h2-faq__item', function (el) { mark(el, 'up'); });
+
     var targets = document.querySelectorAll('[data-rv]');
     if (!targets.length) return;
     root.classList.add('rv-on');

@@ -596,29 +596,37 @@ def careers():
 
 @route("services", "vi/dich-vu/", "en/services/")
 def services():
-    hero = page_hero(t("DỊCH VỤ", "SERVICES"), t("Gia công trọn gói, từ tấm phôi đến thành phẩm", "End-to-end manufacturing, from sheet blank to finished part"),
-                     t("Ba nhóm dịch vụ khép kín trong một nhà máy giúp rút ngắn thời gian, giảm chi phí vận chuyển và kiểm soát chất lượng xuyên suốt.",
-                       "Three integrated service lines in one factory shorten lead times, cut logistics costs and keep quality under control at every step."),
-                     [(t("Dịch vụ", "Services"), None)])
+    import blocks as B
+    from engine import img_h, ic_arrow
+    hero = B.page_hero(t("DỊCH VỤ", "SERVICES"),
+                       t("Gia công trọn gói, từ tấm phôi đến thành phẩm", "End-to-end manufacturing, from sheet blank to finished part"),
+                       t("Ba nhóm dịch vụ khép kín trong một nhà máy giúp rút ngắn thời gian, giảm chi phí vận chuyển và kiểm soát chất lượng xuyên suốt.",
+                         "Three integrated service lines in one factory shorten lead times, cut logistics costs and keep quality under control at every step."),
+                       [(t("Dịch vụ", "Services"), None)], img_h("svc-sheet.jpg"),
+                       B.cta_btn() + f'<a href="#ds-dich-vu" class="hbtn hbtn--glass hbtn--lg">{t("Xem các dịch vụ", "Browse services")}{ic_arrow("white")}</a>')
     rows = []
     for i, s in enumerate(SERVICES):
-        rev = " service-row--reverse" if i % 2 else ""
-        caps = check_list([L(c[0]) for c in s["caps"]])
-        rows.append(f'''<article class="service-row{rev}">
-  <a href="{u(s["key"])}" class="service-row__img"><img src="{img(s["img"])}" alt="{esc(L(s["alt"]))}" loading="lazy"></a>
-  <div class="service-row__body">
-    <span class="service-card__num">{s["num"]}</span>
-    <h2 class="service-row__title">{s["name"]}</h2>
-    <p class="service-card__sub">{L(s["sub"])}</p>
-    <p class="service-row__desc">{L(s["intro"])}</p>
-    {caps}
-    {btn(t("Xem chi tiết", "Learn more"), u(s["key"]), "outline-light")}
+        caps = "".join(f'<li>{L(c[0])}</li>' for c in s["caps"])
+        rows.append(f'''<article class="h2-svcrow{" h2-svcrow--rev" if i % 2 else ""}">
+  <a href="{u(s["key"])}" class="h2-svcrow__img" tabindex="-1"><img src="{img_h(B.SVC_IMG[s["key"]])}" alt="{esc(L(s["alt"]))}" loading="lazy"></a>
+  <div class="h2-svcrow__body">
+    <p class="h2-card__num">[ {s["num"]} ]</p>
+    <h2 class="h2-svcrow__title"><a href="{u(s["key"])}">{s["name"]}</a></h2>
+    <p class="h2-svcrow__sub">{L(s["sub"])}</p>
+    <p class="h2-svcrow__desc">{L(s["intro"])}</p>
+    <ul class="h2-checks">{caps}</ul>
+    <div class="h2-actions">{B.detail(u(s["key"]))}{B.more(t("Nhận báo giá", "Get a quote"), u("rfq"))}</div>
   </div>
 </article>''')
-    list_sec = f'<section class="section"><div class="container service-rows">{"".join(rows)}</div></section>'
-    process = section(heading(t("MỘT ĐIỂM ĐẾN", "ONE-STOP SERVICE"), t("Toàn bộ quy trình trong một nhà máy", "Every process under one roof"))
-                      + process_steps(), "section--gray")
-    body = hero + list_sec + process + cta_band()
+    lst = f'''<section class="h2-sec" id="ds-dich-vu">
+  {B.head(t("BA NHÓM DỊCH VỤ", "THREE SERVICE LINES"), t("Một nhà máy, trọn vẹn chuỗi gia công", "One factory, the full fabrication chain"),
+          t("Từ tấm phôi, khung hàn đến bề mặt hoàn thiện, mọi công đoạn được thực hiện và kiểm soát tại nhà máy SMCTech.",
+            "From blank sheet and welded frame to finished surface, every step is carried out and controlled in the SMCTech factory."))}
+  <div class="h2-svcrows">{"".join(rows)}</div>
+</section>'''
+    body = ('<div class="h2">' + hero + lst + B.process_section()
+            + B.industries_section(["ind-semi", "ind-auto", "ind-elec"], gray=True)
+            + B.projects_section(gray=False) + B.rfq_section() + "</div>")
     return page(t("Dịch vụ", "Services"),
                 t("Dịch vụ của SMCTech: gia công kim loại tấm, chế tạo khung máy và xử lý bề mặt trong một nhà máy.",
                   "SMCTech services: sheet metal fabrication, machine frame manufacturing and surface treatment under one roof."), "services", body)
@@ -626,41 +634,60 @@ def services():
 
 def make_service(s):
     def render():
-        hero = page_hero(f'{t("DỊCH VỤ", "SERVICE")} {s["num"]}', s["name"], L(s["desc"]),
-                         [(t("Dịch vụ", "Services"), "services"), (s["name"], None)], s["img"],
-                         btn(t("Gửi bản vẽ nhận báo giá", "Send a drawing for a quote"), u("rfq")), alt=L(s["alt"]))
-        caps = feature_grid([(f"{i + 1:02d}", L(a), L(b)) for i, (a, b) in enumerate(s["caps"])], 2)
-        specs = spec_table([(L(k), L(v)) for k, v in s["specs"]])
-        overview = f'''<section class="section"><div class="container layout-aside">
-  <div class="layout-aside__main">
-    {heading(t("TỔNG QUAN", "OVERVIEW"), L(s["sub"]), L(s["intro"]))}
-    <h2 class="block-title">{t("Năng lực chính", "Key capabilities")}</h2>
-    {caps}
-    <h2 class="block-title">{t("Thông số tham khảo", "Reference specifications")}</h2>
-    {specs}
-    {note(t("Thông số tham khảo – cần khách hàng xác nhận trước khi công bố.", "Reference specifications – to be confirmed by the client before publishing."))}
-  </div>
-  <aside class="layout-aside__side">
-    {aside_cta()}
-    <div class="aside-card"><h3>{t("Dịch vụ khác", "Other services")}</h3>
-      {"".join(f'<a class="aside-card__link" href="{u(o["key"])}">{arrow(o["name"])}</a>' for o in SERVICES if o is not s)}
+        import blocks as B
+        from engine import img_h, ic_arrow
+        hero = B.page_hero(f'{t("DỊCH VỤ", "SERVICE")} {s["num"]}', s["name"], L(s["desc"]),
+                           [(t("Dịch vụ", "Services"), "services"), (s["name"], None)], img_h(B.SVC_IMG[s["key"]]),
+                           B.cta_btn() + f'<a href="{u("doc-request")}?doc=profile" class="hbtn hbtn--glass hbtn--lg">{t("Tải hồ sơ năng lực", "Download company profile")}{ic_arrow("white")}</a>')
+        feats = "".join(f'''<div class="h2-feat">
+      <p class="h2-card__num">[ {i + 1:02d} ]</p>
+      <h3 class="h2-feat__title">{L(a)}</h3>
+      <p class="h2-feat__text">{L(b)}</p>
+    </div>''' for i, (a, b) in enumerate(s["caps"]))
+        specs = "".join(f'<tr><th scope="row">{L(k)}</th><td>{L(v)}</td></tr>' for k, v in s["specs"])
+        others = "".join(f'<a class="h2-aside__link" href="{u(o["key"])}"><span>[ {o["num"]} ]</span>{o["name"]}{ic_arrow("gray", "sm")}</a>'
+                         for o in SERVICES if o is not s)
+        overview = f'''<section class="h2-sec">
+  <div class="h2-ov">
+    <div class="h2-ov__main">
+      {B.head(t("TỔNG QUAN", "OVERVIEW"), L(s["sub"]), L(s["intro"]))}
+      <h3 class="h2-ov__label">{t("Năng lực chính", "Key capabilities")}</h3>
+      <div class="h2-feats">{feats}</div>
+      <h3 class="h2-ov__label">{t("Thông số tham khảo", "Reference specifications")}</h3>
+      <table class="h2-spec"><tbody>{specs}</tbody></table>
+      <p class="h2-note">{t("Thông số tham khảo – cần khách hàng xác nhận trước khi công bố.", "Reference specifications – to be confirmed by the client before publishing.")}</p>
     </div>
-  </aside>
-</div></section>'''
-        equip = f'''<section class="section section--dark"><div class="container">
-  {heading(t("THIẾT BỊ SỬ DỤNG", "EQUIPMENT USED"), t("Máy móc phục vụ dịch vụ này", "Machines behind this service"))}
-  <div class="equip-wrap">{equip_rows(s["equipment"])}</div>
-  {btn(t("Xem toàn bộ thiết bị", "View all equipment"), u("capability"), "outline-dark")}
-</div></section>'''
-        inds = section(heading(t("NGÀNH ỨNG DỤNG", "INDUSTRIES"), t("Phục vụ các ngành", "Industries served"))
-                       + '<div class="grid-3">' + "".join(industry_tile(IND[k]) for k in s["industries"]) + "</div>")
-        prj = section(section_head(t("DỰ ÁN LIÊN QUAN", "RELATED PROJECTS"), t("Dự án tiêu biểu", "Featured projects"), None,
-                                   btn(t("Xem tất cả dự án", "All projects"), u("projects"), "outline-light"))
-                      + '<div class="grid-3">' + "".join(project_card(PRJ[k]) for k in s["projects"]) + "</div>", "section--gray")
-        faq_sec = section(heading(t("CÂU HỎI THƯỜNG GẶP", "FAQ"), t("Giải đáp nhanh", "Quick answers"))
-                          + faq([(L(q), L(a)) for q, a in s["faq"]])
-                          + f'<p class="section__more">{link_arrow(t("Xem tất cả câu hỏi", "See all FAQs"), u("faq"))}</p>')
-        body = hero + overview + equip + inds + prj + faq_sec + cta_band()
+    <aside class="h2-aside">
+      <div class="h2-aside__quote">
+        {B.gim(t("BÁO GIÁ NHANH", "FAST QUOTE"), True)}
+        <h3>{t("Cần báo giá cho bản vẽ của bạn?", "Need a quote for your drawing?")}</h3>
+        <p>{t("Gửi file STEP, DWG, DXF hoặc PDF, kỹ sư SMCTech sẽ phản hồi kèm góp ý DFM.", "Send STEP, DWG, DXF or PDF files and our engineers will reply with DFM feedback.")}</p>
+        <a href="{u("rfq")}" class="hbtn hbtn--white">{t("Gửi bản vẽ", "Send drawing")}{ic_arrow("orange", "sm")}</a>
+        <a class="h2-aside__phone" href="{PHONE_HREF}"><img src="{img_h("ic-call.svg")}" alt="" width="20" height="20">Hotline {PHONE}</a>
+      </div>
+      <div class="h2-aside__box">
+        <p class="h2-aside__title">{t("Dịch vụ khác", "Other services")}</p>
+        {others}
+      </div>
+    </aside>
+  </div>
+</section>'''
+        eq = []
+        for k in s["equipment"]:
+            name, model, qty, _ = EQUIPMENT[k]
+            eq.append(f'<li><span class="h2-equip__name">{L(name)}</span><span class="h2-equip__model">{L(model)}</span><span class="h2-equip__qty">{qty} {t("máy", "units" if str(qty).lstrip("0") != "1" else "unit")}</span></li>')
+        equip = f'''<section class="h2-sec h2-sec--dark">
+  {B.head(t("THIẾT BỊ SỬ DỤNG", "EQUIPMENT USED"), t("Máy móc phục vụ dịch vụ này", "Machines behind this service"),
+          t("Thiết bị từ các hãng hàng đầu Nhật Bản, Thụy Sĩ, bảo trì định kỳ và hiệu chuẩn theo ISO 9001:2015.",
+            "Equipment from leading Japanese and Swiss makers, maintained and calibrated to ISO 9001:2015."),
+          f'<a href="{u("capability")}" class="hbtn hbtn--glass">{t("Xem toàn bộ thiết bị", "View all equipment")}{ic_arrow("white", "sm")}</a>', light=True)}
+  <ul class="h2-equip">{"".join(eq)}</ul>
+</section>'''
+        body = ('<div class="h2">' + hero + overview + equip
+                + B.industries_section(s["industries"], t("NGÀNH ỨNG DỤNG", "INDUSTRIES"))
+                + B.projects_section(s["projects"], t("DỰ ÁN LIÊN QUAN", "RELATED PROJECTS"))
+                + B.faq_section([(L(q), L(a)) for q, a in s["faq"]])
+                + B.rfq_section() + "</div>")
         return page(s["name"], L(s["desc"]), "services", body)
     return render
 
