@@ -50,24 +50,59 @@
     showPanel(cur ? cur.dataset.panel : 'svc');
   }
 
-  /* Slider ảnh Hero */
+  /* Slider Hero (slide đầu là video nền; không tự chuyển để video chạy lặp) */
   document.querySelectorAll('[data-slider]').forEach(function (el) {
     var slides = el.querySelectorAll('.h2-hero__slide');
     var dots = el.querySelectorAll('.h2-dot');
+    var bg = el.querySelector('.h2-hero__bgvideo');
     if (slides.length < 2) return;
-    var i = 0, timer;
+    var i = 0;
     var go = function (n) {
       i = (n + slides.length) % slides.length;
       slides.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
       dots.forEach(function (d, k) { d.classList.toggle('is-active', k === i); d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      if (bg) { if (slides[i].contains(bg)) { var pr = bg.play(); if (pr && pr.catch) pr.catch(function () {}); } else bg.pause(); }
     };
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var restart = function () { clearInterval(timer); if (!reduce) timer = setInterval(function () { go(i + 1); }, 6000); };
-    dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); restart(); }); });
-    var next = el.querySelector('[data-slide-next]');
-    if (next) next.addEventListener('click', function () { go(i + 1); restart(); });
-    restart();
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
+    var next = el.querySelector('[data-slide-next]'), prev = el.querySelector('[data-slide-prev]');
+    if (next) next.addEventListener('click', function () { go(i + 1); });
+    if (prev) prev.addEventListener('click', function () { go(i - 1); });
+    if (bg && window.matchMedia('(prefers-reduced-motion: reduce)').matches) bg.pause();
   });
+
+  /* Popup xem video */
+  (function () {
+    var modal = document.getElementById('videoModal');
+    if (!modal) return;
+    var player = modal.querySelector('video');
+    var bg = document.querySelector('.h2-hero__bgvideo');
+    var opener = null;
+    var open = function (src, btn) {
+      opener = btn;
+      if (player.getAttribute('src') !== src) player.setAttribute('src', src);
+      modal.hidden = false;
+      requestAnimationFrame(function () { modal.classList.add('is-open'); });
+      document.body.classList.add('video-open');
+      if (bg) bg.pause();
+      player.currentTime = 0;
+      player.muted = false;
+      var pr = player.play(); if (pr && pr.catch) pr.catch(function () {});
+      modal.querySelector('.vmodal__close').focus();
+    };
+    var close = function () {
+      modal.classList.remove('is-open');
+      document.body.classList.remove('video-open');
+      player.pause();
+      setTimeout(function () { if (!modal.classList.contains('is-open')) modal.hidden = true; }, 300);
+      if (bg && bg.closest('.is-active')) { var pr = bg.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      if (opener) opener.focus();
+    };
+    document.querySelectorAll('[data-video-open]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); open(b.getAttribute('data-video-open'), b); });
+    });
+    modal.querySelectorAll('[data-video-close]').forEach(function (b) { b.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('is-open')) close(); });
+  })();
 
   /* Năng lực thiết bị: chọn máy → đổi ảnh, thanh cuộn tự vẽ */
   document.querySelectorAll('[data-cap]').forEach(function (el) {

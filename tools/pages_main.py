@@ -141,23 +141,34 @@ def home():
     next_btn = (f'<button type="button" class="h2-next" data-carousel-next aria-label="{t("Xem tiếp", "Next")}">'
                 f'<img src="{img_h("ic-chevron-right.svg")}" alt="" width="8" height="14"></button>')
 
-    # ---- 1. Hero slider
-    slides = ["hero-1.jpg", "cap-2.jpg", "menu-bg.jpg", "process-bg.jpg"]
-    parts = []
-    for i, s in enumerate(slides):
-        attr = 'fetchpriority="high"' if i == 0 else 'loading="lazy"'
-        parts.append(f'<div class="h2-hero__slide{" is-active" if i == 0 else ""}"><img src="{img_h(s)}" alt="" {attr}></div>')
-    slide_html = "".join(parts)
-    dots = "".join(f'<button type="button" class="h2-dot{" is-active" if i == 0 else ""}" aria-label="Slide {i + 1}"></button>'
-                   for i in range(len(slides)))
-    hero = f'''<section class="h2-hero" data-slider aria-label="{t("Hình ảnh nhà máy SMC Tech", "SMC Tech factory images")}">
-  <h1 class="sr-only">{t("SMCTech – Gia công kim loại tấm, khung máy và xử lý bề mặt", "SMCTech – Sheet metal, machine frames and surface finishing")}</h1>
-  <div class="h2-hero__slides">{slide_html}</div>
+    # ---- 1. Hero: slide đầu là video nền chạy lặp, các slide sau là ảnh; nút XEM VIDEO mở popup
+    video = img_h("hero-video.mp4")
+    slides = ["cap-2.jpg", "menu-bg.jpg", "process-bg.jpg"]
+    parts = [f'<div class="h2-hero__slide h2-hero__slide--video is-active">'
+             f'<video class="h2-hero__bgvideo" src="{video}" poster="{img_h("hero-1.jpg")}" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></div>']
+    for s_ in slides:
+        parts.append(f'<div class="h2-hero__slide"><img src="{img_h(s_)}" alt="" loading="lazy"></div>')
+    n = len(parts)
+    dots = "".join(f'<button type="button" class="h2-dot{" is-active" if i == 0 else ""}" aria-label="Slide {i + 1}"></button>' for i in range(n))
+    chev = f'<img src="{img_h("ic-chevron-right.svg")}" alt="" width="8" height="14">'
+    hero = f'''<section class="h2-hero" data-slider aria-label="{t("Video và hình ảnh nhà máy SMC Tech", "SMC Tech factory video and images")}">
+  <div class="h2-hero__slides">{"".join(parts)}</div>
   <div class="h2-hero__shade" aria-hidden="true"></div>
-  <a href="{u("gallery")}" class="h2-hero__video">{t("XEM VIDEO", "WATCH VIDEO")}<img src="{img_h("ic-play.svg")}" alt="" width="20" height="20"></a>
+  <div class="h2-hero__content">
+    <h1 class="h2-hero__title">SMC TECH<br>PRODUCT LEADING SOLUTION</h1>
+    <button type="button" class="h2-hero__video" data-video-open="{video}" aria-haspopup="dialog">{t("XEM VIDEO", "WATCH VIDEO")}<img src="{img_h("ic-play.svg")}" alt="" width="20" height="20"></button>
+  </div>
   <div class="h2-hero__dots">{dots}</div>
-  <button type="button" class="h2-next h2-hero__next" data-slide-next aria-label="{t("Ảnh tiếp theo", "Next image")}"><img src="{img_h("ic-chevron-right.svg")}" alt="" width="8" height="14"></button>
-</section>'''
+  <button type="button" class="h2-next h2-hero__prev" data-slide-prev aria-label="{t("Slide trước", "Previous slide")}">{chev}</button>
+  <button type="button" class="h2-next h2-hero__next" data-slide-next aria-label="{t("Slide tiếp theo", "Next slide")}">{chev}</button>
+</section>
+<div class="vmodal" id="videoModal" role="dialog" aria-modal="true" aria-label="{t("Video giới thiệu SMC Tech", "SMC Tech introduction video")}" hidden>
+  <div class="vmodal__backdrop" data-video-close></div>
+  <div class="vmodal__box">
+    <button type="button" class="vmodal__close" data-video-close aria-label="{t("Đóng video", "Close video")}"><img src="{img_h("ic-close.svg")}" alt="" width="16" height="16"></button>
+    <video class="vmodal__video" controls playsinline preload="none"></video>
+  </div>
+</div>'''
 
     # ---- 2. About + stats
     stats = [("2018", t("Năm thành lập", "Founded")),

@@ -51,14 +51,24 @@
   </div>
 
   <main>
-<div class="h2"><section class="h2-hero" data-slider aria-label="SMC Tech factory images">
-  <h1 class="sr-only">SMCTech – Sheet metal, machine frames and surface finishing</h1>
-  <div class="h2-hero__slides"><div class="h2-hero__slide is-active"><img src="../assets/home/hero-1.jpg" alt="" fetchpriority="high"></div><div class="h2-hero__slide"><img src="../assets/home/cap-2.jpg" alt="" loading="lazy"></div><div class="h2-hero__slide"><img src="../assets/home/menu-bg.jpg" alt="" loading="lazy"></div><div class="h2-hero__slide"><img src="../assets/home/process-bg.jpg" alt="" loading="lazy"></div></div>
+<div class="h2"><section class="h2-hero" data-slider aria-label="SMC Tech factory video and images">
+  <div class="h2-hero__slides"><div class="h2-hero__slide h2-hero__slide--video is-active"><video class="h2-hero__bgvideo" src="../assets/home/hero-video.mp4" poster="../assets/home/hero-1.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></div><div class="h2-hero__slide"><img src="../assets/home/cap-2.jpg" alt="" loading="lazy"></div><div class="h2-hero__slide"><img src="../assets/home/menu-bg.jpg" alt="" loading="lazy"></div><div class="h2-hero__slide"><img src="../assets/home/process-bg.jpg" alt="" loading="lazy"></div></div>
   <div class="h2-hero__shade" aria-hidden="true"></div>
-  <a href="../en/projects/gallery/" class="h2-hero__video">WATCH VIDEO<img src="../assets/home/ic-play.svg" alt="" width="20" height="20"></a>
+  <div class="h2-hero__content">
+    <h1 class="h2-hero__title">SMC TECH<br>PRODUCT LEADING SOLUTION</h1>
+    <button type="button" class="h2-hero__video" data-video-open="../assets/home/hero-video.mp4" aria-haspopup="dialog">WATCH VIDEO<img src="../assets/home/ic-play.svg" alt="" width="20" height="20"></button>
+  </div>
   <div class="h2-hero__dots"><button type="button" class="h2-dot is-active" aria-label="Slide 1"></button><button type="button" class="h2-dot" aria-label="Slide 2"></button><button type="button" class="h2-dot" aria-label="Slide 3"></button><button type="button" class="h2-dot" aria-label="Slide 4"></button></div>
-  <button type="button" class="h2-next h2-hero__next" data-slide-next aria-label="Next image"><img src="../assets/home/ic-chevron-right.svg" alt="" width="8" height="14"></button>
-</section><section class="h2-about" id="gioi-thieu">
+  <button type="button" class="h2-next h2-hero__prev" data-slide-prev aria-label="Previous slide"><img src="../assets/home/ic-chevron-right.svg" alt="" width="8" height="14"></button>
+  <button type="button" class="h2-next h2-hero__next" data-slide-next aria-label="Next slide"><img src="../assets/home/ic-chevron-right.svg" alt="" width="8" height="14"></button>
+</section>
+<div class="vmodal" id="videoModal" role="dialog" aria-modal="true" aria-label="SMC Tech introduction video" hidden>
+  <div class="vmodal__backdrop" data-video-close></div>
+  <div class="vmodal__box">
+    <button type="button" class="vmodal__close" data-video-close aria-label="Close video"><img src="../assets/home/ic-close.svg" alt="" width="16" height="16"></button>
+    <video class="vmodal__video" controls playsinline preload="none"></video>
+  </div>
+</div><section class="h2-about" id="gioi-thieu">
   <div class="h2-about__main">
     <div class="h2-about__text">
       <p class="gim"><span></span>ABOUT US<span></span></p>
