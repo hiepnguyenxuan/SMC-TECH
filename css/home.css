@@ -983,3 +983,20 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
   -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.6) 40%, transparent 100%); mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.6) 40%, transparent 100%); }
 .h2-ind__shade { z-index: 2; background: linear-gradient(to top, rgba(0,0,0,.32) 21.5%, rgba(0,0,0,0) 100%); }
 .h2-ind__body { z-index: 3; }
+
+/* Menu mở rộng theo Figma (111:726): ảnh nền giữ màu 24% + gradient cam 48% từ đáy, chữ 24/32, dòng cao 72 */
+.mnav__bg img { filter: none; object-position: center top; }
+.mnav__bg::after { background: linear-gradient(to top, rgba(244,82,1,.48) 0%, rgba(22,22,22,0) 100%); }
+.mnav__inner { padding: 72px var(--h-pad) 48px; }
+.mnav__link { padding: 20px 0; font: 700 24px/32px var(--f-head); letter-spacing: -0.24px; }
+.mnav__feat { gap: 0; }
+.mnav__feat-img img { height: 240px; }
+.mnav__feat-title { font: 700 20px/28px var(--f-head); letter-spacing: -0.2px; margin: 24px 0 0; }
+.mnav__feat-text { margin-top: 12px; font: 400 14px/28px var(--f-body); color: #fff; }
+.mnav__feat > :last-child { margin-top: 24px; align-self: flex-start; }
+.mnav__bottom { padding-top: 48px; }
+.mnav__hotline { font: 400 16px/28px var(--f-body); }
+.mnav__lang-item { font: 500 14px/24px var(--f-body); letter-spacing: 0; }
+.mnav__lang-sep { height: 18px; background: rgba(255,255,255,.12); }
+@media (max-width: 1600px) { .mnav__link { font-size: 24px; line-height: 32px; } }
+@media (max-width: 640px)  { .mnav__link { font-size: 20px; line-height: 28px; padding: 14px 0; } }
