@@ -173,17 +173,26 @@
     }
   });
 
-  /* Carousel ngang (dự án, tin tức): nút → cuộn một thẻ */
+  /* Carousel ngang (dự án, tin tức): nút ← → cuộn một thẻ, ẩn nút khi ở đầu/cuối */
   document.querySelectorAll('[data-carousel]').forEach(function (el) {
     var track = el.querySelector('.h2-track');
     var next = el.querySelector('[data-carousel-next]');
-    if (!track || !next) return;
-    next.addEventListener('click', function () {
+    var prev = el.querySelector('[data-carousel-prev]');
+    if (!track) return;
+    var step = function () {
       var card = track.firstElementChild;
-      var step = card ? card.getBoundingClientRect().width + 24 : track.clientWidth;
-      var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-      track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + step });
-    });
+      return card ? card.getBoundingClientRect().width + 24 : track.clientWidth;
+    };
+    var update = function () {
+      var max = track.scrollWidth - track.clientWidth;
+      el.classList.toggle('is-start', track.scrollLeft <= 4);
+      el.classList.toggle('is-end', track.scrollLeft >= max - 4);
+    };
+    if (next) next.addEventListener('click', function () { track.scrollBy({ left: step() }); });
+    if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step() }); });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   });
 
   /* Hiệu ứng xuất hiện khi cuộn: mờ → rõ, bay vào lần lượt từ hai bên + vệt quét sáng */
@@ -224,7 +233,7 @@
     all('.h2-step', function (el, i) { mark(el, i % 2 ? 'right' : 'left'); });
     all('.h2-cap__list li', function (el) { mark(el, 'left'); });
     mark(document.querySelector('.h2-cap__media'), 'wipe-r', 'rv-scan');
-    all('.h2-logos__row li', function (el) { mark(el, 'zoom'); });
+    all('.h2-marquee', function (el, i) { mark(el, i % 2 ? 'right' : 'left'); });
     all('.h2-rfq__text > *', function (el) { mark(el, 'left'); });
     mark(document.querySelector('.h2-rfq__form'), 'right', 'rv-scan rv-hud');
     all('.ft__row', function (r) {

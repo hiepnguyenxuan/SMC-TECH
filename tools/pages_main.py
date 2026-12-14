@@ -138,8 +138,9 @@ def home():
         color = "orange" if kind == "line-orange" else "white"
         return f'<a href="{href}" class="hbtn hbtn--{kind}">{label}{ic_arrow(color, "sm")}</a>'
 
-    next_btn = (f'<button type="button" class="h2-next" data-carousel-next aria-label="{t("Xem tiếp", "Next")}">'
-                f'<img src="{img_h("ic-chevron-right.svg")}" alt="" width="8" height="14"></button>')
+    chev_r = f'<img src="{img_h("ic-chevron-right.svg")}" alt="" width="8" height="14">'
+    next_btn = (f'<button type="button" class="h2-next h2-prev" data-carousel-prev aria-label="{t("Quay lại", "Previous")}">{chev_r}</button>'
+                f'<button type="button" class="h2-next" data-carousel-next aria-label="{t("Xem tiếp", "Next")}">{chev_r}</button>')
 
     # ---- 1. Hero: slide đầu là video nền chạy lặp, các slide sau là ảnh; nút XEM VIDEO mở popup
     video = img_h("hero-video.mp4")
@@ -308,24 +309,37 @@ def home():
     projects = f'''<section class="h2-sec h2-sec--gray h2-sec--carousel" id="du-an">
   {head(t("DỰ ÁN &amp; THƯ VIỆN", "PROJECTS &amp; GALLERY"), t("Những dự án tiêu biểu", "Featured projects"), None,
         more(t("Tất cả dự án", "All projects"), u("projects")))}
-  <div class="h2-carousel" data-carousel>
+  <div class="h2-carousel is-start" data-carousel>
     <div class="h2-track">{prj_cards}</div>
     {next_btn}
   </div>
 </section>'''
 
-    # ---- 8. Clients
-    row1 = ["tuborg", "xiaomi", "daikin", "mango", "anz", "btpn", "mango", "anz", "btpn"]
-    row2 = ["tuborg", "xiaomi", "daikin", "mango", "anz", "btpn", None, "anz", "btpn"]
-    names = {"tuborg": "Tuborg", "xiaomi": "Xiaomi", "daikin": "Daikin", "mango": "Mango", "anz": "ANZ", "btpn": "BTPN Syariah"}
+    # ---- 8. Clients: 2 hàng logo chạy ngược chiều (marquee)
+    #   Logo đối tác thật lấy từ smctech.vn + logo demo (tên công ty hư cấu) trong assets/home/demo-logos
+    real = {"ipg": "IPG Photonics", "hyosung": "Hyosung Heavy Industries", "canon": "Canon", "ges": "GES", "fab9": "Fab9", "ard1": "ARD1"}
+    demo = {"mecora": "Mecora Metal Works", "truvolt": "Truvolt Electric", "halinex": "Halinex Semiconductor", "sonkai": "Sonkai Steel",
+            "pivora": "Pivora Robotics", "kavex": "Kavex Automation", "lumetric": "Lumetric Precision", "norfab": "Norfab Industrial",
+            "daren": "Daren Power Systems", "vinatek": "Vinatek Machinery"}
 
-    def logo_row(r):
-        return '<ul class="h2-logos__row">' + "".join(
-            f'<li><img src="{img_h("logo-" + n + ".svg")}" alt="{names[n]}" loading="lazy"></li>' if n else '<li></li>' for n in r) + "</ul>"
+    def logo_li(k, hidden=False):
+        src = img("logo-" + k + ".png") if k in real else img_h("demo-logos/" + k + ".svg")
+        cls = "h2-logo h2-logo--png" if k in real else "h2-logo"
+        alt = "" if hidden else (real.get(k) or demo.get(k))
+        aria = ' aria-hidden="true"' if hidden else ""
+        return f'<li class="{cls}"{aria}><img src="{src}" alt="{alt}" loading="lazy"></li>'
+
+    def marquee(keys, reverse=False):
+        items = "".join(logo_li(k) for k in keys) + "".join(logo_li(k, True) for k in keys)
+        rev = " h2-marquee--rev" if reverse else ""
+        return f'<div class="h2-marquee{rev}"><ul class="h2-marquee__track">{items}</ul></div>'
+
+    row1 = ["ipg", "mecora", "hyosung", "truvolt", "canon", "halinex", "ges", "sonkai", "vinatek"]
+    row2 = ["fab9", "pivora", "ard1", "kavex", "lumetric", "norfab", "daren", "mecora", "halinex"]
     clients = f'''<section class="h2-clients">
   {head(t("KHÁCH HÀNG &amp; ĐỐI TÁC", "CLIENTS &amp; PARTNERS"), t("Được tin chọn bởi các nhà sản xuất<br>trong &amp; ngoài nước", "Trusted by manufacturers<br>in Vietnam and abroad"), center=True)}
-  <div class="h2-logos">{logo_row(row1)}{logo_row(row2)}</div>
-  <p class="h2-note">{t("Logo minh hoạ theo thiết kế – thay bằng logo khách hàng thực tế khi được đồng ý.", "Placeholder logos from the design – replace with real client logos once approved.")}</p>
+  <div class="h2-logos">{marquee(row1)}{marquee(row2, True)}</div>
+  <p class="h2-note">{t("Logo IPG, Hyosung, Canon, GES, Fab9, ARD1 lấy từ smctech.vn – cần xác nhận quyền sử dụng. Các logo còn lại là logo demo (tên hư cấu).", "IPG, Hyosung, Canon, GES, Fab9 and ARD1 logos come from smctech.vn – usage rights to be confirmed. Other logos are demo placeholders (fictional names).")}</p>
 </section>'''
 
     # ---- 9. News (carousel)
@@ -343,7 +357,7 @@ def home():
   {head(t("TIN TỨC &amp; DFM INSIGHTS", "NEWS &amp; DFM INSIGHTS"), t("Tin tức sự kiện<br>&amp; kiến thức thiết kế cho sản xuất", "News, events &amp;<br>design-for-manufacturing know-how"),
         t("Chia sẻ kinh nghiệm DFM giúp kỹ sư tối ưu chi phí và rút ngắn thời gian gia công.", "DFM tips that help engineers cut costs and shorten production time."),
         more(t("Xem tất cả bài viết", "View all articles"), u("news")))}
-  <div class="h2-carousel" data-carousel>
+  <div class="h2-carousel is-start" data-carousel>
     <div class="h2-track">{news_cards}</div>
     {next_btn}
   </div>
