@@ -360,7 +360,9 @@ def header(active):
 
 FOOTER_EMAIL = "hello@smc.com.vn"
 FOOTER_WEB = "www.smc.com.vn"
-MAPS_URL = "https://www.google.com/maps/search/?api=1&query=KCN+B%C3%A1+Thi%E1%BB%87n+B%C3%ACnh+Nguy%C3%AAn+Ph%C3%BA+Th%E1%BB%8D"
+MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Khu+c%C3%B4ng+nghi%E1%BB%87p+B%C3%A1+Thi%E1%BB%87n"
+# Bản đồ nhúng (không cần API key), vệ tinh t=k. Google không tìm được chuỗi "Nhà xưởng số 3…" nên ghim theo KCN Bá Thiện (Phân khu I)
+MAPS_EMBED = "https://maps.google.com/maps?q=Khu+c%C3%B4ng+nghi%E1%BB%87p+B%C3%A1+Thi%E1%BB%87n&t=k&z=15&hl=vi&output=embed"
 
 
 def footer():
@@ -392,9 +394,7 @@ def footer():
         <span class="ft__vline" aria-hidden="true"></span>
         <div class="ft__map">
           <div class="ft__map-box">
-            <a class="ft__map-img" href="{MAPS_URL}" target="_blank" rel="noopener" aria-label="{t("Mở bản đồ Google Maps", "Open Google Maps")}">
-              <img src="{img_h("map-v2.jpg")}" alt="" loading="lazy">
-            </a>
+            <iframe class="ft__map-frame" src="{MAPS_EMBED}" title="{t("Bản đồ vị trí SMC Tech", "SMC Tech location map")}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             <span class="ft__map-blur" aria-hidden="true"></span>
             <div class="ft__map-bar">
               <p>{t("Bản đồ chỉ đường tới SMC Tech", "Directions to SMC Tech")}</p>
