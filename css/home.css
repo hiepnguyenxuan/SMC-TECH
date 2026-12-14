@@ -662,3 +662,10 @@ body.video-open { overflow: hidden; }
   .ft__main { padding: 48px var(--h-pad); }
   .ft__bar { padding: 24px var(--h-pad); font-size: 14px; }
 }
+
+/* ================= MENU BG THEO FIGMA (Hover_Menu 59:1982) =================
+   Nền #1c1b1c + ảnh đen trắng 24% + cam 32% từ dưới lên (các lớp đang bật trong Figma). */
+.mnav__bg { z-index: 0; isolation: isolate; background: #1c1b1c; }
+.mnav__bg img { opacity: .24; filter: grayscale(1); }
+.mnav__bg::after { background: linear-gradient(to top, rgba(244,82,1,.32) 0%, rgba(22,22,22,0) 100%); }
+.mnav__inner { position: relative; z-index: 1; }
