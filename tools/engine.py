@@ -367,6 +367,9 @@ def footer():
     from content_data import SERVICES, INDUSTRIES
     svc = "".join(f'<a href="{u(s["key"])}">{s["name"]}</a>' for s in SERVICES)
     ind = "".join(f'<a href="{u(i["key"])}">{L(i["name"])}</a>' for i in INDUSTRIES)
+    cat = "".join(f'<a href="{u(k)}">{lb}</a>' for k, lb in [
+        ("about", t("Giới thiệu", "About")), ("projects", t("Dự án", "Projects")), ("downloads", t("Tài liệu", "Downloads")),
+        ("news", t("Tin tức", "News")), ("contact", t("Liên hệ", "Contact"))])
     soc = (f'<a href="#" class="ft__soc ft__soc--fb" aria-label="Facebook"><img src="{img_h("soc-facebook.svg")}" alt="" width="40" height="40"></a>'
            f'<a href="#" class="ft__soc" aria-label="YouTube"><img src="{img_h("soc-youtube.svg")}" alt="" width="22" height="16"></a>'
            f'<a href="#" class="ft__soc" aria-label="TikTok"><img src="{img_h("soc-tiktok.svg")}" alt="" width="18" height="20"></a>'
@@ -404,6 +407,7 @@ def footer():
         </div>
         <span class="ft__vline" aria-hidden="true"></span>
         <div class="ft__cols">
+          <nav class="ft__col" aria-label="{t("Danh mục", "Quick links")}"><p class="ft__title">{t("Danh mục", "Quick links")}</p>{cat}</nav>
           <nav class="ft__col" aria-label="{t("Dịch vụ", "Services")}"><p class="ft__title">{t("Dịch vụ", "Services")}</p>{svc}</nav>
           <nav class="ft__col" aria-label="{t("Ngành phục vụ", "Industries")}"><p class="ft__title">{t("Ngành phục vụ", "Industries")}</p>{ind}</nav>
         </div>
