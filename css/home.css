@@ -620,3 +620,23 @@ body.video-open { overflow: hidden; }
   .h2-marquee__track { animation: none; }
   .h2-marquee { overflow-x: auto; }
 }
+
+/* ================= KHOẢNG CÁCH THEO FIGMA (auto-layout đo trực tiếp) =================
+   Tiêu đề: GIM →24→ tiêu đề →12→ mô tả.  Card: pad 32; số/tag →12→ tên →8→ mô tả →24→ nút. */
+.h2-head__lead { margin-top: -12px; }
+.h2-about { padding-bottom: 0; }
+.h2-about__text > .h2-title, .h2-rfq__text > .h2-title { margin-top: -24px; }
+.h2-about__text > .h2-lead, .h2-rfq__text > .h2-lead { margin-top: -36px; }
+.h2-card__body { gap: 0; }
+.h2-card__num, .h2-card__body > .h2-tags { margin-bottom: 12px; }
+.h2-card__title { margin-bottom: 8px; }
+.h2-card__desc { margin-bottom: 24px; }
+.h2-tags { gap: 4px; }
+.h2-ind__desc { margin-top: -16px; }
+.h2-clients .h2-head { padding-bottom: 24px; }
+.h2-process__head .h2-lead { margin-top: -12px; }
+@media (max-width: 640px) {
+  .h2-card__body { gap: 0; }
+  .h2-about__text > .h2-title, .h2-rfq__text > .h2-title { margin-top: -8px; }
+  .h2-about__text > .h2-lead, .h2-rfq__text > .h2-lead { margin-top: -20px; }
+}
