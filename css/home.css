@@ -194,7 +194,7 @@ body.menu-open .hd__menu-ic--close { display: inline-flex; }
 .h2-sec { padding: 72px 0; background: #fff; }
 .h2-sec--gray { background: var(--h-bg); }
 .h2-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 0 var(--h-pad) 24px; }
-.h2-head__text { display: flex; flex-direction: column; gap: 24px; max-width: 1024px; }
+.h2-head__text { display: flex; flex-direction: column; gap: 24px; max-width: 1176px; }
 .h2-head__action { flex: 0 0 auto; }
 .h2-head--center { justify-content: center; text-align: center; }
 .h2-head--center .h2-head__text { align-items: center; }
