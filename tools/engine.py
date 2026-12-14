@@ -308,7 +308,7 @@ def header(active):
     ])
 
     def panel(pid, links):
-        lis = "".join(f'<li class="mnav__item"><a href="{u(k)}" class="mnav__link">{lb}{chevs}</a></li>' for k, lb in links)
+        lis = "".join(f'<li class="mnav__item"><a href="{u(k)}" class="mnav__link">{lb}</a></li>' for k, lb in links)
         return f'<ul class="mnav__list mnav__panel" data-panel-id="{pid}">{lis}</ul>'
 
     panels = (panel("svc", [(s["key"], s["name"]) for s in SERVICES])
