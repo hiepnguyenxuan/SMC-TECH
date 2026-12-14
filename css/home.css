@@ -1008,3 +1008,8 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
 /* Mũi tên menu cấp 1 to hơn như Figma: khung 32, mũi tên 8×16 */
 .mnav__main .ic-chev { width: 32px; height: 32px; }
 .mnav__main .ic-chev img { width: 8px; height: 16px; }
+/* Năng lực: nút "Xem tất cả" ở cuối danh sách cuộn (Figma 111:1042) */
+.h2-cap__list li.h2-cap__more { border-bottom: 0; padding-top: 12px; }
+.hbtn--line-orange { background: transparent; color: var(--h-orange); border-color: var(--h-orange); }
+.hbtn--line-orange:hover { background: var(--h-orange); color: #fff; }
+.hbtn--line-orange:hover img { filter: brightness(0) invert(1); }

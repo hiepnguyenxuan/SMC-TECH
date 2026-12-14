@@ -288,7 +288,7 @@ def home():
     {head(t("NĂNG LỰC THIẾT BỊ &amp; QC", "EQUIPMENT &amp; QC CAPABILITY"), t("Máy móc hiện đại, quy trình kiểm soát chặt chẽ", "Modern machines, tightly controlled processes"),
           t("Hệ thống thiết bị từ các hãng hàng đầu Nhật Bản, Thụy Sĩ và hệ thống quản lý chất lượng đạt ISO 9001:2015.", "Equipment from leading Japanese and Swiss makers, and a quality management system certified to ISO 9001:2015."), light=True)}
     <div class="h2-cap__listwrap">
-      <ul class="h2-cap__list" data-cap-list>{"".join(eq_items)}</ul>
+      <ul class="h2-cap__list" data-cap-list>{"".join(eq_items)}<li class="h2-cap__more"><a href="{u("capability")}" class="hbtn hbtn--line-orange">{t("Xem tất cả", "View all")}{ic_arrow("orange", "sm")}</a></li></ul>
       <div class="h2-cap__fade" aria-hidden="true"></div>
       <div class="h2-cap__bar" aria-hidden="true"><span data-cap-thumb></span></div>
     </div>
