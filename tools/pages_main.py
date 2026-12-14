@@ -372,7 +372,7 @@ def home():
   <div class="h2-rfq__inner">
     <div class="h2-rfq__text">
       {gim(t("YÊU CẦU BÁO GIÁ", "REQUEST A QUOTE"), light=True)}
-      <h2 class="h2-title">{t("Bạn có bản vẽ? Gửi ngay để nhận báo giá nhanh", "Have a drawing? Send it for a fast quote")}</h2>
+      <h2 class="h2-title">{t("Bạn có bản vẽ?<br>Gửi ngay để nhận báo giá nhanh", "Have a drawing?<br>Send it for a fast quote")}</h2>
       <p class="h2-lead">{t("Hỗ trợ file STEP, IGES, DWG, DXF, PDF. Kỹ sư SMCTech sẽ phản hồi kèm góp ý DFM nếu cần.", "We accept STEP, IGES, DWG, DXF and PDF files. SMCTech engineers will reply with DFM feedback where needed.")}</p>
       <a href="{PHONE_HREF}" class="hbtn hbtn--white hbtn--lg"><img src="{img_h("ic-call-orange.svg")}" alt="" width="20" height="20">{PHONE}</a>
     </div>
