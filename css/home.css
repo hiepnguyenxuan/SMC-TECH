@@ -975,3 +975,11 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
 .h2-process__track img { flex: none; display: block; height: 161px; width: auto; max-width: none; padding-right: 120px; box-sizing: content-box; }
 @media (max-width: 1280px) { .h2-process__marquee { bottom: 48px; height: 120px; } .h2-process__track img { height: 120px; padding-right: 80px; } }
 @media (max-width: 640px)  { .h2-process__marquee { bottom: 32px; height: 80px; } .h2-process__track img { height: 80px; padding-right: 48px; } }
+
+/* Ngành phục vụ: lớp blur mờ dần (progressive blur 24px) + gradient đen 32% ở 320px đáy, nằm dưới cụm chữ (Figma 88:6368) */
+.h2-ind__img { z-index: 0; }
+.h2-ind::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 320px; z-index: 1; pointer-events: none;
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.6) 40%, transparent 100%); mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.6) 40%, transparent 100%); }
+.h2-ind__shade { z-index: 2; background: linear-gradient(to top, rgba(0,0,0,.32) 21.5%, rgba(0,0,0,0) 100%); }
+.h2-ind__body { z-index: 3; }
