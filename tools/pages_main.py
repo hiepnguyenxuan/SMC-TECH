@@ -123,10 +123,13 @@ def home():
         cls = "gim gim--light" if light else "gim"
         return f'<p class="{cls}"><span></span>{label}<span></span></p>'
 
-    def head(eyebrow, title, lead=None, action="", tag="h2", light=False, center=False):
+    def head(eyebrow, title, lead=None, action="", tag="h2", light=False, center=False, split=False):
         lead_html = f'<p class="h2-head__lead">{lead}</p>' if lead else ""
-        cls = "h2-head" + (" h2-head--center" if center else "") + (" h2-head--light" if light else "")
+        cls = "h2-head" + (" h2-head--center" if center else "") + (" h2-head--light" if light else "") + (" h2-head--split" if split else "")
         act = f'<div class="h2-head__action">{action}</div>' if action else ""
+        if split:  # Figma mới: tiêu đề bên trái, đoạn dẫn + nút ở cột phải 575px
+            return (f'<div class="{cls}"><div class="h2-head__text">{gim(eyebrow, light)}'
+                    f'<{tag} class="h2-head__title">{title}</{tag}></div><div class="h2-head__aside">{lead_html}{act}</div></div>')
         return (f'<div class="{cls}"><div class="h2-head__text">{gim(eyebrow, light)}'
                 f'<{tag} class="h2-head__title">{title}</{tag}>{lead_html}</div>{act}</div>')
 
@@ -215,7 +218,7 @@ def home():
     services = f'''<section class="h2-sec h2-sec--gray" id="dich-vu">
   {head(t("DỊCH VỤ", "SERVICES"), t("Gia công trọn gói, từ tấm phôi đến thành phẩm.", "Turnkey fabrication, from blank sheet to finished part."),
         t("Ba nhóm dịch vụ khép kín trong một nhà máy giúp rút ngắn thời gian, giảm chi phí vận chuyển và kiểm soát chất lượng xuyên suốt.", "Three service groups under one roof shorten lead times, cut transport costs and keep quality under control end to end."),
-        more(t("Tất cả dịch vụ", "All services"), u("services")))}
+        more(t("Tất cả dịch vụ", "All services"), u("services")), split=True)}
   <div class="h2-grid3">{svc_cards}</div>
 </section>'''
 
@@ -353,9 +356,9 @@ def home():
       </div>
     </article>''' for n, a in enumerate(ARTICLES))
     news = f'''<section class="h2-sec h2-sec--gray h2-sec--carousel" id="tin-tuc">
-  {head(t("TIN TỨC &amp; DFM INSIGHTS", "NEWS &amp; DFM INSIGHTS"), t("Tin tức sự kiện<br>&amp; kiến thức thiết kế cho sản xuất", "News, events &amp;<br>design-for-manufacturing know-how"),
+  {head(t("TIN TỨC &amp; DFM INSIGHTS", "NEWS &amp; DFM INSIGHTS"), t("Tin tức sự kiện &amp; kiến thức thiết kế cho sản xuất", "News, events &amp; design-for-manufacturing know-how"),
         t("Chia sẻ kinh nghiệm DFM giúp kỹ sư tối ưu chi phí và rút ngắn thời gian gia công.", "DFM tips that help engineers cut costs and shorten production time."),
-        more(t("Xem tất cả bài viết", "View all articles"), u("news")))}
+        more(t("Xem tất cả bài viết", "View all articles"), u("news")), split=True)}
   <div class="h2-carousel is-start" data-carousel>
     <div class="h2-track">{news_cards}</div>
     {next_btn}

@@ -871,3 +871,54 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
 @media (max-width: 640px)  { .h2-stat { min-height: 0; padding: 32px 24px; } }
 /* Tiêu đề Giới thiệu: Figma rộng 876 (tràn nhẹ sang gap 72) → giữ 1 dòng ở màn rộng */
 @media (min-width: 1601px) { .h2-about__text > .h2-title { white-space: nowrap; } }
+
+/* =====================================================================
+   TRANG CHỦ THEO FIGMA MỚI (frame "TRANG CHU_1920 – VI" 88:5120)
+   Tiêu đề section 40/56, các section thấp hơn
+   ===================================================================== */
+.h2-title, .h2-head__title { font-size: 40px; line-height: 56px; letter-spacing: -0.4px; }
+@media (max-width: 1280px) { .h2-title, .h2-head__title { font-size: 36px; line-height: 48px; } }
+@media (max-width: 640px)  { .h2-title, .h2-head__title { font-size: 30px; line-height: 40px; letter-spacing: -0.3px; } }
+
+/* 1. Hero: cao 860, tiêu đề 64/72, cách nút 48 */
+.h2-hero { height: min(860px, calc(100vh - 96px)); }
+.h2-hero__content { gap: 48px; }
+.h2-hero__title { line-height: 1.125; letter-spacing: -0.64px; }
+.h2-hero__dots { bottom: 48px; }
+
+/* 3 + 9. Tiêu đề chia 2 cột (Dịch vụ, Tin tức): tiêu đề 876 bên trái, đoạn dẫn + nút 575 bên phải */
+.h2-head--split { align-items: flex-end; gap: 72px; }
+.h2-head--split .h2-head__text { flex: 1 1 auto; max-width: none; min-width: 0; }
+.h2-head--split .h2-head__title { max-width: 876px; }
+.h2-head__aside { flex: 0 0 575px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.h2-head__aside .h2-head__lead { margin: 0; max-width: none; color: var(--h-ink); }
+@media (max-width: 1280px) { .h2-head__aside { flex-basis: 420px; } }
+@media (max-width: 900px) {
+  .h2-head--split { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .h2-head__aside { flex-basis: auto; }
+}
+
+/* 4. Quy trình: cao 800, ảnh nền cắt như Figma (lệch xuống dưới), lớp cam phủ toàn khung */
+.h2-process { min-height: 800px; }
+.h2-process__bg img { object-position: 50% 85%; }
+.h2-process__shade { height: 100%; }
+.h2-process__inner { padding-top: 72px; }
+
+/* 5. Ngành phục vụ: ảnh cao 640 */
+.h2-ind { height: 640px; }
+@media (max-width: 1280px) { .h2-ind { height: 560px; } }
+
+/* 6. Năng lực thiết bị & QC: cao 860, danh sách 453, mỗi dòng 12px trên/dưới, ảnh slide phủ hết nửa phải */
+.h2-cap { min-height: 860px; }
+.h2-cap__text { justify-content: flex-start; gap: 24px; padding: 72px 0; }
+.h2-cap__list { height: 453px; padding-bottom: 72px; }
+.h2-eq { padding: 12px 0; }
+.h2-cap__fade { height: 119px; }
+.h2-cap__slide img { object-position: center; }
+
+/* 8. Khách hàng: ô logo 203×120 (giữ chuyển động marquee) */
+.h2-logo { width: 203px; height: 120px; padding: 16px 20px; }
+.h2-logo--png { padding: 0 4px; }
+.h2-logo--png img { height: 140px; max-height: 140px; }
+@media (max-width: 640px) { .h2-logo { width: 168px; height: 88px; } .h2-logo--png img { height: 112px; max-height: 112px; } }
+.h2-process .h2-lead { max-width: 1024px; }
