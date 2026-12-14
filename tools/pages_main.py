@@ -246,7 +246,7 @@ def home():
     </div>
     <ol class="h2-steps">{step_html}</ol>
   </div>
-  <div class="h2-process__marquee" aria-hidden="true"><div class="h2-process__track"><span>SMC PRODUCT LEADING SOLUTION</span><span>SMC PRODUCT LEADING SOLUTION</span><span>SMC PRODUCT LEADING SOLUTION</span><span>SMC PRODUCT LEADING SOLUTION</span></div></div>
+  <div class="h2-process__marquee" aria-hidden="true"><div class="h2-process__track">''' + ('<img src="' + img_h("process-marquee.svg") + '" alt="" width="4401" height="161">')*2 + '''</div></div>
 </section>'''
 
     # ---- 5. Industries

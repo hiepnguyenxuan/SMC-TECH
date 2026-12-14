@@ -969,3 +969,9 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
 }
 /* Menu thu gọn: nền trắng 64% như Figma, blur 12 */
 .hd.is-compact { background: rgba(255,255,255,.64); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+/* Chữ chạy dùng SVG đã outline từ Figma (102:9235): cao 161, đáy cách 66 */
+.h2-process__marquee { bottom: 66px; height: 161px; }
+.h2-process__track { animation-duration: 70s; }
+.h2-process__track img { flex: none; display: block; height: 161px; width: auto; max-width: none; padding-right: 120px; box-sizing: content-box; }
+@media (max-width: 1280px) { .h2-process__marquee { bottom: 48px; height: 120px; } .h2-process__track img { height: 120px; padding-right: 80px; } }
+@media (max-width: 640px)  { .h2-process__marquee { bottom: 32px; height: 80px; } .h2-process__track img { height: 80px; padding-right: 48px; } }
