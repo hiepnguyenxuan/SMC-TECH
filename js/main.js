@@ -477,3 +477,48 @@
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
 })();
+
+/* ---- Chế độ "chỉ trang chủ" (bật/tắt bằng HOME_ONLY trong tools/engine.py) ----
+   Khoá mọi link sang trang con; chỉ cho phép trang chủ VI/EN, neo (#) trên cùng trang, tel/mailto, link ngoài. */
+(function () {
+  var root = document.documentElement;
+  if (!root.hasAttribute('data-home-only')) return;
+  var en = root.lang === 'en';
+  var msg = en ? 'This page is being updated. Please check back soon.' : 'Trang đang được cập nhật, vui lòng quay lại sau.';
+  var toast, timer;
+  var show = function () {
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'gate-toast';
+      toast.setAttribute('role', 'status');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add('is-on');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove('is-on'); }, 2600);
+  };
+  var allowed = function (a) {
+    var href = a.getAttribute('href');
+    if (!href || href.charAt(0) === '#' || /^(tel:|mailto:|javascript:)/i.test(href)) return true;
+    var url = new URL(href, location.href);
+    if (url.origin !== location.origin) return true;
+    if (/\/(vi|en)\/(index\.html)?$/.test(url.pathname)) return true;      // trang chủ VI / EN
+    if (url.pathname === location.pathname) return true;                    // neo trên cùng trang
+    return false;
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || allowed(a)) return;
+    e.preventDefault();
+    var rfq = document.getElementById('rfq');
+    if (rfq && /\/(bao-gia|request-a-quote)\/(index\.html)?$/.test(new URL(a.href).pathname)) {
+      var mnav = document.getElementById('mnav'), tog = document.getElementById('navToggle');
+      if (mnav && mnav.classList.contains('is-open') && tog) tog.click();
+      rfq.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (!a.hasAttribute('data-panel')) show();
+  }, true);
+  document.querySelectorAll('a[href]').forEach(function (a) { if (!allowed(a)) a.setAttribute('data-locked', ''); });
+})();

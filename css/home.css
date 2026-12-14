@@ -839,3 +839,11 @@ body:has(.mnav.is-open) .fab { opacity: 0; pointer-events: none; }
   .h2-faq__item summary { font-size: 17px; line-height: 26px; padding: 20px 0; }
   .h2-faq__a { padding-right: 0; }
 }
+
+/* ---- Chế độ "chỉ trang chủ": thông báo khi bấm link trang con ---- */
+.gate-toast { position: fixed; left: 50%; bottom: 32px; z-index: 200; transform: translate(-50%, 16px); max-width: calc(100% - 32px);
+  padding: 14px 24px; background: #1a1d21; color: #fff; border-left: 3px solid #f58320; box-shadow: 0 12px 32px rgba(0,0,0,.24);
+  font: 500 15px/22px Roboto, sans-serif; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+.gate-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+#rfq { scroll-margin-top: 96px; }
+@media (max-width: 640px) { #rfq { scroll-margin-top: 72px; } }

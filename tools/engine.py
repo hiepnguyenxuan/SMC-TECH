@@ -438,14 +438,26 @@ def fab():
             '</div>')
 
 
+# ---- CHẾ ĐỘ "CHỈ TRANG CHỦ" ----
+#   True  = chỉ mở trang chủ (VI/EN) và trang cảm ơn sau khi gửi form; mọi link sang trang con bị khoá,
+#           truy cập thẳng URL trang con sẽ tự chuyển về trang chủ.
+#   False = mở lại toàn bộ site (đổi thành False rồi chạy lại build.py).
+HOME_ONLY = True
+OPEN_KEYS = {"home", "rfq-thanks"}
+
+
 def layout(page):
     title = page["title"]
+    locked = HOME_ONLY and CUR_KEY not in OPEN_KEYS
+    gate_attr = f' data-home-only data-home="{u("home")}"' if HOME_ONLY else ""
+    gate_head = (f'\n  <meta name="robots" content="noindex">\n  <meta http-equiv="refresh" content="0; url={u("home")}">'
+                 f'\n  <script>location.replace("{u("home")}");</script>') if locked else ""
     full_title = title if CUR_KEY == "home" else f"{title} | SMCTech"
     vi_path, en_path = ROUTES[CUR_KEY]
     return f'''<!DOCTYPE html>
-<html lang="{LANG}">
+<html lang="{LANG}"{gate_attr}>
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8">{gate_head}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{full_title}</title>
   <meta name="description" content="{esc(page["desc"])}">
