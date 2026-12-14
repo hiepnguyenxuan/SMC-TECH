@@ -216,7 +216,7 @@ def home():
       </div>
     </article>''' for s in SERVICES)
     services = f'''<section class="h2-sec h2-sec--gray" id="dich-vu">
-  {head(t("DỊCH VỤ", "SERVICES"), t("Gia công trọn gói, từ tấm phôi đến thành phẩm.", "Turnkey fabrication, from blank sheet to finished part."),
+  {head(t("DỊCH VỤ", "SERVICES"), t("Gia công trọn gói,<br>từ tấm phôi đến thành phẩm.", "Turnkey fabrication,<br>from blank sheet to finished part."),
         t("Ba nhóm dịch vụ khép kín trong một nhà máy giúp rút ngắn thời gian, giảm chi phí vận chuyển và kiểm soát chất lượng xuyên suốt.", "Three service groups under one roof shorten lead times, cut transport costs and keep quality under control end to end."),
         more(t("Tất cả dịch vụ", "All services"), u("services")), split=True)}
   <div class="h2-grid3">{svc_cards}</div>
