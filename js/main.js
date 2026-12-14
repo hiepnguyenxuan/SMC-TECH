@@ -112,6 +112,106 @@
     });
   });
 
+  /* Hiệu ứng xuất hiện khi cuộn: mờ → rõ, bay vào lần lượt từ hai bên + vệt quét sáng */
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var root = document.documentElement;
+    var mark = function (el, dir, extra) {
+      if (!el || el.hasAttribute('data-rv')) return;
+      el.setAttribute('data-rv', dir);
+      if (extra) extra.split(' ').forEach(function (c) { el.classList.add(c); });
+    };
+    var all = function (sel, fn) { document.querySelectorAll(sel).forEach(fn); };
+
+    // Tiêu đề section: chữ bay từ trái, nút bên phải bay từ phải
+    all('.h2-head', function (h) {
+      var center = h.classList.contains('h2-head--center');
+      h.querySelectorAll('.h2-head__text > *').forEach(function (el) { mark(el, center ? 'up' : 'left'); });
+      mark(h.querySelector('.h2-head__action'), 'right');
+    });
+    all('.h2-about__text > *', function (el) { mark(el, 'left'); });
+    mark(document.querySelector('.h2-about__img'), 'wipe-r', 'rv-scan');
+    all('.h2-stat', function (el, i) { mark(el, i % 2 ? 'right' : 'left'); });
+    mark(document.querySelector('.h2-ruler'), 'wipe');
+
+    // Card dịch vụ / ngành: trái – giữa – phải
+    all('.h2-grid3', function (g) {
+      var kids = g.children, n = kids.length;
+      Array.prototype.forEach.call(kids, function (el, i) {
+        var dir = i === 0 ? 'left' : i === n - 1 ? 'right' : 'up';
+        mark(el, dir, el.classList.contains('h2-card') ? 'rv-scan rv-hud' : 'rv-scan');
+      });
+    });
+    // Carousel: xen kẽ hai bên
+    all('.h2-track > .h2-card', function (el, i) { mark(el, i % 2 ? 'right' : 'left', 'rv-scan rv-hud'); });
+
+    all('.h2-process__head > *', function (el) { mark(el, 'up'); });
+    all('.h2-step', function (el, i) { mark(el, i % 2 ? 'right' : 'left'); });
+    all('.h2-cap__list li', function (el) { mark(el, 'left'); });
+    mark(document.querySelector('.h2-cap__media'), 'wipe-r', 'rv-scan');
+    all('.h2-logos__row li', function (el) { mark(el, 'zoom'); });
+    all('.h2-rfq__text > *', function (el) { mark(el, 'left'); });
+    mark(document.querySelector('.h2-rfq__form'), 'right', 'rv-scan rv-hud');
+    all('.ft__row', function (r) {
+      var kids = r.querySelectorAll(':scope > :not(.ft__vline)');
+      kids.forEach(function (el, i) { mark(el, i ? 'right' : 'left'); });
+    });
+
+    var targets = document.querySelectorAll('[data-rv]');
+    if (!targets.length) return;
+    root.classList.add('rv-on');
+
+    // Đếm số cho ô số liệu
+    var countUp = function (el) {
+      var raw = el.textContent, m = raw.match(/^(\d[\d.,]*)/);
+      if (!m) return;
+      var sep = /\d[.,]\d{3}/.test(m[1]) ? m[1].replace(/\d/g, '').charAt(0) : '';
+      var target = parseInt(m[1].replace(/[.,]/g, ''), 10), rest = raw.slice(m[1].length);
+      var from = target >= 1000 ? Math.round(target * 0.9) : 0, t0 = null, dur = 1400;
+      var fmt = function (v) { var s = String(v); return sep ? s.replace(/\B(?=(\d{3})+(?!\d))/g, sep) : s; };
+      el.classList.add('is-counting');
+      var step = function (ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(Math.round(from + (target - from) * e)) + rest;
+        if (p < 1) requestAnimationFrame(step); else { el.textContent = raw; el.classList.remove('is-counting'); }
+      };
+      requestAnimationFrame(step);
+    };
+
+    var io = new IntersectionObserver(function (entries) {
+      var shown = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+      shown.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+      shown.forEach(function (el, i) {
+        el.style.setProperty('--rv-d', Math.min(i, 7) * 120 + 'ms');
+        el.classList.add('is-in');
+        io.unobserve(el);
+        if (el.classList.contains('h2-stat')) setTimeout(function () { countUp(el.querySelector('strong')); }, Math.min(i, 7) * 120 + 200);
+        setTimeout(function () { el.classList.add('rv-done'); }, 2200 + i * 120);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    var po = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        (proxies.get(e.target) || []).forEach(function (el) {
+          el.classList.add('is-in');
+          setTimeout(function () { el.classList.add('rv-done'); }, 2200);
+        });
+        po.unobserve(e.target);
+      });
+    }, { threshold: 0.12 });
+    // Phần tử "wipe" bị clip-path che kín nên theo dõi qua phần tử cha
+    var proxies = new Map();
+    targets.forEach(function (el) {
+      if (/^wipe/.test(el.getAttribute('data-rv'))) {
+        var p = el.parentElement;
+        if (!proxies.has(p)) { proxies.set(p, []); po.observe(p); }
+        proxies.get(p).push(el);
+      } else io.observe(el);
+    });
+  })();
+
   /* Ghi nhớ ngôn ngữ đã chọn (trang gốc dùng để chuyển hướng) */
   document.querySelectorAll('.lang__item, .mnav__lang-item').forEach(function (a) {
     a.addEventListener('click', function () {
