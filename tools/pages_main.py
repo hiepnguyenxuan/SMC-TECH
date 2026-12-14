@@ -265,7 +265,7 @@ def home():
       </span>
     </a>''' for i in INDUSTRIES)
     industries = f'''<section class="h2-sec" id="nganh">
-  {head(t("NGÀNH PHỤC VỤ", "INDUSTRIES"), t("Đối tác của nhà sản xuất thiết bị công nghiệp", "Partner to industrial equipment makers"), None,
+  {head(t("NGÀNH PHỤC VỤ", "INDUSTRIES"), t("Đối tác của nhà sản xuất thiết bị<br>công nghiệp", "Partner to industrial equipment makers"), None,
         more(t("Xem tất cả ngành", "View all industries"), u("industries")))}
   <div class="h2-grid3">{ind_cards}</div>
 </section>'''
