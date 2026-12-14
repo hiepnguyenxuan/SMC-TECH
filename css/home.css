@@ -938,3 +938,7 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
 @media (max-width: 640px) { .h2-rfq__form .rfq-form { padding: 24px; } }
 /* Đổ bóng theo Figma: 0 12 24 rgba(0,0,0,.12) cho form và nút gọi */
 .h2-rfq__form .rfq-form, .h2-rfq__text .hbtn--white { box-shadow: 0 12px 24px rgba(0,0,0,.12); }
+/* Bóng form đậm hơn Figma để thấy rõ trên nền ảnh sáng (theo yêu cầu) */
+.h2-rfq__form .rfq-form { box-shadow: 0 24px 48px rgba(0,0,0,.22), 0 4px 12px rgba(0,0,0,.08); }
+/* Menu thu gọn: giảm trong suốt (nền trắng 92%, blur mạnh hơn) */
+.hd.is-compact { background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%); }
