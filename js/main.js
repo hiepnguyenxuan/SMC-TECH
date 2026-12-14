@@ -185,8 +185,11 @@
     };
     var update = function () {
       var max = track.scrollWidth - track.clientWidth;
-      el.classList.toggle('is-start', track.scrollLeft <= 4);
-      el.classList.toggle('is-end', track.scrollLeft >= max - 4);
+      var atStart = track.scrollLeft <= 4, atEnd = track.scrollLeft >= max - 4;
+      el.classList.toggle('is-start', atStart);
+      el.classList.toggle('is-end', atEnd);
+      if (prev) prev.disabled = atStart;
+      if (next) next.disabled = atEnd;
     };
     if (next) next.addEventListener('click', function () { track.scrollBy({ left: step() }); });
     if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step() }); });

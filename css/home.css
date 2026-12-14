@@ -253,7 +253,7 @@ body.menu-open .hd__menu-ic--close { display: inline-flex; }
 .h2-card__title a:hover { color: var(--h-orange); }
 .h2-card__desc { flex: 1; font: 400 16px/28px var(--f-body); color: var(--h-gray); }
 .h2-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.h2-card__title.h2-clamp { -webkit-line-clamp: 1; }
+.h2-card__title.h2-clamp { -webkit-line-clamp: 2; }
 .h2-tags { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .h2-tag { padding: 4px 12px; background: #fff6ee; color: var(--h-orange); font: 400 14px/24px var(--f-body); }
 .h2-time { padding: 4px 12px; background: #f3f3f3; color: var(--h-gray); font: 400 14px/24px var(--f-body); }
@@ -333,7 +333,9 @@ body.menu-open .hd__menu-ic--close { display: inline-flex; }
 }
 .h2-carousel .h2-prev { right: auto; left: 24px; }
 .h2-carousel .h2-prev img { transform: scaleX(-1); }
-.h2-carousel.is-start .h2-prev, .h2-carousel.is-end .h2-next:not(.h2-prev) { opacity: 0; visibility: hidden; }
+/* Luôn hiện 2 mũi tên; ở đầu/cuối danh sách thì mờ đi và không bấm được */
+.h2-carousel .h2-next[disabled] { background: rgba(255,255,255,.55); box-shadow: 0 4px 10px rgba(0,0,0,.12); cursor: default; transform: none; }
+.h2-carousel .h2-next[disabled] img { opacity: .35; }
 
 /* ---- Clients ---- */
 .h2-clients { padding: 72px 0; background: #fff; }
