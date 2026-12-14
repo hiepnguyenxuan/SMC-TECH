@@ -936,3 +936,5 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
 .h2-rfq__form .btn--primary { height: 58px; font-size: 16px; line-height: 24px; }
 .h2-rfq__form .rfq-form__privacy { font-size: 14px; line-height: 24px; margin: 0; }
 @media (max-width: 640px) { .h2-rfq__form .rfq-form { padding: 24px; } }
+/* Đổ bóng theo Figma: 0 12 24 rgba(0,0,0,.12) cho form và nút gọi */
+.h2-rfq__form .rfq-form, .h2-rfq__text .hbtn--white { box-shadow: 0 12px 24px rgba(0,0,0,.12); }
