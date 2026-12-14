@@ -357,8 +357,8 @@ PROJECTS = [
 
 NEWS_CATS = {
     "dfm": ("DFM", "DFM"),
-    "surface": ("XỬ LÝ BỀ MẶT", "SURFACE TREATMENT"),
-    "company": ("TIN CÔNG TY", "COMPANY NEWS"),
+    "surface": ("Xử lý bề mặt", "Surface treatment"),
+    "company": ("Tin công ty", "Company news"),
 }
 
 # body: danh sách khối ("h2"|"p"|"ul", nội dung song ngữ)
