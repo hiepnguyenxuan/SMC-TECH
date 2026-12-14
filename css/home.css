@@ -922,3 +922,17 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
 .h2-logo--png img { height: 140px; max-height: 140px; }
 @media (max-width: 640px) { .h2-logo { width: 168px; height: 88px; } .h2-logo--png img { height: 112px; max-height: 112px; } }
 .h2-process .h2-lead { max-width: 1024px; }
+
+/* 10. Báo giá theo Figma mới (98:8877): khung chữ 978, form 726 × 678, padding 48 */
+.h2-rfq__form { flex: 0 1 726px; }
+.h2-rfq__form .rfq-form { padding: 48px; gap: 20px; border-radius: 2px; }
+.h2-rfq__form .rfq-form__row { gap: 20px; }
+.h2-rfq__form .field { gap: 8px; }
+.h2-rfq__form .field__label { font: 500 16px/24px var(--f-body); color: #33373d; }
+.h2-rfq__form input, .h2-rfq__form textarea { padding: 0 16px; font-size: 14px; line-height: 24px; }
+.h2-rfq__form textarea { padding-top: 14px; }
+.h2-rfq__form input::placeholder, .h2-rfq__form textarea::placeholder { color: #939290; }
+.h2-rfq__form .upload { min-height: 96px; border-radius: 4px; }
+.h2-rfq__form .btn--primary { height: 58px; font-size: 16px; line-height: 24px; }
+.h2-rfq__form .rfq-form__privacy { font-size: 14px; line-height: 24px; margin: 0; }
+@media (max-width: 640px) { .h2-rfq__form .rfq-form { padding: 24px; } }
