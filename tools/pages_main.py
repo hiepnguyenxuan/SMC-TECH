@@ -339,7 +339,6 @@ def home():
     clients = f'''<section class="h2-clients">
   {head(t("KHÁCH HÀNG &amp; ĐỐI TÁC", "CLIENTS &amp; PARTNERS"), t("Được tin chọn bởi các nhà sản xuất<br>trong &amp; ngoài nước", "Trusted by manufacturers<br>in Vietnam and abroad"), center=True)}
   <div class="h2-logos">{marquee(row1)}{marquee(row2, True)}</div>
-  <p class="h2-note">{t("Logo IPG, Hyosung, Canon, GES, Fab9, ARD1 lấy từ smctech.vn – cần xác nhận quyền sử dụng. Các logo còn lại là logo demo (tên hư cấu).", "IPG, Hyosung, Canon, GES, Fab9 and ARD1 logos come from smctech.vn – usage rights to be confirmed. Other logos are demo placeholders (fictional names).")}</p>
 </section>'''
 
     # ---- 9. News (carousel)
