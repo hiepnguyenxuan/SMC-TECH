@@ -117,121 +117,249 @@ def page(title, desc, nav, body):
 
 @route("home", "vi/", "en/")
 def home():
-    hero = f'''<section class="hero">
-  <div class="container hero__main">
-    <div class="hero__text">
-      <p class="eyebrow">{t("GIA CÔNG KIM LOẠI TẤM &amp; KHUNG MÁY · TỪ 2018", "SHEET METAL &amp; MACHINE FRAME MANUFACTURING · SINCE 2018")}</p>
-      <h1 class="hero__title">{t("Gia công kim loại tấm chính xác. Đúng hạn, đúng chi phí.", "Precision sheet metal. On time. On budget.")}</h1>
-      <p class="hero__lead">{t("Đối tác một điểm đến cho nhà sản xuất thiết bị tự động hóa, bán dẫn và điện – điện tử: cắt laser, đột, chấn, hàn khung, xử lý bề mặt đến đóng gói, tất cả trong nhà máy 8.000 m² tại KCN Bá Thiện.", "A one-stop manufacturing partner for automation, semiconductor and electrical equipment makers: laser cutting, punching, bending, frame welding, surface treatment and packing, all under one roof in our 8,000 m² factory at Ba Thien Industrial Park.")}</p>
-      <div class="hero__actions">
-        {btn(t("Gửi bản vẽ nhận báo giá", "Send a drawing for a quote"), u("rfq"))}
-        {btn(t("Tải hồ sơ năng lực", "Download company profile"), u("doc-request") + "?doc=profile", "outline-dark", False)}
+    from engine import img_h, ic_arrow, ic
+
+    def gim(label, light=False):
+        cls = "gim gim--light" if light else "gim"
+        return f'<p class="{cls}"><span></span>{label}<span></span></p>'
+
+    def head(eyebrow, title, lead=None, action="", tag="h2", light=False, center=False):
+        lead_html = f'<p class="h2-head__lead">{lead}</p>' if lead else ""
+        cls = "h2-head" + (" h2-head--center" if center else "") + (" h2-head--light" if light else "")
+        act = f'<div class="h2-head__action">{action}</div>' if action else ""
+        return (f'<div class="{cls}"><div class="h2-head__text">{gim(eyebrow, light)}'
+                f'<{tag} class="h2-head__title">{title}</{tag}>{lead_html}</div>{act}</div>')
+
+    def more(label, href):
+        return f'<a href="{href}" class="hbtn hbtn--line-gray">{label}{ic_arrow("gray", "sm")}</a>'
+
+    def detail(href, label=None, kind="line-orange"):
+        label = label or t("Xem chi tiết", "View details")
+        color = "orange" if kind == "line-orange" else "white"
+        return f'<a href="{href}" class="hbtn hbtn--{kind}">{label}{ic_arrow(color, "sm")}</a>'
+
+    next_btn = (f'<button type="button" class="h2-next" data-carousel-next aria-label="{t("Xem tiếp", "Next")}">'
+                f'<img src="{img_h("ic-chevron-right.svg")}" alt="" width="8" height="14"></button>')
+
+    # ---- 1. Hero slider
+    slides = ["hero-1.jpg", "cap-2.jpg", "menu-bg.jpg", "process-bg.jpg"]
+    parts = []
+    for i, s in enumerate(slides):
+        attr = 'fetchpriority="high"' if i == 0 else 'loading="lazy"'
+        parts.append(f'<div class="h2-hero__slide{" is-active" if i == 0 else ""}"><img src="{img_h(s)}" alt="" {attr}></div>')
+    slide_html = "".join(parts)
+    dots = "".join(f'<button type="button" class="h2-dot{" is-active" if i == 0 else ""}" aria-label="Slide {i + 1}"></button>'
+                   for i in range(len(slides)))
+    hero = f'''<section class="h2-hero" data-slider aria-label="{t("Hình ảnh nhà máy SMC Tech", "SMC Tech factory images")}">
+  <h1 class="sr-only">{t("SMCTech – Gia công kim loại tấm, khung máy và xử lý bề mặt", "SMCTech – Sheet metal, machine frames and surface finishing")}</h1>
+  <div class="h2-hero__slides">{slide_html}</div>
+  <div class="h2-hero__shade" aria-hidden="true"></div>
+  <a href="{u("gallery")}" class="h2-hero__video">{t("XEM VIDEO", "WATCH VIDEO")}<img src="{img_h("ic-play.svg")}" alt="" width="20" height="20"></a>
+  <div class="h2-hero__dots">{dots}</div>
+  <button type="button" class="h2-next h2-hero__next" data-slide-next aria-label="{t("Ảnh tiếp theo", "Next image")}"><img src="{img_h("ic-chevron-right.svg")}" alt="" width="8" height="14"></button>
+</section>'''
+
+    # ---- 2. About + stats
+    stats = [("2018", t("Năm thành lập", "Founded")),
+             ("100+", t("Kỹ sư &amp; Công nhân", "Engineers &amp; workers")),
+             (t("8.000m²", "8,000m²"), t("Diện tích nhà xưởng", "Factory floor area")),
+             ("ISO 9001", t("Hệ thống QMS 2015", "QMS 2015 system"))]
+    stat_html = "".join(f'<div class="h2-stat"><strong>{a}</strong><span>{b}</span></div>' for a, b in stats)
+    about = f'''<section class="h2-about" id="gioi-thieu">
+  <div class="h2-about__main">
+    <div class="h2-about__text">
+      {gim(t("VỀ CHÚNG TÔI", "ABOUT US"))}
+      <h2 class="h2-title">{t("SMC Tech – thành viên CNC Tech.", "SMC Tech – part of CNC Tech.")}</h2>
+      <p class="h2-lead">{t("Đối tác một điểm đến cho nhà sản xuất thiết bị tự động hóa, bán dẫn và điện – điện tử: cắt laser, đột, chấn, hàn khung, xử lý bề mặt đến đóng gói, tất cả trong nhà máy 8.000 m² tại KCN Bá Thiện.", "A one-stop partner for automation, semiconductor and electrical equipment makers: laser cutting, punching, bending, frame welding, surface finishing and packing, all in one 8,000 m² factory at Ba Thien Industrial Park.")}</p>
+      <div class="h2-actions">
+        <a href="{u("rfq")}" class="hbtn hbtn--cta hbtn--lg">{t("Gửi bản vẽ nhận báo giá", "Send drawings for a quote")}{ic_arrow("white")}</a>
+        <a href="{u("doc-request")}?doc=profile" class="hbtn hbtn--line-dark hbtn--lg">{t("Tải hồ sơ năng lực", "Download company profile")}<img src="{img_h("ic-download.svg")}" alt="" width="20" height="20"></a>
       </div>
     </div>
-    <div class="hero__media">
-      <img src="{img("hero.jpg")}" alt="{t("Gia công cắt kim loại tấm tại nhà máy SMCTech", "Sheet metal cutting at the SMCTech factory")}" width="876" height="620">
-      <span class="hero__accent"></span>
-    </div>
+    <div class="h2-about__img"><img src="{img_h("about-company.jpg")}" alt="{t("Toà nhà văn phòng SMC Tech", "SMC Tech office building")}" loading="lazy"></div>
   </div>
-  <div class="hero__stats">{stats_band()}</div>
-</section>'''
-
-    services = section(
-        section_head(t("DỊCH VỤ", "SERVICES"),
-                     t("Gia công trọn gói, từ tấm phôi đến thành phẩm", "End-to-end manufacturing, from sheet blank to finished part"),
-                     t("Ba nhóm dịch vụ khép kín trong một nhà máy giúp rút ngắn thời gian, giảm chi phí vận chuyển và kiểm soát chất lượng xuyên suốt.",
-                       "Three integrated service lines in one factory shorten lead times, cut logistics costs and keep quality under control at every step."),
-                     btn(t("Tất cả dịch vụ", "All services"), u("services"), "outline-light"))
-        + '<div class="grid-3">' + "".join(service_card(s) for s in SERVICES) + "</div>", id_="dich-vu")
-
-    process = section(
-        heading(t("MỘT ĐIỂM ĐẾN", "ONE-STOP SERVICE"), t("Toàn bộ quy trình trong một nhà máy", "Every process under one roof"),
-                t("Từ bản vẽ đến thành phẩm đóng gói, mọi công đoạn do SMCTech kiểm soát, không phụ thuộc nhà thầu phụ.",
-                  "From drawing to packed finished goods, every step is controlled by SMCTech, with no reliance on subcontractors."))
-        + process_steps(), "section--gray")
-
-    industries = section(
-        section_head(t("NGÀNH PHỤC VỤ", "INDUSTRIES"),
-                     t("Đối tác của nhà sản xuất thiết bị công nghiệp", "Trusted partner to industrial equipment makers"), None,
-                     btn(t("Xem tất cả ngành", "All industries"), u("industries"), "outline-light"))
-        + '<div class="grid-3">' + "".join(industry_tile(i) for i in INDUSTRIES) + "</div>", id_="nganh")
-
-    capability = f'''<section class="section section--dark" id="nang-luc">
-  <div class="container split">
-    <div class="split__text">
-      {heading(t("NĂNG LỰC THIẾT BỊ &amp; QC", "EQUIPMENT &amp; QC"), t("Máy móc hiện đại, quy trình kiểm soát chặt chẽ", "Modern equipment, tightly controlled processes"),
-               t("Hệ thống thiết bị từ các hãng hàng đầu Nhật Bản, Thụy Sĩ và hệ thống quản lý chất lượng đạt ISO 9001:2015.", "Machines from leading Japanese and Swiss manufacturers, backed by a quality management system that meets ISO 9001:2015."))}
-      {equip_rows(["laser", "punch", "brake", "pem", "robot", "welder", "surface"])}
-      {btn(t("Xem danh sách thiết bị", "View equipment list"), u("capability"), "outline-dark")}
-    </div>
-    <div class="split__media gallery">
-      <img class="gallery__main" src="{img("capability-laser.jpg")}" alt="{t("Máy cắt laser fiber Bystronic", "Bystronic fiber laser cutter")}" loading="lazy">
-      <img src="{img("capability-robot.jpg")}" alt="{t("Robot hàn Yaskawa", "Yaskawa welding robot")}" loading="lazy">
-      <img src="{img("capability-press.jpg")}" alt="{t("Công nhân vận hành máy chấn", "Operator at a press brake")}" loading="lazy">
-    </div>
+  <div class="h2-stats">
+    <div class="h2-stats__row">{stat_html}</div>
+    <div class="h2-ruler" aria-hidden="true"></div>
   </div>
 </section>'''
 
-    p1, p2, p3 = PRJ["prj-frame"], PRJ["prj-cabinet"], PRJ["prj-semi"]
-
-    def sm(p):
-        return f'''<a href="{u(p["key"])}" class="project project--sm">
-  <div class="project__img"><img src="{img(p["img"])}" alt="{esc(L(p["title"]))}" loading="lazy"></div>
-  <div class="project__body">{badges([L(CATS[p["cat"]]), p["badge2"]])}<h3 class="project__title">{L(p["title"])}</h3>
-  <span class="link-arrow">{arrow(t("Xem dự án", "View project"))}</span></div></a>'''
-
-    projects = section(
-        section_head(t("DỰ ÁN &amp; THƯ VIỆN", "PROJECTS &amp; GALLERY"), t("Dự án tiêu biểu", "Featured projects"), None,
-                     btn(t("Xem tất cả dự án", "All projects"), u("projects"), "outline-light"))
-        + f'''<div class="projects">
-  <a href="{u(p1["key"])}" class="project project--lg">
-    <div class="project__img"><img src="{img(p1["img"])}" alt="{esc(L(p1["title"]))}" loading="lazy"></div>
-    {badges([L(CATS[p1["cat"]]), p1["badge2"]])}
-    <h3 class="project__title">{L(p1["title"])}</h3>
-    <p class="project__note">{t("Nội dung mẫu – thay bằng dự án thực tế của khách hàng", "Sample content – to be replaced with real client projects")}</p>
-  </a>
-  <div class="projects__side">{sm(p2)}{sm(p3)}</div>
-</div>''', id_="du-an")
-
-    partners = f'''<section class="section section--gray section--partners">
-  <div class="container">
-    <div class="partners__head">
-      <p class="eyebrow eyebrow--plain">{t("KHÁCH HÀNG &amp; ĐỐI TÁC", "CLIENTS &amp; PARTNERS")}</p>
-      <h2 class="partners__title">{t("Được tin chọn bởi các nhà sản xuất trong và ngoài nước", "Trusted by manufacturers in Vietnam and abroad")}</h2>
-    </div>
-    {logos_grid()}
-  </div>
-</section>'''
-
-    news = section(
-        section_head(t("TIN TỨC &amp; DFM INSIGHTS", "NEWS &amp; DFM INSIGHTS"),
-                     t("Kiến thức thiết kế cho sản xuất", "Design-for-manufacturing know-how"),
-                     t("Chia sẻ kinh nghiệm DFM giúp kỹ sư tối ưu chi phí và rút ngắn thời gian gia công.",
-                       "Practical DFM tips that help engineers cut costs and shorten production time."),
-                     btn(t("Xem tất cả bài viết", "All articles"), u("news"), "outline-light"))
-        + '<div class="grid-3">' + "".join(article_card(a) for a in ARTICLES[:3]) + "</div>"
-        + note(t("Tiêu đề bài viết là nội dung mẫu.", "Article titles are sample content.")), id_="tin-tuc")
-
-    rfq = f'''<section class="rfq" id="rfq">
-  <div class="container split split--center">
-    <div class="split__text rfq__text">
-      <p class="rfq__eyebrow">{t("YÊU CẦU BÁO GIÁ", "REQUEST A QUOTE")}</p>
-      <h2 class="rfq__title">{t("Có bản vẽ? Gửi ngay để nhận báo giá nhanh.", "Have a drawing? Send it for a fast quote.")}</h2>
-      <p class="rfq__lead">{t("Hỗ trợ file STEP, IGES, DWG, DXF, PDF. Kỹ sư SMCTech sẽ phản hồi kèm góp ý DFM nếu cần.", "We accept STEP, IGES, DWG, DXF and PDF files. SMCTech engineers will reply with DFM feedback where needed.")}</p>
-      <div class="rfq__contact">
-        <a href="{PHONE_HREF}" class="rfq__phone">Hotline {PHONE}</a>
-        <a href="mailto:{EMAIL}" class="rfq__mail">{EMAIL}</a>
+    # ---- 3. Services
+    svc_img = {"svc-sheet": "svc-sheet.jpg", "svc-frame": "svc-frame.jpg", "svc-surface": "svc-surface.jpg"}
+    svc_desc = {
+        "svc-sheet": t("Gia công kim loại tấm: Cắt laser fiber, đột CNC, chấn và ép PEM cho chi tiết tấm, vỏ máy, tủ điện.", "Fiber laser cutting, CNC punching, bending and PEM insertion for sheet parts, machine covers and electrical cabinets."),
+        "svc-frame": t("Chế tạo khung máy: Khung máy, giá đỡ và kết cấu hàn cho thiết bị tự động hóa và bán dẫn.", "Machine frames, stands and welded structures for automation and semiconductor equipment."),
+        "svc-surface": t("Xử lý bề mặt: hoàn thiện bề mặt nội bộ, chủ động tiến độ và đồng đều chất lượng.", "In-house surface finishing for reliable schedules and consistent quality."),
+    }
+    svc_cards = "".join(f'''<article class="h2-card">
+      <a href="{u(s["key"])}" class="h2-card__img" tabindex="-1"><img src="{img_h(svc_img[s["key"]])}" alt="{esc(L(s["alt"]))}" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-card__num">[ {s["num"]} ]</p>
+        <h3 class="h2-card__title"><a href="{u(s["key"])}">{s["name"]}</a></h3>
+        <p class="h2-card__desc">{svc_desc[s["key"]]}</p>
+        {detail(u(s["key"]))}
       </div>
+    </article>''' for s in SERVICES)
+    services = f'''<section class="h2-sec h2-sec--gray" id="dich-vu">
+  {head(t("DỊCH VỤ", "SERVICES"), t("Gia công trọn gói, từ tấm phôi đến thành phẩm.", "Turnkey fabrication, from blank sheet to finished part."),
+        t("Ba nhóm dịch vụ khép kín trong một nhà máy giúp rút ngắn thời gian, giảm chi phí vận chuyển và kiểm soát chất lượng xuyên suốt.", "Three service groups under one roof shorten lead times, cut transport costs and keep quality under control end to end."),
+        more(t("Tất cả dịch vụ", "All services"), u("services")))}
+  <div class="h2-grid3">{svc_cards}</div>
+</section>'''
+
+    # ---- 4. Process
+    steps_data = [
+        (t("Tiếp nhận &amp; DFM", "Intake &amp; DFM"), t("Review bản vẽ, tư vấn tối ưu thiết kế cho sản xuất.", "Drawing review and design-for-manufacturing advice.")),
+        (t("Cắt &amp; đột", "Cutting &amp; punching"), t("Laser fiber Bystronic, đột CNC Amada VIPROS.", "Bystronic fiber laser, Amada VIPROS CNC punch.")),
+        (t("Chấn &amp; Ép PEM", "Bending &amp; PEM"), t("Máy chấn Amada HM1003,<br>ép PEMserter.", "Amada HM1003 press brake,<br>PEMserter insertion.")),
+        (t("Hàn khung", "Frame welding"), t("Hàn TIG/MIG và robot hàn Yaskawa.", "TIG/MIG welding and Yaskawa welding robots.")),
+        (t("Xử lý bề mặt", "Surface finishing"), t("Sơn tĩnh điện, anode, chromate,<br>in lụa.", "Powder coating, anodizing,<br>chromate, silk-screen.")),
+        (t("QC &amp; đóng gói", "QC &amp; packing"), t("Kiểm tra theo ISO 9001:2015,<br>giao hàng.", "Inspection to ISO 9001:2015,<br>then delivery.")),
+    ]
+    step_html = "".join(f'''<li class="h2-step">
+      <div class="h2-step__top"><span class="h2-step__num">{i + 1:02d}</span>{'<span class="h2-step__line" aria-hidden="true"><img src="' + img_h("ic-step-arrow.svg") + '" alt=""></span>' if i < len(steps_data) - 1 else ''}</div>
+      <h3 class="h2-step__title">{a}</h3>
+      <p class="h2-step__text">{b}</p>
+    </li>''' for i, (a, b) in enumerate(steps_data))
+    process = f'''<section class="h2-process">
+  <div class="h2-process__bg" aria-hidden="true"><img src="{img_h("process-bg.jpg")}" alt="" loading="lazy"></div>
+  <div class="h2-process__shade" aria-hidden="true"></div>
+  <div class="h2-process__inner">
+    <div class="h2-process__head">
+      <h2 class="h2-title">{t("Toàn bộ quy trình tại SMC Tech", "The whole process at SMC Tech")}</h2>
+      <p class="h2-lead">{t("Từ bản vẽ đến thành phẩm đóng gói, mọi công đoạn do SMCTech kiểm soát, không phụ thuộc nhà thầu phụ.", "From drawing to packed part, every step is controlled by SMCTech, with no reliance on subcontractors.")}</p>
     </div>
-    {rfq_form_short()}
+    <ol class="h2-steps">{step_html}</ol>
   </div>
 </section>'''
 
-    body = hero + services + process + industries + capability + projects + partners + news + rfq
-    return page(t("SMCTech – Gia công kim loại tấm &amp; cơ khí chính xác", "SMCTech – Precision sheet metal &amp; machine frame manufacturing"),
-                t("SMCTech – đối tác một điểm đến gia công kim loại tấm, khung máy và xử lý bề mặt cho ngành tự động hóa, bán dẫn, điện – điện tử. Nhà máy 8.000 m² tại KCN Bá Thiện.",
-                  "SMCTech – one-stop sheet metal fabrication, machine frames and surface treatment for automation, semiconductor and electrical equipment makers. 8,000 m² factory at Ba Thien Industrial Park."),
-                "", body)
+    # ---- 5. Industries
+    ind_img = {"ind-semi": "ind-semi.jpg", "ind-auto": "ind-auto.jpg", "ind-elec": "ind-elec.jpg"}
+    ind_name = {"ind-semi": t("Thiết bị bán dẫn", "Semiconductor equipment"), "ind-auto": t("Tự động hoá", "Automation"),
+                "ind-elec": t("Thiết bị điện - điện tử", "Electrical &amp; electronics")}
+    ind_desc = {"ind-semi": t("Chi tiết tấm, khung và vỏ máy độ chính xác cao, bề mặt sạch.", "High-precision sheet parts, frames and covers with clean surfaces."),
+                "ind-auto": t("Khung máy, giá đỡ, bảo vệ an toàn cho dây chuyền và robot.", "Machine frames, stands and safety guarding for lines and robots."),
+                "ind-elec": t("Tủ điện, vỏ thiết bị, máng cáp, sơn tĩnh điện đồng màu.", "Electrical cabinets, enclosures and cable trays with uniform powder coating.")}
+    ind_cards = "".join(f'''<a href="{u(i["key"])}" class="h2-ind h2-ind--{i["key"]}">
+      <span class="h2-ind__img"><img src="{img_h(ind_img[i["key"]])}" alt="" loading="lazy"></span>
+      <span class="h2-ind__shade" aria-hidden="true"></span>
+      <span class="h2-ind__body">
+        <span class="h2-ind__title">{ind_name[i["key"]]}</span>
+        <span class="h2-ind__desc">{ind_desc[i["key"]]}</span>
+        <span class="hbtn hbtn--glass h2-ind__btn">{t("Xem chi tiết", "View details")}{ic_arrow("white", "sm")}{ic_arrow("orange", "sm")}</span>
+      </span>
+    </a>''' for i in INDUSTRIES)
+    industries = f'''<section class="h2-sec" id="nganh">
+  {head(t("NGÀNH PHỤC VỤ", "INDUSTRIES"), t("Đối tác của nhà sản xuất thiết bị công nghiệp", "Partner to industrial equipment makers"), None,
+        more(t("Xem tất cả ngành", "View all industries"), u("industries")))}
+  <div class="h2-grid3">{ind_cards}</div>
+</section>'''
+
+    # ---- 6. Capability (danh sách thiết bị + slider ảnh)
+    eq_keys = ["laser", "punch", "brake", "pem", "robot", "welder", "surface"]
+    cap_imgs = ["cap-1.jpg", "cap-2.jpg", "cap-3.jpg", "cap-4.jpg"]
+    eq_items = []
+    for n, k in enumerate(eq_keys):
+        name, model, _, _ = EQUIPMENT[k]
+        on = " is-active" if n == 0 else ""
+        eq_items.append(f'<li><button type="button" class="h2-eq{on}" data-index="{n % len(cap_imgs)}">'
+                        f'<span class="h2-eq__name">{L(name)}</span><span class="h2-eq__model">{L(model)}</span></button></li>')
+    cap_slides = "".join(f'<div class="h2-cap__slide{" is-active" if i == 0 else ""}"><img src="{img_h(s)}" alt="" loading="lazy"></div>'
+                         for i, s in enumerate(cap_imgs))
+    cap_dots = "".join(f'<span class="h2-dot h2-dot--sm{" is-active" if i == 0 else ""}"></span>' for i in range(len(cap_imgs)))
+    capability = f'''<section class="h2-cap" id="nang-luc" data-cap>
+  <div class="h2-cap__text">
+    {head(t("NĂNG LỰC THIẾT BỊ &amp; QC", "EQUIPMENT &amp; QC CAPABILITY"), t("Máy móc hiện đại, quy trình kiểm soát chặt chẽ", "Modern machines, tightly controlled processes"),
+          t("Hệ thống thiết bị từ các hãng hàng đầu Nhật Bản, Thụy Sĩ và hệ thống quản lý chất lượng đạt ISO 9001:2015.", "Equipment from leading Japanese and Swiss makers, and a quality management system certified to ISO 9001:2015."), light=True)}
+    <div class="h2-cap__listwrap">
+      <ul class="h2-cap__list" data-cap-list>{"".join(eq_items)}</ul>
+      <div class="h2-cap__fade" aria-hidden="true"></div>
+      <div class="h2-cap__bar" aria-hidden="true"><span data-cap-thumb></span></div>
+    </div>
+  </div>
+  <div class="h2-cap__media">
+    {cap_slides}
+    <div class="h2-cap__dots" aria-hidden="true">{cap_dots}</div>
+  </div>
+</section>'''
+
+    # ---- 7. Projects (carousel)
+    prj_img = {"prj-frame": img_h("prj-auto.jpg"), "prj-cabinet": img_h("prj-cabinet.jpg"), "prj-semi": img_h("prj-worker.jpg")}
+    prj_cards = "".join(f'''<article class="h2-card h2-card--wide">
+      <a href="{u(p["key"])}" class="h2-card__img" tabindex="-1"><img src="{prj_img.get(p["key"], img(p["img"]))}" alt="{esc(L(p["title"]))}" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-tags"><span class="h2-tag">{L(CATS[p["cat"]])}</span><span class="h2-tag">{p["badge2"]}</span></p>
+        <h3 class="h2-card__title"><a href="{u(p["key"])}">{L(p["title"])}</a></h3>
+        <p class="h2-card__desc">{t("Nội dung mẫu – thay bằng dự án thực tế của khách hàng", "Sample content – replace with real customer projects")}</p>
+        {detail(u(p["key"]))}
+      </div>
+    </article>''' for p in PROJECTS)
+    projects = f'''<section class="h2-sec h2-sec--gray h2-sec--carousel" id="du-an">
+  {head(t("DỰ ÁN &amp; THƯ VIỆN", "PROJECTS &amp; GALLERY"), t("Những dự án tiêu biểu", "Featured projects"), None,
+        more(t("Tất cả dự án", "All projects"), u("projects")))}
+  <div class="h2-carousel" data-carousel>
+    <div class="h2-track">{prj_cards}</div>
+    {next_btn}
+  </div>
+</section>'''
+
+    # ---- 8. Clients
+    row1 = ["tuborg", "xiaomi", "daikin", "mango", "anz", "btpn", "mango", "anz", "btpn"]
+    row2 = ["tuborg", "xiaomi", "daikin", "mango", "anz", "btpn", None, "anz", "btpn"]
+    names = {"tuborg": "Tuborg", "xiaomi": "Xiaomi", "daikin": "Daikin", "mango": "Mango", "anz": "ANZ", "btpn": "BTPN Syariah"}
+
+    def logo_row(r):
+        return '<ul class="h2-logos__row">' + "".join(
+            f'<li><img src="{img_h("logo-" + n + ".svg")}" alt="{names[n]}" loading="lazy"></li>' if n else '<li></li>' for n in r) + "</ul>"
+    clients = f'''<section class="h2-clients">
+  {head(t("KHÁCH HÀNG &amp; ĐỐI TÁC", "CLIENTS &amp; PARTNERS"), t("Được tin chọn bởi các nhà sản xuất<br>trong &amp; ngoài nước", "Trusted by manufacturers<br>in Vietnam and abroad"), center=True)}
+  <div class="h2-logos">{logo_row(row1)}{logo_row(row2)}</div>
+  <p class="h2-note">{t("Logo minh hoạ theo thiết kế – thay bằng logo khách hàng thực tế khi được đồng ý.", "Placeholder logos from the design – replace with real client logos once approved.")}</p>
+</section>'''
+
+    # ---- 9. News (carousel)
+    news_img = [img_h("news-1.jpg"), img_h("news-2.jpg"), img_h("news-3.jpg"), img_h("news-4.jpg")]
+    news_cards = "".join(f'''<article class="h2-card">
+      <a href="{u(a["key"])}" class="h2-card__img" tabindex="-1"><img src="{news_img[n] if n < len(news_img) else img(a["img"])}" alt="" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-tags"><time class="h2-time" datetime="{a["date"]}">{fmt_date(a["date"])}</time><span class="h2-sq" aria-hidden="true"></span><span class="h2-tag">{L(NEWS_CATS[a["cat"]])}</span></p>
+        <h3 class="h2-card__title h2-clamp"><a href="{u(a["key"])}">{L(a["title"])}</a></h3>
+        <p class="h2-card__desc h2-clamp">{L(a["excerpt"])}</p>
+        {detail(u(a["key"]))}
+      </div>
+    </article>''' for n, a in enumerate(ARTICLES))
+    news = f'''<section class="h2-sec h2-sec--gray h2-sec--carousel" id="tin-tuc">
+  {head(t("TIN TỨC &amp; DFM INSIGHTS", "NEWS &amp; DFM INSIGHTS"), t("Tin tức sự kiện<br>&amp; kiến thức thiết kế cho sản xuất", "News, events &amp;<br>design-for-manufacturing know-how"),
+        t("Chia sẻ kinh nghiệm DFM giúp kỹ sư tối ưu chi phí và rút ngắn thời gian gia công.", "DFM tips that help engineers cut costs and shorten production time."),
+        more(t("Xem tất cả bài viết", "View all articles"), u("news")))}
+  <div class="h2-carousel" data-carousel>
+    <div class="h2-track">{news_cards}</div>
+    {next_btn}
+  </div>
+</section>'''
+
+    # ---- 10. RFQ
+    rfq = f'''<section class="h2-rfq" id="rfq">
+  <div class="h2-rfq__bg" aria-hidden="true"><img src="{img_h("rfq-bg.jpg")}" alt="" loading="lazy"></div>
+  <div class="h2-rfq__shade" aria-hidden="true"></div>
+  <div class="h2-rfq__inner">
+    <div class="h2-rfq__text">
+      {gim(t("YÊU CẦU BÁO GIÁ", "REQUEST A QUOTE"), light=True)}
+      <h2 class="h2-title">{t("Bạn có bản vẽ? Gửi ngay để nhận báo giá nhanh", "Have a drawing? Send it for a fast quote")}</h2>
+      <p class="h2-lead">{t("Hỗ trợ file STEP, IGES, DWG, DXF, PDF. Kỹ sư SMCTech sẽ phản hồi kèm góp ý DFM nếu cần.", "We accept STEP, IGES, DWG, DXF and PDF files. SMCTech engineers will reply with DFM feedback where needed.")}</p>
+      <a href="{PHONE_HREF}" class="hbtn hbtn--white hbtn--lg"><img src="{img_h("ic-call-orange.svg")}" alt="" width="20" height="20">{PHONE}</a>
+    </div>
+    <div class="h2-rfq__form">{rfq_form_short()}</div>
+  </div>
+</section>'''
+
+    body = '<div class="h2">' + hero + about + services + process + industries + capability + projects + clients + news + rfq + "</div>"
+    p = page(t("SMCTech – Gia công kim loại tấm &amp; cơ khí chính xác", "SMCTech – Precision sheet metal &amp; machine frame manufacturing"),
+             t("SMCTech – đối tác một điểm đến gia công kim loại tấm, khung máy và xử lý bề mặt cho ngành tự động hóa, bán dẫn, điện – điện tử. Nhà máy 8.000 m² tại KCN Bá Thiện.",
+               "SMCTech – one-stop sheet metal fabrication, machine frames and surface treatment for automation, semiconductor and electrical equipment makers. 8,000 m² factory at Ba Thien Industrial Park."),
+             "home", body)
+    p["body_class"] = "is-home"
+    return p
 
 
 # ============================================================== 01 ABOUT

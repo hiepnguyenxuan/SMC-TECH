@@ -264,120 +264,154 @@ def rfq_form_short():
 
 # ------------------------------------------------------------------ layout
 
-def nav_link(key, label, active, sub=None):
-    cls = "nav__link is-active" if key == active else "nav__link"
-    if not sub:
-        return f'<a href="{u(key)}" class="{cls}">{label}</a>'
-    sub_links = "".join(f'<a href="{u(k)}">{lb}</a>' for k, lb in sub)
-    return (f'<div class="nav__item has-sub"><a href="{u(key)}" class="{cls}">{label} <span class="nav__caret">▾</span></a>'
-            f'<div class="nav__sub">{sub_links}</div></div>')
+def img_h(name):
+    """Ảnh/icon của bộ thiết kế mới (assets/home)."""
+    return rel() + "assets/home/" + name
+
+
+def ic_arrow(color="white", size="md"):
+    """Mũi tên → của thiết kế (svg mũi tên xuống, xoay -90°)."""
+    name = {"white": "ic-arrow-white.svg" if size == "md" else "ic-arrow-white-sm.svg",
+            "orange": "ic-arrow-orange.svg", "gray": "ic-arrow-gray.svg"}[color]
+    return f'<span class="ic-arr ic-arr--{size}" aria-hidden="true"><img src="{img_h(name)}" alt=""></span>'
+
+
+def ic(name, cls="ic"):
+    return f'<span class="{cls}" aria-hidden="true"><img src="{img_h(name)}" alt=""></span>'
 
 
 def header(active):
-    from content_data import SERVICES, INDUSTRIES
-    svc_sub = [(s["key"], s["name"]) for s in SERVICES] + [("services", t("Tất cả dịch vụ", "All services"))]
-    ind_sub = [(i["key"], L(i["name"])) for i in INDUSTRIES] + [("industries", t("Tất cả ngành", "All industries"))]
-    nav = "".join([
-        nav_link("about", t("Giới thiệu", "About"), active),
-        nav_link("services", t("Dịch vụ", "Services"), active, svc_sub),
-        nav_link("industries", t("Ngành phục vụ", "Industries"), active, ind_sub),
-        nav_link("capability", t("Năng lực &amp; QC", "Capabilities &amp; QC"), active),
-        nav_link("projects", t("Dự án", "Projects"), active),
-        nav_link("downloads", t("Tài liệu", "Downloads"), active),
-        nav_link("news", t("Tin tức", "News"), active),
-        nav_link("contact", t("Liên hệ", "Contact"), active),
-    ])
-    quote = t("Yêu cầu báo giá", "Request a quote")
-    vi_active = " is-active" if LANG == "vi" else ""
-    en_active = " is-active" if LANG == "en" else ""
+    from content_data import SERVICES, INDUSTRIES, ARTICLES
+    quote = t("Gửi yêu cầu báo giá", "Send quote request")
     vi_href = u(CUR_KEY) if LANG == "vi" else u_other(CUR_KEY)
     en_href = u(CUR_KEY) if LANG == "en" else u_other(CUR_KEY)
+    chevs = (f'<span class="ic-chev" aria-hidden="true"><img src="{img_h("ic-chevron-white.svg")}" alt=""></span>'
+             f'<span class="ic-chev ic-chev--on" aria-hidden="true"><img src="{img_h("ic-chevron-orange.svg")}" alt=""></span>')
+
+    def item(key, label, panel=None):
+        cur = " is-current" if key == active or (key == "home" and CUR_KEY == "home") else ""
+        if panel:
+            return (f'<li class="mnav__item{cur}"><a href="{u(key)}" class="mnav__link" data-panel="{panel}" '
+                    f'aria-expanded="false">{label}{chevs}</a></li>')
+        return f'<li class="mnav__item{cur}"><a href="{u(key)}" class="mnav__link">{label}</a></li>'
+
+    main = "".join([
+        item("home", t("Trang chủ", "Home")),
+        item("about", t("Giới thiệu", "About")),
+        item("services", t("Dịch vụ", "Services"), "svc"),
+        item("industries", t("Ngành phục vụ", "Industries"), "ind"),
+        item("capability", t("Năng lực thiết bị &amp; QC", "Equipment &amp; QC")),
+        item("projects", t("Dự án &amp; Thư viện", "Projects &amp; Gallery")),
+        item("downloads", t("Tài liệu tải về", "Downloads")),
+        item("news", t("Tin tức &amp; DFM insights", "News &amp; DFM insights")),
+        item("contact", t("Liên hệ", "Contact")),
+    ])
+
+    def panel(pid, links):
+        lis = "".join(f'<li class="mnav__item"><a href="{u(k)}" class="mnav__link">{lb}{chevs}</a></li>' for k, lb in links)
+        return f'<ul class="mnav__list mnav__panel" data-panel-id="{pid}">{lis}</ul>'
+
+    panels = (panel("svc", [(s["key"], s["name"]) for s in SERVICES])
+              + panel("ind", [(i["key"], L(i["name"])) for i in INDUSTRIES]))
+    a = ARTICLES[1]
+    feat = (f'<div class="mnav__feat">'
+            f'<a href="{u(a["key"])}" class="mnav__feat-img" tabindex="-1"><img src="{img_h("menu-card.jpg")}" alt="" loading="lazy"></a>'
+            f'<h3 class="mnav__feat-title"><a href="{u(a["key"])}">{L(a["title"])}</a></h3>'
+            f'<p class="mnav__feat-text">{L(a["excerpt"])}</p>'
+            f'<a href="{u(a["key"])}" class="hbtn hbtn--glass">{t("Xem chi tiết", "View details")}{ic_arrow("white", "sm")}</a>'
+            f'</div>')
+    vi_on = " is-active" if LANG == "vi" else ""
+    en_on = " is-active" if LANG == "en" else ""
     return f'''
-  <div class="topbar">
-    <div class="container topbar__inner">
-      <div class="topbar__info">
-        <a href="{PHONE_HREF}">Hotline: {PHONE}</a>
-        <a href="mailto:{EMAIL}">Email: {EMAIL}</a>
-        <span>{t("Nhà máy: KCN Bá Thiện, Phú Thọ", "Factory: Ba Thien Industrial Park, Phu Tho")}</span>
+  <header class="hd" id="header">
+    <button class="hd__menu" id="navToggle" type="button" aria-expanded="false" aria-controls="mnav"
+      data-label-open="MENU" data-label-close="{t("ĐÓNG", "CLOSE")}">
+      <span class="hd__menu-ic hd__menu-ic--open" aria-hidden="true"><img src="{img_h("ic-menu.svg")}" alt=""></span>
+      <span class="hd__menu-ic hd__menu-ic--close" aria-hidden="true"><img src="{img_h("ic-close.svg")}" alt=""></span>
+      <span class="hd__menu-label">MENU</span>
+    </button>
+    <a href="{u("home")}" class="hd__logo" aria-label="SMCTech – {t("Trang chủ", "Home")}">
+      <img src="{img_h("logo-orange.svg")}" alt="SMCTech" width="278" height="64">
+    </a>
+    <a href="{u("rfq")}" class="hbtn hbtn--orange hd__cta"><span class="hd__cta-text">{quote}</span>{ic_arrow("white")}</a>
+  </header>
+
+  <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="{t("Menu chính", "Main menu")}" hidden>
+    <div class="mnav__bg" aria-hidden="true"><img src="{img_h("menu-bg.jpg")}" alt=""></div>
+    <div class="mnav__inner">
+      <div class="mnav__grid">
+        <nav class="mnav__cols">
+          <ul class="mnav__list mnav__main">{main}</ul>
+          <div class="mnav__sub">{panels}</div>
+        </nav>
+        {feat}
       </div>
-      <div class="topbar__right">
-        <a href="{u("search")}" class="topbar__search" aria-label="{t("Tìm kiếm", "Search")}">⌕ <span>{t("Tìm kiếm", "Search")}</span></a>
-        <span class="topbar__member">{t("Thành viên CNCTech", "A member of CNCTech")}</span>
-        <div class="lang">
-          <a href="{vi_href}" class="lang__item{vi_active}" lang="vi" hreflang="vi">VI</a>
-          <span class="lang__sep">|</span>
-          <a href="{en_href}" class="lang__item{en_active}" lang="en" hreflang="en">EN</a>
+      <div class="mnav__bottom">
+        <a href="{PHONE_HREF}" class="mnav__hotline">Hotline: {PHONE}</a>
+        <div class="mnav__lang">
+          <a href="{vi_href}" class="mnav__lang-item{vi_on}" lang="vi" hreflang="vi"><img src="{img_h("flag-vn.svg")}" alt="" width="28" height="20">VIETNAMESE</a>
+          <span class="mnav__lang-sep" aria-hidden="true"></span>
+          <a href="{en_href}" class="mnav__lang-item{en_on}" lang="en" hreflang="en"><img src="{img_h("flag-gb.svg")}" alt="" width="28" height="20">ENGLISH</a>
         </div>
       </div>
     </div>
-  </div>
+  </div>'''
 
-  <header class="header" id="header">
-    <div class="container header__inner">
-      <a href="{u("home")}" class="header__logo" aria-label="SMCTech – {t("Trang chủ", "Home")}">
-        <img src="{img("logo-smc-orange.svg")}" alt="SMCTech" width="250" height="58">
-      </a>
-      <nav class="nav" id="nav" aria-label="{t("Menu chính", "Main menu")}">
-        {nav}
-        <a href="{u("rfq")}" class="btn btn--primary nav__cta-mobile">{arrow(quote)}</a>
-      </nav>
-      <a href="{u("rfq")}" class="btn btn--primary header__cta">{arrow(quote)}</a>
-      <button class="header__toggle" id="navToggle" aria-label="{t("Mở menu", "Open menu")}" aria-expanded="false" aria-controls="nav"
-        data-label-open="{t("Mở menu", "Open menu")}" data-label-close="{t("Đóng menu", "Close menu")}">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>'''
+
+FOOTER_EMAIL = "hello@smc.com.vn"
+FOOTER_WEB = "www.smc.com.vn"
+MAPS_URL = "https://www.google.com/maps/search/?api=1&query=KCN+B%C3%A1+Thi%E1%BB%87n+B%C3%ACnh+Nguy%C3%AAn+Ph%C3%BA+Th%E1%BB%8D"
 
 
 def footer():
     from content_data import SERVICES, INDUSTRIES
     svc = "".join(f'<a href="{u(s["key"])}">{s["name"]}</a>' for s in SERVICES)
     ind = "".join(f'<a href="{u(i["key"])}">{L(i["name"])}</a>' for i in INDUSTRIES)
+    soc = (f'<a href="#" class="ft__soc ft__soc--fb" aria-label="Facebook"><img src="{img_h("soc-facebook.svg")}" alt="" width="40" height="40"></a>'
+           f'<a href="#" class="ft__soc" aria-label="YouTube"><img src="{img_h("soc-youtube.svg")}" alt="" width="22" height="16"></a>'
+           f'<a href="#" class="ft__soc" aria-label="TikTok"><img src="{img_h("soc-tiktok.svg")}" alt="" width="18" height="20"></a>'
+           f'<a href="#" class="ft__soc" aria-label="Zalo"><img src="{img_h("soc-zalo.svg")}" alt="" width="20" height="19"></a>')
     return f'''
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <img src="{img("logo-smc-white.svg")}" alt="SMCTech" width="220" height="51">
-          <p class="footer__about">{t("SMCTech – thành viên CNCTech. Gia công kim loại tấm, khung máy và xử lý bề mặt cho ngành tự động hóa, bán dẫn, điện – điện tử.", "SMCTech – a member of CNCTech. Sheet metal fabrication, machine frames and surface treatment for the automation, semiconductor and electrical industries.")}</p>
-          <ul class="footer__contact">
-            <li>{t("Nhà xưởng số 3, KCN Bá Thiện – Khu 1, Bình Nguyên, Phú Thọ", "Factory No.3, Ba Thien IP – Section 1, Binh Nguyen, Phu Tho, Viet Nam")}</li>
-            <li><a href="{PHONE_HREF}">{PHONE}</a></li>
-            <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+  <footer class="ft">
+    <div class="ft__main">
+      <div class="ft__row">
+        <div class="ft__brand">
+          <img class="ft__logo" src="{img_h("logo-white.svg")}" alt="SMCTech" width="220" height="51">
+          <p class="ft__about">{t("SMCTech – thành viên CNCTech. Gia công kim loại tấm, khung máy và xử lý bề mặt cho ngành tự động hóa, bán dẫn, điện – điện tử.", "SMCTech – a member of CNCTech. Sheet metal fabrication, machine frames and surface finishing for the automation, semiconductor and electrical industries.")}</p>
+          <ul class="ft__contact">
+            <li>{ic("ic-location.svg")}<span>{t("Nhà xưởng số 3, KCN Bá Thiện – Khu 1, Bình Nguyên, Phú Thọ", "Factory No. 3, Ba Thien IP – Zone 1, Binh Nguyen, Phu Tho")}</span></li>
+            <li>{ic("ic-call.svg")}<a href="{PHONE_HREF}">{PHONE}</a></li>
+            <li>{ic("ic-mail.svg")}<a href="mailto:{FOOTER_EMAIL}">{FOOTER_EMAIL}</a></li>
+            <li>{ic("ic-web.svg")}<a href="https://{FOOTER_WEB}" rel="noopener">{FOOTER_WEB}</a></li>
           </ul>
         </div>
-        <nav class="footer__col" aria-label="{t("Dịch vụ", "Services")}">
-          <h4>{t("DỊCH VỤ", "SERVICES")}</h4>{svc}
-        </nav>
-        <nav class="footer__col" aria-label="{t("Ngành phục vụ", "Industries")}">
-          <h4>{t("NGÀNH PHỤC VỤ", "INDUSTRIES")}</h4>{ind}
-        </nav>
-        <nav class="footer__col" aria-label="{t("Công ty", "Company")}">
-          <h4>{t("CÔNG TY", "COMPANY")}</h4>
-          <a href="{u("about")}">{t("Câu chuyện SMCTech", "Our story")}</a>
-          <a href="{u("factory")}">{t("Nhà máy KCN Bá Thiện", "Ba Thien factory")}</a>
-          <a href="{u("certs")}">{t("Chứng chỉ &amp; chất lượng", "Certifications &amp; quality")}</a>
-          <a href="{u("careers")}">{t("Tuyển dụng", "Careers")}</a>
-        </nav>
-        <nav class="footer__col" aria-label="{t("Tài nguyên", "Resources")}">
-          <h4>{t("TÀI NGUYÊN", "RESOURCES")}</h4>
-          <a href="{u("downloads")}">{t("Tài liệu tải về", "Downloads")}</a>
-          <a href="{u("news")}">{t("Tin tức &amp; DFM", "News &amp; DFM")}</a>
-          <a href="{u("faq")}">FAQ</a>
-          <a href="{u("rfq")}">{t("Yêu cầu báo giá", "Request a quote")}</a>
-          <a href="{u("contact")}">{t("Liên hệ", "Contact")}</a>
-        </nav>
-      </div>
-      <div class="footer__bottom">
-        <p>© 2026 SMCTech. {t("Thành viên CNCTech Group.", "A member of CNCTech Group.")}</p>
-        <div class="footer__links">
-          <a href="{u("privacy")}">{t("Chính sách bảo mật", "Privacy Policy")}</a>
-          <a href="{u("terms")}">{t("Điều khoản sử dụng", "Terms of use")}</a>
-          <a href="#">Facebook</a>
-          <a href="#">YouTube</a>
+        <span class="ft__vline" aria-hidden="true"></span>
+        <div class="ft__map">
+          <a class="ft__map-img" href="{MAPS_URL}" target="_blank" rel="noopener" aria-label="{t("Mở bản đồ Google Maps", "Open Google Maps")}">
+            <img src="{img_h("map.jpg")}" alt="" loading="lazy">
+          </a>
+          <div class="ft__map-bar">
+            <p>{t("Bản đồ chỉ đường tới SMC Tech", "Directions to SMC Tech")}</p>
+            <a href="{MAPS_URL}" target="_blank" rel="noopener" class="hbtn hbtn--line-gray">{t("Xem chỉ đường trên Google Maps", "Get directions on Google Maps")}{ic_arrow("gray", "sm")}</a>
+          </div>
         </div>
       </div>
+      <span class="ft__hline" aria-hidden="true"></span>
+      <div class="ft__row">
+        <div class="ft__social">
+          <p class="ft__title">{t("Kết nối với chúng tôi qua mạng xã hội", "Connect with us on social media")}</p>
+          <div class="ft__socs">{soc}</div>
+        </div>
+        <span class="ft__vline" aria-hidden="true"></span>
+        <div class="ft__cols">
+          <nav class="ft__col" aria-label="{t("Dịch vụ", "Services")}"><p class="ft__title">{t("Dịch vụ", "Services")}</p>{svc}</nav>
+          <nav class="ft__col" aria-label="{t("Ngành phục vụ", "Industries")}"><p class="ft__title">{t("Ngành phục vụ", "Industries")}</p>{ind}</nav>
+        </div>
+      </div>
+    </div>
+    <div class="ft__bar">
+      <p>{t("© 2026 Bản quyền thuộc về SMC Tech", "© 2026 SMC Tech. All rights reserved.")}</p>
+      <p><a href="{u("privacy")}">{t("Chính sách bảo mật", "Privacy Policy")}</a> · <a href="{u("terms")}">{t("Điều khoản sử dụng", "Terms of Use")}</a></p>
     </div>
   </footer>'''
 
@@ -398,10 +432,11 @@ def layout(page):
   <link rel="icon" href="{img("logo-smc-orange.svg")}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500&family=Manrope:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{rel()}css/style.css">
+  <link rel="stylesheet" href="{rel()}css/home.css">
 </head>
-<body>
+<body class="{page.get("body_class", "")}">
 {header(page.get("nav", ""))}
 
   <main>

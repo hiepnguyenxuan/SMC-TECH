@@ -10,225 +10,339 @@
   <link rel="icon" href="../assets/img/logo-smc-orange.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500&family=Manrope:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/home.css">
 </head>
-<body>
+<body class="is-home">
 
-  <div class="topbar">
-    <div class="container topbar__inner">
-      <div class="topbar__info">
-        <a href="tel:+84868208111">Hotline: (+84) 868 208 111</a>
-        <a href="mailto:hello@cnctech.vn">Email: hello@cnctech.vn</a>
-        <span>Factory: Ba Thien Industrial Park, Phu Tho</span>
-      </div>
-      <div class="topbar__right">
-        <a href="../en/search/" class="topbar__search" aria-label="Search">⌕ <span>Search</span></a>
-        <span class="topbar__member">A member of CNCTech</span>
-        <div class="lang">
-          <a href="../vi/" class="lang__item" lang="vi" hreflang="vi">VI</a>
-          <span class="lang__sep">|</span>
-          <a href="../en/" class="lang__item is-active" lang="en" hreflang="en">EN</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <header class="header" id="header">
-    <div class="container header__inner">
-      <a href="../en/" class="header__logo" aria-label="SMCTech – Home">
-        <img src="../assets/img/logo-smc-orange.svg" alt="SMCTech" width="250" height="58">
-      </a>
-      <nav class="nav" id="nav" aria-label="Main menu">
-        <a href="../en/about/" class="nav__link">About</a><div class="nav__item has-sub"><a href="../en/services/" class="nav__link">Services <span class="nav__caret">▾</span></a><div class="nav__sub"><a href="../en/services/sheet-metal-fabrication/">Sheet Metal Fabrication</a><a href="../en/services/machine-frame-manufacturing/">Machine Frame Manufacturing</a><a href="../en/services/surface-treatment/">Surface Treatment</a><a href="../en/services/">All services</a></div></div><div class="nav__item has-sub"><a href="../en/industries/" class="nav__link">Industries <span class="nav__caret">▾</span></a><div class="nav__sub"><a href="../en/industries/semiconductor/">Semiconductor equipment</a><a href="../en/industries/automation/">Automation</a><a href="../en/industries/electrical-electronics/">Electrical &amp; electronics</a><a href="../en/industries/">All industries</a></div></div><a href="../en/capabilities/" class="nav__link">Capabilities &amp; QC</a><a href="../en/projects/" class="nav__link">Projects</a><a href="../en/downloads/" class="nav__link">Downloads</a><a href="../en/news/" class="nav__link">News</a><a href="../en/contact/" class="nav__link">Contact</a>
-        <a href="../en/request-a-quote/" class="btn btn--primary nav__cta-mobile">Request a quote <span>→</span></a>
-      </nav>
-      <a href="../en/request-a-quote/" class="btn btn--primary header__cta">Request a quote <span>→</span></a>
-      <button class="header__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav"
-        data-label-open="Open menu" data-label-close="Close menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+  <header class="hd" id="header">
+    <button class="hd__menu" id="navToggle" type="button" aria-expanded="false" aria-controls="mnav"
+      data-label-open="MENU" data-label-close="CLOSE">
+      <span class="hd__menu-ic hd__menu-ic--open" aria-hidden="true"><img src="../assets/home/ic-menu.svg" alt=""></span>
+      <span class="hd__menu-ic hd__menu-ic--close" aria-hidden="true"><img src="../assets/home/ic-close.svg" alt=""></span>
+      <span class="hd__menu-label">MENU</span>
+    </button>
+    <a href="../en/" class="hd__logo" aria-label="SMCTech – Home">
+      <img src="../assets/home/logo-orange.svg" alt="SMCTech" width="278" height="64">
+    </a>
+    <a href="../en/request-a-quote/" class="hbtn hbtn--orange hd__cta"><span class="hd__cta-text">Send quote request</span><span class="ic-arr ic-arr--md" aria-hidden="true"><img src="../assets/home/ic-arrow-white.svg" alt=""></span></a>
   </header>
 
+  <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Main menu" hidden>
+    <div class="mnav__bg" aria-hidden="true"><img src="../assets/home/menu-bg.jpg" alt=""></div>
+    <div class="mnav__inner">
+      <div class="mnav__grid">
+        <nav class="mnav__cols">
+          <ul class="mnav__list mnav__main"><li class="mnav__item is-current"><a href="../en/" class="mnav__link">Home</a></li><li class="mnav__item"><a href="../en/about/" class="mnav__link">About</a></li><li class="mnav__item"><a href="../en/services/" class="mnav__link" data-panel="svc" aria-expanded="false">Services<span class="ic-chev" aria-hidden="true"><img src="../assets/home/ic-chevron-white.svg" alt=""></span><span class="ic-chev ic-chev--on" aria-hidden="true"><img src="../assets/home/ic-chevron-orange.svg" alt=""></span></a></li><li class="mnav__item"><a href="../en/industries/" class="mnav__link" data-panel="ind" aria-expanded="false">Industries<span class="ic-chev" aria-hidden="true"><img src="../assets/home/ic-chevron-white.svg" alt=""></span><span class="ic-chev ic-chev--on" aria-hidden="true"><img src="../assets/home/ic-chevron-orange.svg" alt=""></span></a></li><li class="mnav__item"><a href="../en/capabilities/" class="mnav__link">Equipment &amp; QC</a></li><li class="mnav__item"><a href="../en/projects/" class="mnav__link">Projects &amp; Gallery</a></li><li class="mnav__item"><a href="../en/downloads/" class="mnav__link">Downloads</a></li><li class="mnav__item"><a href="../en/news/" class="mnav__link">News &amp; DFM insights</a></li><li class="mnav__item"><a href="../en/contact/" class="mnav__link">Contact</a></li></ul>
+          <div class="mnav__sub"><ul class="mnav__list mnav__panel" data-panel-id="svc"><li class="mnav__item"><a href="../en/services/sheet-metal-fabrication/" class="mnav__link">Sheet Metal Fabrication<span class="ic-chev" aria-hidden="true"><img src="../assets/home/ic-chevron-white.svg" alt=""></span><span class="ic-chev ic-chev--on" aria-hidden="true"><img src="../assets/home/ic-chevron-orange.svg" alt=""></span></a></li><li class="mnav__item"><a href="../en/services/machine-frame-manufacturing/" class="mnav__link">Machine Frame Manufacturing<span class="ic-chev" aria-hidden="true"><img src="../assets/home/ic-chevron-white.svg" alt=""></span><span class="ic-chev ic-chev--on" aria-hidden="true"><img src="../assets/home/ic-chevron-orange.svg" alt=""></span></a></li><li class="mnav__item"><a href="../en/services/surface-treatment/" class="mnav__link">Surface Treatment<span class="ic-chev" aria-hidden="true"><img src="../assets/home/ic-chevron-white.svg" alt=""></span><span class="ic-chev ic-chev--on" aria-hidden="true"><img src="../assets/home/ic-chevron-orange.svg" alt=""></span></a></li></ul><ul class="mnav__list mnav__panel" data-panel-id="ind"><li class="mnav__item"><a href="../en/industries/semiconductor/" class="mnav__link">Semiconductor equipment<span class="ic-chev" aria-hidden="true"><img src="../assets/home/ic-chevron-white.svg" alt=""></span><span class="ic-chev ic-chev--on" aria-hidden="true"><img src="../assets/home/ic-chevron-orange.svg" alt=""></span></a></li><li class="mnav__item"><a href="../en/industries/automation/" class="mnav__link">Automation<span class="ic-chev" aria-hidden="true"><img src="../assets/home/ic-chevron-white.svg" alt=""></span><span class="ic-chev ic-chev--on" aria-hidden="true"><img src="../assets/home/ic-chevron-orange.svg" alt=""></span></a></li><li class="mnav__item"><a href="../en/industries/electrical-electronics/" class="mnav__link">Electrical &amp; electronics<span class="ic-chev" aria-hidden="true"><img src="../assets/home/ic-chevron-white.svg" alt=""></span><span class="ic-chev ic-chev--on" aria-hidden="true"><img src="../assets/home/ic-chevron-orange.svg" alt=""></span></a></li></ul></div>
+        </nav>
+        <div class="mnav__feat"><a href="../en/news/powder-coating-or-anodizing/" class="mnav__feat-img" tabindex="-1"><img src="../assets/home/menu-card.jpg" alt="" loading="lazy"></a><h3 class="mnav__feat-title"><a href="../en/news/powder-coating-or-anodizing/">Powder coating or anodizing for equipment housings?</a></h3><p class="mnav__feat-text">Comparing durability, cost and applications of the two common finishes.</p><a href="../en/news/powder-coating-or-anodizing/" class="hbtn hbtn--glass">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-white-sm.svg" alt=""></span></a></div>
+      </div>
+      <div class="mnav__bottom">
+        <a href="tel:+84868208111" class="mnav__hotline">Hotline: (+84) 868 208 111</a>
+        <div class="mnav__lang">
+          <a href="../vi/" class="mnav__lang-item" lang="vi" hreflang="vi"><img src="../assets/home/flag-vn.svg" alt="" width="28" height="20">VIETNAMESE</a>
+          <span class="mnav__lang-sep" aria-hidden="true"></span>
+          <a href="../en/" class="mnav__lang-item is-active" lang="en" hreflang="en"><img src="../assets/home/flag-gb.svg" alt="" width="28" height="20">ENGLISH</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <main>
-<section class="hero">
-  <div class="container hero__main">
-    <div class="hero__text">
-      <p class="eyebrow">SHEET METAL &amp; MACHINE FRAME MANUFACTURING · SINCE 2018</p>
-      <h1 class="hero__title">Precision sheet metal. On time. On budget.</h1>
-      <p class="hero__lead">A one-stop manufacturing partner for automation, semiconductor and electrical equipment makers: laser cutting, punching, bending, frame welding, surface treatment and packing, all under one roof in our 8,000 m² factory at Ba Thien Industrial Park.</p>
-      <div class="hero__actions">
-        <a href="../en/request-a-quote/" class="btn btn--primary">Send a drawing for a quote <span>→</span></a>
-        <a href="../en/downloads/request/?doc=profile" class="btn btn--outline-dark">Download company profile</a>
+<div class="h2"><section class="h2-hero" data-slider aria-label="SMC Tech factory images">
+  <h1 class="sr-only">SMCTech – Sheet metal, machine frames and surface finishing</h1>
+  <div class="h2-hero__slides"><div class="h2-hero__slide is-active"><img src="../assets/home/hero-1.jpg" alt="" fetchpriority="high"></div><div class="h2-hero__slide"><img src="../assets/home/cap-2.jpg" alt="" loading="lazy"></div><div class="h2-hero__slide"><img src="../assets/home/menu-bg.jpg" alt="" loading="lazy"></div><div class="h2-hero__slide"><img src="../assets/home/process-bg.jpg" alt="" loading="lazy"></div></div>
+  <div class="h2-hero__shade" aria-hidden="true"></div>
+  <a href="../en/projects/gallery/" class="h2-hero__video">WATCH VIDEO<img src="../assets/home/ic-play.svg" alt="" width="20" height="20"></a>
+  <div class="h2-hero__dots"><button type="button" class="h2-dot is-active" aria-label="Slide 1"></button><button type="button" class="h2-dot" aria-label="Slide 2"></button><button type="button" class="h2-dot" aria-label="Slide 3"></button><button type="button" class="h2-dot" aria-label="Slide 4"></button></div>
+  <button type="button" class="h2-next h2-hero__next" data-slide-next aria-label="Next image"><img src="../assets/home/ic-chevron-right.svg" alt="" width="8" height="14"></button>
+</section><section class="h2-about" id="gioi-thieu">
+  <div class="h2-about__main">
+    <div class="h2-about__text">
+      <p class="gim"><span></span>ABOUT US<span></span></p>
+      <h2 class="h2-title">SMC Tech – part of CNC Tech.</h2>
+      <p class="h2-lead">A one-stop partner for automation, semiconductor and electrical equipment makers: laser cutting, punching, bending, frame welding, surface finishing and packing, all in one 8,000 m² factory at Ba Thien Industrial Park.</p>
+      <div class="h2-actions">
+        <a href="../en/request-a-quote/" class="hbtn hbtn--cta hbtn--lg">Send drawings for a quote<span class="ic-arr ic-arr--md" aria-hidden="true"><img src="../assets/home/ic-arrow-white.svg" alt=""></span></a>
+        <a href="../en/downloads/request/?doc=profile" class="hbtn hbtn--line-dark hbtn--lg">Download company profile<img src="../assets/home/ic-download.svg" alt="" width="20" height="20"></a>
       </div>
     </div>
-    <div class="hero__media">
-      <img src="../assets/img/hero.jpg" alt="Sheet metal cutting at the SMCTech factory" width="876" height="620">
-      <span class="hero__accent"></span>
-    </div>
+    <div class="h2-about__img"><img src="../assets/home/about-company.jpg" alt="SMC Tech office building" loading="lazy"></div>
   </div>
-  <div class="hero__stats"><div class="container stats"><div class="stat"><strong>2018</strong><span>Founded</span></div><div class="stat"><strong>100+</strong><span>Engineers &amp; technicians</span></div><div class="stat"><strong>1–3 days</strong><span>Production lead time</span></div><div class="stat"><strong>8,000 m²</strong><span>Factory floor area</span></div><div class="stat"><strong>ISO 9001</strong><span>Quality management 2015</span></div><div class="stat"><strong>100%</strong><span>In-house finishing</span></div></div></div>
-</section><section class="section " id="dich-vu"><div class="container"><div class="section__head"><div class="heading"><p class="eyebrow">SERVICES</p><h2 class="heading__title">End-to-end manufacturing, from sheet blank to finished part</h2><p class="heading__lead">Three integrated service lines in one factory shorten lead times, cut logistics costs and keep quality under control at every step.</p></div><a href="../en/services/" class="btn btn--outline-light">All services <span>→</span></a></div><div class="grid-3"><article class="service-card">
-  <a href="../en/services/sheet-metal-fabrication/" class="service-card__img"><img src="../assets/img/service-sheet-metal.jpg" alt="Laser-cut sheet metal parts" loading="lazy"></a>
-  <div class="service-card__body">
-    <span class="service-card__num">01</span>
-    <h3 class="service-card__title"><a href="../en/services/sheet-metal-fabrication/">Sheet Metal Fabrication</a></h3>
-    <p class="service-card__sub">Precision sheet metal parts</p>
-    <p class="service-card__desc">Fiber laser cutting, CNC punching, bending and PEM insertion for sheet parts, machine covers and electrical cabinets.</p>
-    <ul class="tags"><li>Laser cutting</li><li>CNC punching</li><li>Bending</li><li>PEM insertion</li></ul>
-    <a href="../en/services/sheet-metal-fabrication/" class="link-arrow">Learn more <span>→</span></a>
+  <div class="h2-stats">
+    <div class="h2-stats__row"><div class="h2-stat"><strong>2018</strong><span>Founded</span></div><div class="h2-stat"><strong>100+</strong><span>Engineers &amp; workers</span></div><div class="h2-stat"><strong>8,000m²</strong><span>Factory floor area</span></div><div class="h2-stat"><strong>ISO 9001</strong><span>QMS 2015 system</span></div></div>
+    <div class="h2-ruler" aria-hidden="true"></div>
   </div>
-</article><article class="service-card">
-  <a href="../en/services/machine-frame-manufacturing/" class="service-card__img"><img src="../assets/img/service-machine-frame.jpg" alt="White powder-coated welded machine frame" loading="lazy"></a>
-  <div class="service-card__body">
-    <span class="service-card__num">02</span>
-    <h3 class="service-card__title"><a href="../en/services/machine-frame-manufacturing/">Machine Frame Manufacturing</a></h3>
-    <p class="service-card__sub">Welded frames &amp; structures</p>
-    <p class="service-card__desc">Machine frames, brackets and welded structures for automation and semiconductor equipment.</p>
-    <ul class="tags"><li>TIG / MIG welding</li><li>Robotic welding</li><li>Machining</li></ul>
-    <a href="../en/services/machine-frame-manufacturing/" class="link-arrow">Learn more <span>→</span></a>
-  </div>
-</article><article class="service-card">
-  <a href="../en/services/surface-treatment/" class="service-card__img"><img src="../assets/img/service-surface.jpg" alt="Powder coating line" loading="lazy"></a>
-  <div class="service-card__body">
-    <span class="service-card__num">03</span>
-    <h3 class="service-card__title"><a href="../en/services/surface-treatment/">Surface Treatment</a></h3>
-    <p class="service-card__sub">In-house finishing lines</p>
-    <p class="service-card__desc">In-house finishing keeps schedules under control and quality consistent.</p>
-    <ul class="tags"><li>Powder coating</li><li>Liquid painting</li><li>Anodizing</li><li>Chromate</li><li>Silk screen</li></ul>
-    <a href="../en/services/surface-treatment/" class="link-arrow">Learn more <span>→</span></a>
-  </div>
-</article></div></div></section><section class="section section--gray"><div class="container"><div class="heading"><p class="eyebrow">ONE-STOP SERVICE</p><h2 class="heading__title">Every process under one roof</h2><p class="heading__lead">From drawing to packed finished goods, every step is controlled by SMCTech, with no reliance on subcontractors.</p></div><ol class="steps steps--6"><li class="step is-active"><div class="step__top"><span class="step__num">01</span><span class="step__line"></span></div><h3>Drawing review &amp; DFM</h3><p>Drawing review and design-for-manufacturing advice.</p></li><li class="step"><div class="step__top"><span class="step__num">02</span><span class="step__line"></span></div><h3>Cutting &amp; punching</h3><p>Bystronic fiber laser, Amada VIPROS CNC punch.</p></li><li class="step"><div class="step__top"><span class="step__num">03</span><span class="step__line"></span></div><h3>Bending &amp; PEM</h3><p>Amada HM1003 press brakes, PEMserter.</p></li><li class="step"><div class="step__top"><span class="step__num">04</span><span class="step__line"></span></div><h3>Frame welding</h3><p>TIG/MIG and Yaskawa robotic welding.</p></li><li class="step"><div class="step__top"><span class="step__num">05</span><span class="step__line"></span></div><h3>Surface treatment</h3><p>Powder coating, anodizing, chromate, silk screen.</p></li><li class="step"><div class="step__top"><span class="step__num">06</span></div><h3>QC &amp; packing</h3><p>Inspection to ISO 9001:2015, then delivery.</p></li></ol></div></section><section class="section " id="nganh"><div class="container"><div class="section__head"><div class="heading"><p class="eyebrow">INDUSTRIES</p><h2 class="heading__title">Trusted partner to industrial equipment makers</h2></div><a href="../en/industries/" class="btn btn--outline-light">All industries <span>→</span></a></div><div class="grid-3"><a href="../en/industries/semiconductor/" class="industry">
-  <img src="../assets/img/industry-semiconductor.jpg" alt="" loading="lazy">
-  <div class="industry__body">
-    <h3>Semiconductor equipment</h3>
-    <p>High-precision sheet parts, frames and enclosures with clean finishes.</p>
-    <span class="link-arrow link-arrow--light">Explore <span>→</span></span>
-  </div>
-</a><a href="../en/industries/automation/" class="industry">
-  <img src="../assets/img/industry-automation.jpg" alt="" loading="lazy">
-  <div class="industry__body">
-    <h3>Automation</h3>
-    <p>Machine frames, brackets and safety guarding for production lines and robots.</p>
-    <span class="link-arrow link-arrow--light">Explore <span>→</span></span>
-  </div>
-</a><a href="../en/industries/electrical-electronics/" class="industry">
-  <img src="../assets/img/industry-electrical.jpg" alt="" loading="lazy">
-  <div class="industry__body">
-    <h3>Electrical &amp; electronics</h3>
-    <p>Electrical cabinets, equipment housings and cable trays with consistent powder coating.</p>
-    <span class="link-arrow link-arrow--light">Explore <span>→</span></span>
-  </div>
-</a></div></div></section><section class="section section--dark" id="nang-luc">
-  <div class="container split">
-    <div class="split__text">
-      <div class="heading"><p class="eyebrow">EQUIPMENT &amp; QC</p><h2 class="heading__title">Modern equipment, tightly controlled processes</h2><p class="heading__lead">Machines from leading Japanese and Swiss manufacturers, backed by a quality management system that meets ISO 9001:2015.</p></div>
-      <ul class="equip"><li><span class="equip__name">Fiber laser cutter</span><span class="equip__model">Bystronic DNE-1530</span><span class="equip__qty">01</span></li><li><span class="equip__name">CNC turret punch</span><span class="equip__model">Amada VIPROS 255</span><span class="equip__qty">01</span></li><li><span class="equip__name">CNC press brake</span><span class="equip__model">Amada HM1003</span><span class="equip__qty">03</span></li><li><span class="equip__name">PEM insertion press</span><span class="equip__model">PEMserter Series 4</span><span class="equip__qty">02</span></li><li><span class="equip__name">MIG welding robot</span><span class="equip__model">Yaskawa Motoman</span><span class="equip__qty">01</span></li><li><span class="equip__name">TIG / MIG welders</span><span class="equip__model">JASIC</span><span class="equip__qty">12</span></li><li><span class="equip__name">Surface treatment lines</span><span class="equip__model">Powder coating, anodizing, pre-treatment</span><span class="equip__qty">03</span></li></ul>
-      <a href="../en/capabilities/" class="btn btn--outline-dark">View equipment list <span>→</span></a>
-    </div>
-    <div class="split__media gallery">
-      <img class="gallery__main" src="../assets/img/capability-laser.jpg" alt="Bystronic fiber laser cutter" loading="lazy">
-      <img src="../assets/img/capability-robot.jpg" alt="Yaskawa welding robot" loading="lazy">
-      <img src="../assets/img/capability-press.jpg" alt="Operator at a press brake" loading="lazy">
-    </div>
-  </div>
-</section><section class="section " id="du-an"><div class="container"><div class="section__head"><div class="heading"><p class="eyebrow">PROJECTS &amp; GALLERY</p><h2 class="heading__title">Featured projects</h2></div><a href="../en/projects/" class="btn btn--outline-light">All projects <span>→</span></a></div><div class="projects">
-  <a href="../en/projects/machine-frame-automation-line/" class="project project--lg">
-    <div class="project__img"><img src="../assets/img/project-machine-frame.jpg" alt="Machine frames for an automation line" loading="lazy"></div>
-    <ul class="badges"><li>Automation</li><li>Machine Frame</li></ul>
-    <h3 class="project__title">Machine frames for an automation line</h3>
-    <p class="project__note">Sample content – to be replaced with real client projects</p>
-  </a>
-  <div class="projects__side"><a href="../en/projects/powder-coated-electrical-enclosures/" class="project project--sm">
-  <div class="project__img"><img src="../assets/img/project-cabinet.jpg" alt="Powder-coated electrical enclosures" loading="lazy"></div>
-  <div class="project__body"><ul class="badges"><li>Electrical</li><li>Sheet Metal</li></ul><h3 class="project__title">Powder-coated electrical enclosures</h3>
-  <span class="link-arrow">View project <span>→</span></span></div></a><a href="../en/projects/semiconductor-equipment-sheet-parts/" class="project project--sm">
-  <div class="project__img"><img src="../assets/img/project-semiconductor.jpg" alt="Sheet parts for semiconductor equipment" loading="lazy"></div>
-  <div class="project__body"><ul class="badges"><li>Semiconductor</li><li>Surface Treatment</li></ul><h3 class="project__title">Sheet parts for semiconductor equipment</h3>
-  <span class="link-arrow">View project <span>→</span></span></div></a></div>
-</div></div></section><section class="section section--gray section--partners">
-  <div class="container">
-    <div class="partners__head">
-      <p class="eyebrow eyebrow--plain">CLIENTS &amp; PARTNERS</p>
-      <h2 class="partners__title">Trusted by manufacturers in Vietnam and abroad</h2>
-    </div>
-    <ul class="logos"><li><img src="../assets/img/logo-ipg.png" alt="IPG" loading="lazy"></li><li><img src="../assets/img/logo-hyosung.png" alt="Hyosung" loading="lazy"></li><li><img src="../assets/img/logo-canon.png" alt="Canon" loading="lazy"></li><li><img src="../assets/img/logo-ges.png" alt="GES" loading="lazy"></li><li><img src="../assets/img/logo-fab9.png" alt="Fab9" loading="lazy"></li><li><img src="../assets/img/logo-ard1.png" alt="ARD1" loading="lazy"></li></ul><p class="note">Partner logos sourced from smctech.vn – usage rights to be confirmed by the client.</p>
-  </div>
-</section><section class="section " id="tin-tuc"><div class="container"><div class="section__head"><div class="heading"><p class="eyebrow">NEWS &amp; DFM INSIGHTS</p><h2 class="heading__title">Design-for-manufacturing know-how</h2><p class="heading__lead">Practical DFM tips that help engineers cut costs and shorten production time.</p></div><a href="../en/news/" class="btn btn--outline-light">All articles <span>→</span></a></div><div class="grid-3"><a href="../en/news/5-tips-bent-sheet-metal-design/" class="article" data-cat="dfm">
-  <div class="article__img"><img src="../assets/img/news-dfm.jpg" alt="" loading="lazy"></div>
-  <p class="article__meta"><span class="article__cat">DFM</span><time datetime="2026-12-10">·&nbsp; Dec 10, 2026</time></p>
-  <h3 class="article__title">5 tips for designing bent sheet metal parts</h3>
-  <p class="article__excerpt">Bend radius, hole-to-bend distance and minimum flange length.</p>
-</a><a href="../en/news/powder-coating-or-anodizing/" class="article" data-cat="surface">
-  <div class="article__img"><img src="../assets/img/news-surface.jpg" alt="" loading="lazy"></div>
-  <p class="article__meta"><span class="article__cat">SURFACE TREATMENT</span><time datetime="2026-12-10">·&nbsp; Dec 10, 2026</time></p>
-  <h3 class="article__title">Powder coating or anodizing for equipment housings?</h3>
-  <p class="article__excerpt">Comparing durability, cost and applications of the two common finishes.</p>
-</a><a href="../en/news/smctech-expands-frame-welding/" class="article" data-cat="company">
-  <div class="article__img"><img src="../assets/img/news-company.jpg" alt="" loading="lazy"></div>
-  <p class="article__meta"><span class="article__cat">COMPANY NEWS</span><time datetime="2026-12-10">·&nbsp; Dec 10, 2026</time></p>
-  <h3 class="article__title">SMCTech expands machine frame welding capacity</h3>
-  <p class="article__excerpt">New welding robots and a larger frame assembly area.</p>
-</a></div><p class="note">Article titles are sample content.</p></div></section><section class="rfq" id="rfq">
-  <div class="container split split--center">
-    <div class="split__text rfq__text">
-      <p class="rfq__eyebrow">REQUEST A QUOTE</p>
-      <h2 class="rfq__title">Have a drawing? Send it for a fast quote.</h2>
-      <p class="rfq__lead">We accept STEP, IGES, DWG, DXF and PDF files. SMCTech engineers will reply with DFM feedback where needed.</p>
-      <div class="rfq__contact">
-        <a href="tel:+84868208111" class="rfq__phone">Hotline (+84) 868 208 111</a>
-        <a href="mailto:hello@cnctech.vn" class="rfq__mail">hello@cnctech.vn</a>
+</section><section class="h2-sec h2-sec--gray" id="dich-vu">
+  <div class="h2-head"><div class="h2-head__text"><p class="gim"><span></span>SERVICES<span></span></p><h2 class="h2-head__title">Turnkey fabrication, from blank sheet to finished part.</h2><p class="h2-head__lead">Three service groups under one roof shorten lead times, cut transport costs and keep quality under control end to end.</p></div><div class="h2-head__action"><a href="../en/services/" class="hbtn hbtn--line-gray">All services<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-gray.svg" alt=""></span></a></div></div>
+  <div class="h2-grid3"><article class="h2-card">
+      <a href="../en/services/sheet-metal-fabrication/" class="h2-card__img" tabindex="-1"><img src="../assets/home/svc-sheet.jpg" alt="Laser-cut sheet metal parts" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-card__num">[ 01 ]</p>
+        <h3 class="h2-card__title"><a href="../en/services/sheet-metal-fabrication/">Sheet Metal Fabrication</a></h3>
+        <p class="h2-card__desc">Fiber laser cutting, CNC punching, bending and PEM insertion for sheet parts, machine covers and electrical cabinets.</p>
+        <a href="../en/services/sheet-metal-fabrication/" class="hbtn hbtn--line-orange">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></a>
       </div>
+    </article><article class="h2-card">
+      <a href="../en/services/machine-frame-manufacturing/" class="h2-card__img" tabindex="-1"><img src="../assets/home/svc-frame.jpg" alt="White powder-coated welded machine frame" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-card__num">[ 02 ]</p>
+        <h3 class="h2-card__title"><a href="../en/services/machine-frame-manufacturing/">Machine Frame Manufacturing</a></h3>
+        <p class="h2-card__desc">Machine frames, stands and welded structures for automation and semiconductor equipment.</p>
+        <a href="../en/services/machine-frame-manufacturing/" class="hbtn hbtn--line-orange">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></a>
+      </div>
+    </article><article class="h2-card">
+      <a href="../en/services/surface-treatment/" class="h2-card__img" tabindex="-1"><img src="../assets/home/svc-surface.jpg" alt="Powder coating line" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-card__num">[ 03 ]</p>
+        <h3 class="h2-card__title"><a href="../en/services/surface-treatment/">Surface Treatment</a></h3>
+        <p class="h2-card__desc">In-house surface finishing for reliable schedules and consistent quality.</p>
+        <a href="../en/services/surface-treatment/" class="hbtn hbtn--line-orange">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></a>
+      </div>
+    </article></div>
+</section><section class="h2-process">
+  <div class="h2-process__bg" aria-hidden="true"><img src="../assets/home/process-bg.jpg" alt="" loading="lazy"></div>
+  <div class="h2-process__shade" aria-hidden="true"></div>
+  <div class="h2-process__inner">
+    <div class="h2-process__head">
+      <h2 class="h2-title">The whole process at SMC Tech</h2>
+      <p class="h2-lead">From drawing to packed part, every step is controlled by SMCTech, with no reliance on subcontractors.</p>
     </div>
-    <form class="rfq-form split__media" novalidate data-validate data-redirect="../en/request-a-quote/thank-you/" data-msg-error="Please fill in all required fields (*) with a valid email." data-msg-success="Thank you! SMCTech will get back to you shortly." data-msg-filetype="Unsupported file type: " data-msg-filesize="Total file size exceeds 50MB." data-msg-files=" files selected"><div class="rfq-form__row"><label class="field"><span class="field__label">Full name *</span><input type="text" name="name" placeholder="Your name" required autocomplete="name"></label><label class="field"><span class="field__label">Company *</span><input type="text" name="company" placeholder="Company name" required autocomplete="organization"></label></div><div class="rfq-form__row"><label class="field"><span class="field__label">Email *</span><input type="email" name="email" placeholder="name@company.com" required autocomplete="email"></label><label class="field"><span class="field__label">Quantity</span><input type="text" name="quantity" placeholder="e.g. 50 – 500 pcs"></label></div><label class="field"><span class="field__label">Project details</span><textarea name="message" rows="4" placeholder="Material, thickness, finish, required delivery date..."></textarea></label><label class="upload"><input type="file" name="files" multiple accept=".step,.stp,.iges,.igs,.dwg,.dxf,.pdf"><span class="upload__icon" aria-hidden="true">⤒</span><span class="upload__text"><strong class="upload__label">Drag &amp; drop or browse drawing files</strong><small>STEP, IGES, DWG, DXF, PDF · max 50MB</small></span></label><button type="submit" class="btn btn--primary btn--block">Send quote request <span>→</span></button><p class="rfq-form__msg" role="status" aria-live="polite"></p><p class="rfq-form__privacy">Your information is protected under our <a href="../en/privacy-policy/">Privacy Policy</a>.</p></form>
+    <ol class="h2-steps"><li class="h2-step">
+      <div class="h2-step__top"><span class="h2-step__num">01</span><span class="h2-step__line" aria-hidden="true"><img src="../assets/home/ic-step-arrow.svg" alt=""></span></div>
+      <h3 class="h2-step__title">Intake &amp; DFM</h3>
+      <p class="h2-step__text">Drawing review and design-for-manufacturing advice.</p>
+    </li><li class="h2-step">
+      <div class="h2-step__top"><span class="h2-step__num">02</span><span class="h2-step__line" aria-hidden="true"><img src="../assets/home/ic-step-arrow.svg" alt=""></span></div>
+      <h3 class="h2-step__title">Cutting &amp; punching</h3>
+      <p class="h2-step__text">Bystronic fiber laser, Amada VIPROS CNC punch.</p>
+    </li><li class="h2-step">
+      <div class="h2-step__top"><span class="h2-step__num">03</span><span class="h2-step__line" aria-hidden="true"><img src="../assets/home/ic-step-arrow.svg" alt=""></span></div>
+      <h3 class="h2-step__title">Bending &amp; PEM</h3>
+      <p class="h2-step__text">Amada HM1003 press brake,<br>PEMserter insertion.</p>
+    </li><li class="h2-step">
+      <div class="h2-step__top"><span class="h2-step__num">04</span><span class="h2-step__line" aria-hidden="true"><img src="../assets/home/ic-step-arrow.svg" alt=""></span></div>
+      <h3 class="h2-step__title">Frame welding</h3>
+      <p class="h2-step__text">TIG/MIG welding and Yaskawa welding robots.</p>
+    </li><li class="h2-step">
+      <div class="h2-step__top"><span class="h2-step__num">05</span><span class="h2-step__line" aria-hidden="true"><img src="../assets/home/ic-step-arrow.svg" alt=""></span></div>
+      <h3 class="h2-step__title">Surface finishing</h3>
+      <p class="h2-step__text">Powder coating, anodizing,<br>chromate, silk-screen.</p>
+    </li><li class="h2-step">
+      <div class="h2-step__top"><span class="h2-step__num">06</span></div>
+      <h3 class="h2-step__title">QC &amp; packing</h3>
+      <p class="h2-step__text">Inspection to ISO 9001:2015,<br>then delivery.</p>
+    </li></ol>
   </div>
-</section>
+</section><section class="h2-sec" id="nganh">
+  <div class="h2-head"><div class="h2-head__text"><p class="gim"><span></span>INDUSTRIES<span></span></p><h2 class="h2-head__title">Partner to industrial equipment makers</h2></div><div class="h2-head__action"><a href="../en/industries/" class="hbtn hbtn--line-gray">View all industries<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-gray.svg" alt=""></span></a></div></div>
+  <div class="h2-grid3"><a href="../en/industries/semiconductor/" class="h2-ind h2-ind--ind-semi">
+      <span class="h2-ind__img"><img src="../assets/home/ind-semi.jpg" alt="" loading="lazy"></span>
+      <span class="h2-ind__shade" aria-hidden="true"></span>
+      <span class="h2-ind__body">
+        <span class="h2-ind__title">Semiconductor equipment</span>
+        <span class="h2-ind__desc">High-precision sheet parts, frames and covers with clean surfaces.</span>
+        <span class="hbtn hbtn--glass h2-ind__btn">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-white-sm.svg" alt=""></span><span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></span>
+      </span>
+    </a><a href="../en/industries/automation/" class="h2-ind h2-ind--ind-auto">
+      <span class="h2-ind__img"><img src="../assets/home/ind-auto.jpg" alt="" loading="lazy"></span>
+      <span class="h2-ind__shade" aria-hidden="true"></span>
+      <span class="h2-ind__body">
+        <span class="h2-ind__title">Automation</span>
+        <span class="h2-ind__desc">Machine frames, stands and safety guarding for lines and robots.</span>
+        <span class="hbtn hbtn--glass h2-ind__btn">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-white-sm.svg" alt=""></span><span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></span>
+      </span>
+    </a><a href="../en/industries/electrical-electronics/" class="h2-ind h2-ind--ind-elec">
+      <span class="h2-ind__img"><img src="../assets/home/ind-elec.jpg" alt="" loading="lazy"></span>
+      <span class="h2-ind__shade" aria-hidden="true"></span>
+      <span class="h2-ind__body">
+        <span class="h2-ind__title">Electrical &amp; electronics</span>
+        <span class="h2-ind__desc">Electrical cabinets, enclosures and cable trays with uniform powder coating.</span>
+        <span class="hbtn hbtn--glass h2-ind__btn">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-white-sm.svg" alt=""></span><span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></span>
+      </span>
+    </a></div>
+</section><section class="h2-cap" id="nang-luc" data-cap>
+  <div class="h2-cap__text">
+    <div class="h2-head h2-head--light"><div class="h2-head__text"><p class="gim gim--light"><span></span>EQUIPMENT &amp; QC CAPABILITY<span></span></p><h2 class="h2-head__title">Modern machines, tightly controlled processes</h2><p class="h2-head__lead">Equipment from leading Japanese and Swiss makers, and a quality management system certified to ISO 9001:2015.</p></div></div>
+    <div class="h2-cap__listwrap">
+      <ul class="h2-cap__list" data-cap-list><li><button type="button" class="h2-eq is-active" data-index="0"><span class="h2-eq__name">Fiber laser cutter</span><span class="h2-eq__model">Bystronic DNE-1530</span></button></li><li><button type="button" class="h2-eq" data-index="1"><span class="h2-eq__name">CNC turret punch</span><span class="h2-eq__model">Amada VIPROS 255</span></button></li><li><button type="button" class="h2-eq" data-index="2"><span class="h2-eq__name">CNC press brake</span><span class="h2-eq__model">Amada HM1003</span></button></li><li><button type="button" class="h2-eq" data-index="3"><span class="h2-eq__name">PEM insertion press</span><span class="h2-eq__model">PEMserter Series 4</span></button></li><li><button type="button" class="h2-eq" data-index="0"><span class="h2-eq__name">MIG welding robot</span><span class="h2-eq__model">Yaskawa Motoman</span></button></li><li><button type="button" class="h2-eq" data-index="1"><span class="h2-eq__name">TIG / MIG welders</span><span class="h2-eq__model">JASIC</span></button></li><li><button type="button" class="h2-eq" data-index="2"><span class="h2-eq__name">Surface treatment lines</span><span class="h2-eq__model">Powder coating, anodizing, pre-treatment</span></button></li></ul>
+      <div class="h2-cap__fade" aria-hidden="true"></div>
+      <div class="h2-cap__bar" aria-hidden="true"><span data-cap-thumb></span></div>
+    </div>
+  </div>
+  <div class="h2-cap__media">
+    <div class="h2-cap__slide is-active"><img src="../assets/home/cap-1.jpg" alt="" loading="lazy"></div><div class="h2-cap__slide"><img src="../assets/home/cap-2.jpg" alt="" loading="lazy"></div><div class="h2-cap__slide"><img src="../assets/home/cap-3.jpg" alt="" loading="lazy"></div><div class="h2-cap__slide"><img src="../assets/home/cap-4.jpg" alt="" loading="lazy"></div>
+    <div class="h2-cap__dots" aria-hidden="true"><span class="h2-dot h2-dot--sm is-active"></span><span class="h2-dot h2-dot--sm"></span><span class="h2-dot h2-dot--sm"></span><span class="h2-dot h2-dot--sm"></span></div>
+  </div>
+</section><section class="h2-sec h2-sec--gray h2-sec--carousel" id="du-an">
+  <div class="h2-head"><div class="h2-head__text"><p class="gim"><span></span>PROJECTS &amp; GALLERY<span></span></p><h2 class="h2-head__title">Featured projects</h2></div><div class="h2-head__action"><a href="../en/projects/" class="hbtn hbtn--line-gray">All projects<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-gray.svg" alt=""></span></a></div></div>
+  <div class="h2-carousel" data-carousel>
+    <div class="h2-track"><article class="h2-card h2-card--wide">
+      <a href="../en/projects/machine-frame-automation-line/" class="h2-card__img" tabindex="-1"><img src="../assets/home/prj-auto.jpg" alt="Machine frames for an automation line" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-tags"><span class="h2-tag">Automation</span><span class="h2-tag">Machine Frame</span></p>
+        <h3 class="h2-card__title"><a href="../en/projects/machine-frame-automation-line/">Machine frames for an automation line</a></h3>
+        <p class="h2-card__desc">Sample content – replace with real customer projects</p>
+        <a href="../en/projects/machine-frame-automation-line/" class="hbtn hbtn--line-orange">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></a>
+      </div>
+    </article><article class="h2-card h2-card--wide">
+      <a href="../en/projects/powder-coated-electrical-enclosures/" class="h2-card__img" tabindex="-1"><img src="../assets/home/prj-cabinet.jpg" alt="Powder-coated electrical enclosures" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-tags"><span class="h2-tag">Electrical</span><span class="h2-tag">Sheet Metal</span></p>
+        <h3 class="h2-card__title"><a href="../en/projects/powder-coated-electrical-enclosures/">Powder-coated electrical enclosures</a></h3>
+        <p class="h2-card__desc">Sample content – replace with real customer projects</p>
+        <a href="../en/projects/powder-coated-electrical-enclosures/" class="hbtn hbtn--line-orange">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></a>
+      </div>
+    </article><article class="h2-card h2-card--wide">
+      <a href="../en/projects/semiconductor-equipment-sheet-parts/" class="h2-card__img" tabindex="-1"><img src="../assets/home/prj-worker.jpg" alt="Sheet parts for semiconductor equipment" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-tags"><span class="h2-tag">Semiconductor</span><span class="h2-tag">Surface Treatment</span></p>
+        <h3 class="h2-card__title"><a href="../en/projects/semiconductor-equipment-sheet-parts/">Sheet parts for semiconductor equipment</a></h3>
+        <p class="h2-card__desc">Sample content – replace with real customer projects</p>
+        <a href="../en/projects/semiconductor-equipment-sheet-parts/" class="hbtn hbtn--line-orange">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></a>
+      </div>
+    </article><article class="h2-card h2-card--wide">
+      <a href="../en/projects/robot-cell-safety-guarding/" class="h2-card__img" tabindex="-1"><img src="../assets/img/industry-automation.jpg" alt="Safety guarding for robot cells" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-tags"><span class="h2-tag">Automation</span><span class="h2-tag">Sheet Metal</span></p>
+        <h3 class="h2-card__title"><a href="../en/projects/robot-cell-safety-guarding/">Safety guarding for robot cells</a></h3>
+        <p class="h2-card__desc">Sample content – replace with real customer projects</p>
+        <a href="../en/projects/robot-cell-safety-guarding/" class="hbtn hbtn--line-orange">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></a>
+      </div>
+    </article><article class="h2-card h2-card--wide">
+      <a href="../en/projects/anodized-aluminium-covers/" class="h2-card__img" tabindex="-1"><img src="../assets/img/service-surface.jpg" alt="Anodized aluminium covers for equipment modules" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-tags"><span class="h2-tag">Semiconductor</span><span class="h2-tag">Surface Treatment</span></p>
+        <h3 class="h2-card__title"><a href="../en/projects/anodized-aluminium-covers/">Anodized aluminium covers for equipment modules</a></h3>
+        <p class="h2-card__desc">Sample content – replace with real customer projects</p>
+        <a href="../en/projects/anodized-aluminium-covers/" class="hbtn hbtn--line-orange">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></a>
+      </div>
+    </article><article class="h2-card h2-card--wide">
+      <a href="../en/projects/galvanized-cable-trays/" class="h2-card__img" tabindex="-1"><img src="../assets/img/industry-electrical.jpg" alt="Steel cable trays for factories" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-tags"><span class="h2-tag">Electrical</span><span class="h2-tag">Sheet Metal</span></p>
+        <h3 class="h2-card__title"><a href="../en/projects/galvanized-cable-trays/">Steel cable trays for factories</a></h3>
+        <p class="h2-card__desc">Sample content – replace with real customer projects</p>
+        <a href="../en/projects/galvanized-cable-trays/" class="hbtn hbtn--line-orange">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></a>
+      </div>
+    </article></div>
+    <button type="button" class="h2-next" data-carousel-next aria-label="Next"><img src="../assets/home/ic-chevron-right.svg" alt="" width="8" height="14"></button>
+  </div>
+</section><section class="h2-clients">
+  <div class="h2-head h2-head--center"><div class="h2-head__text"><p class="gim"><span></span>CLIENTS &amp; PARTNERS<span></span></p><h2 class="h2-head__title">Trusted by manufacturers<br>in Vietnam and abroad</h2></div></div>
+  <div class="h2-logos"><ul class="h2-logos__row"><li><img src="../assets/home/logo-tuborg.svg" alt="Tuborg" loading="lazy"></li><li><img src="../assets/home/logo-xiaomi.svg" alt="Xiaomi" loading="lazy"></li><li><img src="../assets/home/logo-daikin.svg" alt="Daikin" loading="lazy"></li><li><img src="../assets/home/logo-mango.svg" alt="Mango" loading="lazy"></li><li><img src="../assets/home/logo-anz.svg" alt="ANZ" loading="lazy"></li><li><img src="../assets/home/logo-btpn.svg" alt="BTPN Syariah" loading="lazy"></li><li><img src="../assets/home/logo-mango.svg" alt="Mango" loading="lazy"></li><li><img src="../assets/home/logo-anz.svg" alt="ANZ" loading="lazy"></li><li><img src="../assets/home/logo-btpn.svg" alt="BTPN Syariah" loading="lazy"></li></ul><ul class="h2-logos__row"><li><img src="../assets/home/logo-tuborg.svg" alt="Tuborg" loading="lazy"></li><li><img src="../assets/home/logo-xiaomi.svg" alt="Xiaomi" loading="lazy"></li><li><img src="../assets/home/logo-daikin.svg" alt="Daikin" loading="lazy"></li><li><img src="../assets/home/logo-mango.svg" alt="Mango" loading="lazy"></li><li><img src="../assets/home/logo-anz.svg" alt="ANZ" loading="lazy"></li><li><img src="../assets/home/logo-btpn.svg" alt="BTPN Syariah" loading="lazy"></li><li></li><li><img src="../assets/home/logo-anz.svg" alt="ANZ" loading="lazy"></li><li><img src="../assets/home/logo-btpn.svg" alt="BTPN Syariah" loading="lazy"></li></ul></div>
+  <p class="h2-note">Placeholder logos from the design – replace with real client logos once approved.</p>
+</section><section class="h2-sec h2-sec--gray h2-sec--carousel" id="tin-tuc">
+  <div class="h2-head"><div class="h2-head__text"><p class="gim"><span></span>NEWS &amp; DFM INSIGHTS<span></span></p><h2 class="h2-head__title">News, events &amp;<br>design-for-manufacturing know-how</h2><p class="h2-head__lead">DFM tips that help engineers cut costs and shorten production time.</p></div><div class="h2-head__action"><a href="../en/news/" class="hbtn hbtn--line-gray">View all articles<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-gray.svg" alt=""></span></a></div></div>
+  <div class="h2-carousel" data-carousel>
+    <div class="h2-track"><article class="h2-card">
+      <a href="../en/news/5-tips-bent-sheet-metal-design/" class="h2-card__img" tabindex="-1"><img src="../assets/home/news-1.jpg" alt="" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-tags"><time class="h2-time" datetime="2026-12-10">Dec 10, 2026</time><span class="h2-sq" aria-hidden="true"></span><span class="h2-tag">DFM</span></p>
+        <h3 class="h2-card__title h2-clamp"><a href="../en/news/5-tips-bent-sheet-metal-design/">5 tips for designing bent sheet metal parts</a></h3>
+        <p class="h2-card__desc h2-clamp">Bend radius, hole-to-bend distance and minimum flange length.</p>
+        <a href="../en/news/5-tips-bent-sheet-metal-design/" class="hbtn hbtn--line-orange">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></a>
+      </div>
+    </article><article class="h2-card">
+      <a href="../en/news/powder-coating-or-anodizing/" class="h2-card__img" tabindex="-1"><img src="../assets/home/news-2.jpg" alt="" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-tags"><time class="h2-time" datetime="2026-12-10">Dec 10, 2026</time><span class="h2-sq" aria-hidden="true"></span><span class="h2-tag">SURFACE TREATMENT</span></p>
+        <h3 class="h2-card__title h2-clamp"><a href="../en/news/powder-coating-or-anodizing/">Powder coating or anodizing for equipment housings?</a></h3>
+        <p class="h2-card__desc h2-clamp">Comparing durability, cost and applications of the two common finishes.</p>
+        <a href="../en/news/powder-coating-or-anodizing/" class="hbtn hbtn--line-orange">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></a>
+      </div>
+    </article><article class="h2-card">
+      <a href="../en/news/smctech-expands-frame-welding/" class="h2-card__img" tabindex="-1"><img src="../assets/home/news-3.jpg" alt="" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-tags"><time class="h2-time" datetime="2026-12-10">Dec 10, 2026</time><span class="h2-sq" aria-hidden="true"></span><span class="h2-tag">COMPANY NEWS</span></p>
+        <h3 class="h2-card__title h2-clamp"><a href="../en/news/smctech-expands-frame-welding/">SMCTech expands machine frame welding capacity</a></h3>
+        <p class="h2-card__desc h2-clamp">New welding robots and a larger frame assembly area.</p>
+        <a href="../en/news/smctech-expands-frame-welding/" class="hbtn hbtn--line-orange">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></a>
+      </div>
+    </article><article class="h2-card">
+      <a href="../en/news/choosing-pem-fasteners/" class="h2-card__img" tabindex="-1"><img src="../assets/home/news-4.jpg" alt="" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-tags"><time class="h2-time" datetime="2026-11-25">Nov 25, 2026</time><span class="h2-sq" aria-hidden="true"></span><span class="h2-tag">DFM</span></p>
+        <h3 class="h2-card__title h2-clamp"><a href="../en/news/choosing-pem-fasteners/">PEM fasteners: choosing the right type and hole position</a></h3>
+        <p class="h2-card__desc h2-clamp">How to pick PEM nuts, studs and standoffs for fast, durable assembly.</p>
+        <a href="../en/news/choosing-pem-fasteners/" class="hbtn hbtn--line-orange">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></a>
+      </div>
+    </article><article class="h2-card">
+      <a href="../en/news/preparing-drawings-for-a-fast-quote/" class="h2-card__img" tabindex="-1"><img src="../assets/img/service-sheet-metal.jpg" alt="" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-tags"><time class="h2-time" datetime="2026-11-12">Nov 12, 2026</time><span class="h2-sq" aria-hidden="true"></span><span class="h2-tag">DFM</span></p>
+        <h3 class="h2-card__title h2-clamp"><a href="../en/news/preparing-drawings-for-a-fast-quote/">How to prepare drawings for a fast quote</a></h3>
+        <p class="h2-card__desc h2-clamp">A checklist of what to include in a sheet metal RFQ.</p>
+        <a href="../en/news/preparing-drawings-for-a-fast-quote/" class="hbtn hbtn--line-orange">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></a>
+      </div>
+    </article><article class="h2-card">
+      <a href="../en/news/quality-control-iso-9001/" class="h2-card__img" tabindex="-1"><img src="../assets/img/capability-laser.jpg" alt="" loading="lazy"></a>
+      <div class="h2-card__body">
+        <p class="h2-tags"><time class="h2-time" datetime="2026-10-28">Oct 28, 2026</time><span class="h2-sq" aria-hidden="true"></span><span class="h2-tag">COMPANY NEWS</span></p>
+        <h3 class="h2-card__title h2-clamp"><a href="../en/news/quality-control-iso-9001/">Quality control to ISO 9001:2015 at SMCTech</a></h3>
+        <p class="h2-card__desc h2-clamp">How our QMS controls quality from incoming material to packing.</p>
+        <a href="../en/news/quality-control-iso-9001/" class="hbtn hbtn--line-orange">View details<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-orange.svg" alt=""></span></a>
+      </div>
+    </article></div>
+    <button type="button" class="h2-next" data-carousel-next aria-label="Next"><img src="../assets/home/ic-chevron-right.svg" alt="" width="8" height="14"></button>
+  </div>
+</section><section class="h2-rfq" id="rfq">
+  <div class="h2-rfq__bg" aria-hidden="true"><img src="../assets/home/rfq-bg.jpg" alt="" loading="lazy"></div>
+  <div class="h2-rfq__shade" aria-hidden="true"></div>
+  <div class="h2-rfq__inner">
+    <div class="h2-rfq__text">
+      <p class="gim gim--light"><span></span>REQUEST A QUOTE<span></span></p>
+      <h2 class="h2-title">Have a drawing? Send it for a fast quote</h2>
+      <p class="h2-lead">We accept STEP, IGES, DWG, DXF and PDF files. SMCTech engineers will reply with DFM feedback where needed.</p>
+      <a href="tel:+84868208111" class="hbtn hbtn--white hbtn--lg"><img src="../assets/home/ic-call-orange.svg" alt="" width="20" height="20">(+84) 868 208 111</a>
+    </div>
+    <div class="h2-rfq__form"><form class="rfq-form split__media" novalidate data-validate data-redirect="../en/request-a-quote/thank-you/" data-msg-error="Please fill in all required fields (*) with a valid email." data-msg-success="Thank you! SMCTech will get back to you shortly." data-msg-filetype="Unsupported file type: " data-msg-filesize="Total file size exceeds 50MB." data-msg-files=" files selected"><div class="rfq-form__row"><label class="field"><span class="field__label">Full name *</span><input type="text" name="name" placeholder="Your name" required autocomplete="name"></label><label class="field"><span class="field__label">Company *</span><input type="text" name="company" placeholder="Company name" required autocomplete="organization"></label></div><div class="rfq-form__row"><label class="field"><span class="field__label">Email *</span><input type="email" name="email" placeholder="name@company.com" required autocomplete="email"></label><label class="field"><span class="field__label">Quantity</span><input type="text" name="quantity" placeholder="e.g. 50 – 500 pcs"></label></div><label class="field"><span class="field__label">Project details</span><textarea name="message" rows="4" placeholder="Material, thickness, finish, required delivery date..."></textarea></label><label class="upload"><input type="file" name="files" multiple accept=".step,.stp,.iges,.igs,.dwg,.dxf,.pdf"><span class="upload__icon" aria-hidden="true">⤒</span><span class="upload__text"><strong class="upload__label">Drag &amp; drop or browse drawing files</strong><small>STEP, IGES, DWG, DXF, PDF · max 50MB</small></span></label><button type="submit" class="btn btn--primary btn--block">Send quote request <span>→</span></button><p class="rfq-form__msg" role="status" aria-live="polite"></p><p class="rfq-form__privacy">Your information is protected under our <a href="../en/privacy-policy/">Privacy Policy</a>.</p></form></div>
+  </div>
+</section></div>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <img src="../assets/img/logo-smc-white.svg" alt="SMCTech" width="220" height="51">
-          <p class="footer__about">SMCTech – a member of CNCTech. Sheet metal fabrication, machine frames and surface treatment for the automation, semiconductor and electrical industries.</p>
-          <ul class="footer__contact">
-            <li>Factory No.3, Ba Thien IP – Section 1, Binh Nguyen, Phu Tho, Viet Nam</li>
-            <li><a href="tel:+84868208111">(+84) 868 208 111</a></li>
-            <li><a href="mailto:hello@cnctech.vn">hello@cnctech.vn</a></li>
+  <footer class="ft">
+    <div class="ft__main">
+      <div class="ft__row">
+        <div class="ft__brand">
+          <img class="ft__logo" src="../assets/home/logo-white.svg" alt="SMCTech" width="220" height="51">
+          <p class="ft__about">SMCTech – a member of CNCTech. Sheet metal fabrication, machine frames and surface finishing for the automation, semiconductor and electrical industries.</p>
+          <ul class="ft__contact">
+            <li><span class="ic" aria-hidden="true"><img src="../assets/home/ic-location.svg" alt=""></span><span>Factory No. 3, Ba Thien IP – Zone 1, Binh Nguyen, Phu Tho</span></li>
+            <li><span class="ic" aria-hidden="true"><img src="../assets/home/ic-call.svg" alt=""></span><a href="tel:+84868208111">(+84) 868 208 111</a></li>
+            <li><span class="ic" aria-hidden="true"><img src="../assets/home/ic-mail.svg" alt=""></span><a href="mailto:hello@smc.com.vn">hello@smc.com.vn</a></li>
+            <li><span class="ic" aria-hidden="true"><img src="../assets/home/ic-web.svg" alt=""></span><a href="https://www.smc.com.vn" rel="noopener">www.smc.com.vn</a></li>
           </ul>
         </div>
-        <nav class="footer__col" aria-label="Services">
-          <h4>SERVICES</h4><a href="../en/services/sheet-metal-fabrication/">Sheet Metal Fabrication</a><a href="../en/services/machine-frame-manufacturing/">Machine Frame Manufacturing</a><a href="../en/services/surface-treatment/">Surface Treatment</a>
-        </nav>
-        <nav class="footer__col" aria-label="Industries">
-          <h4>INDUSTRIES</h4><a href="../en/industries/semiconductor/">Semiconductor equipment</a><a href="../en/industries/automation/">Automation</a><a href="../en/industries/electrical-electronics/">Electrical &amp; electronics</a>
-        </nav>
-        <nav class="footer__col" aria-label="Company">
-          <h4>COMPANY</h4>
-          <a href="../en/about/">Our story</a>
-          <a href="../en/about/ba-thien-factory/">Ba Thien factory</a>
-          <a href="../en/about/certifications/">Certifications &amp; quality</a>
-          <a href="../en/about/careers/">Careers</a>
-        </nav>
-        <nav class="footer__col" aria-label="Resources">
-          <h4>RESOURCES</h4>
-          <a href="../en/downloads/">Downloads</a>
-          <a href="../en/news/">News &amp; DFM</a>
-          <a href="../en/faq/">FAQ</a>
-          <a href="../en/request-a-quote/">Request a quote</a>
-          <a href="../en/contact/">Contact</a>
-        </nav>
-      </div>
-      <div class="footer__bottom">
-        <p>© 2026 SMCTech. A member of CNCTech Group.</p>
-        <div class="footer__links">
-          <a href="../en/privacy-policy/">Privacy Policy</a>
-          <a href="../en/terms-of-use/">Terms of use</a>
-          <a href="#">Facebook</a>
-          <a href="#">YouTube</a>
+        <span class="ft__vline" aria-hidden="true"></span>
+        <div class="ft__map">
+          <a class="ft__map-img" href="https://www.google.com/maps/search/?api=1&query=KCN+B%C3%A1+Thi%E1%BB%87n+B%C3%ACnh+Nguy%C3%AAn+Ph%C3%BA+Th%E1%BB%8D" target="_blank" rel="noopener" aria-label="Open Google Maps">
+            <img src="../assets/home/map.jpg" alt="" loading="lazy">
+          </a>
+          <div class="ft__map-bar">
+            <p>Directions to SMC Tech</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=KCN+B%C3%A1+Thi%E1%BB%87n+B%C3%ACnh+Nguy%C3%AAn+Ph%C3%BA+Th%E1%BB%8D" target="_blank" rel="noopener" class="hbtn hbtn--line-gray">Get directions on Google Maps<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../assets/home/ic-arrow-gray.svg" alt=""></span></a>
+          </div>
         </div>
       </div>
+      <span class="ft__hline" aria-hidden="true"></span>
+      <div class="ft__row">
+        <div class="ft__social">
+          <p class="ft__title">Connect with us on social media</p>
+          <div class="ft__socs"><a href="#" class="ft__soc ft__soc--fb" aria-label="Facebook"><img src="../assets/home/soc-facebook.svg" alt="" width="40" height="40"></a><a href="#" class="ft__soc" aria-label="YouTube"><img src="../assets/home/soc-youtube.svg" alt="" width="22" height="16"></a><a href="#" class="ft__soc" aria-label="TikTok"><img src="../assets/home/soc-tiktok.svg" alt="" width="18" height="20"></a><a href="#" class="ft__soc" aria-label="Zalo"><img src="../assets/home/soc-zalo.svg" alt="" width="20" height="19"></a></div>
+        </div>
+        <span class="ft__vline" aria-hidden="true"></span>
+        <div class="ft__cols">
+          <nav class="ft__col" aria-label="Services"><p class="ft__title">Services</p><a href="../en/services/sheet-metal-fabrication/">Sheet Metal Fabrication</a><a href="../en/services/machine-frame-manufacturing/">Machine Frame Manufacturing</a><a href="../en/services/surface-treatment/">Surface Treatment</a></nav>
+          <nav class="ft__col" aria-label="Industries"><p class="ft__title">Industries</p><a href="../en/industries/semiconductor/">Semiconductor equipment</a><a href="../en/industries/automation/">Automation</a><a href="../en/industries/electrical-electronics/">Electrical &amp; electronics</a></nav>
+        </div>
+      </div>
+    </div>
+    <div class="ft__bar">
+      <p>© 2026 SMC Tech. All rights reserved.</p>
+      <p><a href="../en/privacy-policy/">Privacy Policy</a> · <a href="../en/terms-of-use/">Terms of Use</a></p>
     </div>
   </footer>
 

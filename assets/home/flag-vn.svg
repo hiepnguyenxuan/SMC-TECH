@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="28" height="20" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="flags / VN">
+<rect id="Mask" width="28" height="20" rx="2" fill="white"/>
+<mask id="mask0_0_81" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="20">
+<rect id="Mask_2" width="28" height="20" rx="2" fill="white"/>
+</mask>
+<g mask="url(#mask0_0_81)">
+<rect id="Mask Copy" width="28" height="20" fill="#EA403F"/>
+<path id="Star 8" d="M14 12.34L10.4733 14.8541L11.7745 10.7231L8.29366 8.1459L12.6246 8.1069L14 4L15.3754 8.1069L19.7063 8.1459L16.2255 10.7231L17.5267 14.8541L14 12.34Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFE4E"/>
+</g>
+</g>
+</svg>

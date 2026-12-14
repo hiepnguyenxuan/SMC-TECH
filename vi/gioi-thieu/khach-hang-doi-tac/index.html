@@ -10,46 +10,45 @@
   <link rel="icon" href="../../../assets/img/logo-smc-orange.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500&family=Manrope:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../css/style.css">
+  <link rel="stylesheet" href="../../../css/home.css">
 </head>
-<body>
+<body class="">
 
-  <div class="topbar">
-    <div class="container topbar__inner">
-      <div class="topbar__info">
-        <a href="tel:+84868208111">Hotline: (+84) 868 208 111</a>
-        <a href="mailto:hello@cnctech.vn">Email: hello@cnctech.vn</a>
-        <span>Nhà máy: KCN Bá Thiện, Phú Thọ</span>
+  <header class="hd" id="header">
+    <button class="hd__menu" id="navToggle" type="button" aria-expanded="false" aria-controls="mnav"
+      data-label-open="MENU" data-label-close="ĐÓNG">
+      <span class="hd__menu-ic hd__menu-ic--open" aria-hidden="true"><img src="../../../assets/home/ic-menu.svg" alt=""></span>
+      <span class="hd__menu-ic hd__menu-ic--close" aria-hidden="true"><img src="../../../assets/home/ic-close.svg" alt=""></span>
+      <span class="hd__menu-label">MENU</span>
+    </button>
+    <a href="../../../vi/" class="hd__logo" aria-label="SMCTech – Trang chủ">
+      <img src="../../../assets/home/logo-orange.svg" alt="SMCTech" width="278" height="64">
+    </a>
+    <a href="../../../vi/bao-gia/" class="hbtn hbtn--orange hd__cta"><span class="hd__cta-text">Gửi yêu cầu báo giá</span><span class="ic-arr ic-arr--md" aria-hidden="true"><img src="../../../assets/home/ic-arrow-white.svg" alt=""></span></a>
+  </header>
+
+  <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu chính" hidden>
+    <div class="mnav__bg" aria-hidden="true"><img src="../../../assets/home/menu-bg.jpg" alt=""></div>
+    <div class="mnav__inner">
+      <div class="mnav__grid">
+        <nav class="mnav__cols">
+          <ul class="mnav__list mnav__main"><li class="mnav__item"><a href="../../../vi/" class="mnav__link">Trang chủ</a></li><li class="mnav__item is-current"><a href="../../../vi/gioi-thieu/" class="mnav__link">Giới thiệu</a></li><li class="mnav__item"><a href="../../../vi/dich-vu/" class="mnav__link" data-panel="svc" aria-expanded="false">Dịch vụ<span class="ic-chev" aria-hidden="true"><img src="../../../assets/home/ic-chevron-white.svg" alt=""></span><span class="ic-chev ic-chev--on" aria-hidden="true"><img src="../../../assets/home/ic-chevron-orange.svg" alt=""></span></a></li><li class="mnav__item"><a href="../../../vi/nganh/" class="mnav__link" data-panel="ind" aria-expanded="false">Ngành phục vụ<span class="ic-chev" aria-hidden="true"><img src="../../../assets/home/ic-chevron-white.svg" alt=""></span><span class="ic-chev ic-chev--on" aria-hidden="true"><img src="../../../assets/home/ic-chevron-orange.svg" alt=""></span></a></li><li class="mnav__item"><a href="../../../vi/nang-luc/" class="mnav__link">Năng lực thiết bị &amp; QC</a></li><li class="mnav__item"><a href="../../../vi/du-an/" class="mnav__link">Dự án &amp; Thư viện</a></li><li class="mnav__item"><a href="../../../vi/tai-lieu/" class="mnav__link">Tài liệu tải về</a></li><li class="mnav__item"><a href="../../../vi/tin-tuc/" class="mnav__link">Tin tức &amp; DFM insights</a></li><li class="mnav__item"><a href="../../../vi/lien-he/" class="mnav__link">Liên hệ</a></li></ul>
+          <div class="mnav__sub"><ul class="mnav__list mnav__panel" data-panel-id="svc"><li class="mnav__item"><a href="../../../vi/dich-vu/sheet-metal-fabrication/" class="mnav__link">Sheet Metal Fabrication<span class="ic-chev" aria-hidden="true"><img src="../../../assets/home/ic-chevron-white.svg" alt=""></span><span class="ic-chev ic-chev--on" aria-hidden="true"><img src="../../../assets/home/ic-chevron-orange.svg" alt=""></span></a></li><li class="mnav__item"><a href="../../../vi/dich-vu/machine-frame-manufacturing/" class="mnav__link">Machine Frame Manufacturing<span class="ic-chev" aria-hidden="true"><img src="../../../assets/home/ic-chevron-white.svg" alt=""></span><span class="ic-chev ic-chev--on" aria-hidden="true"><img src="../../../assets/home/ic-chevron-orange.svg" alt=""></span></a></li><li class="mnav__item"><a href="../../../vi/dich-vu/surface-treatment/" class="mnav__link">Surface Treatment<span class="ic-chev" aria-hidden="true"><img src="../../../assets/home/ic-chevron-white.svg" alt=""></span><span class="ic-chev ic-chev--on" aria-hidden="true"><img src="../../../assets/home/ic-chevron-orange.svg" alt=""></span></a></li></ul><ul class="mnav__list mnav__panel" data-panel-id="ind"><li class="mnav__item"><a href="../../../vi/nganh/ban-dan/" class="mnav__link">Thiết bị bán dẫn<span class="ic-chev" aria-hidden="true"><img src="../../../assets/home/ic-chevron-white.svg" alt=""></span><span class="ic-chev ic-chev--on" aria-hidden="true"><img src="../../../assets/home/ic-chevron-orange.svg" alt=""></span></a></li><li class="mnav__item"><a href="../../../vi/nganh/tu-dong-hoa/" class="mnav__link">Tự động hóa<span class="ic-chev" aria-hidden="true"><img src="../../../assets/home/ic-chevron-white.svg" alt=""></span><span class="ic-chev ic-chev--on" aria-hidden="true"><img src="../../../assets/home/ic-chevron-orange.svg" alt=""></span></a></li><li class="mnav__item"><a href="../../../vi/nganh/dien-dien-tu/" class="mnav__link">Thiết bị điện – điện tử<span class="ic-chev" aria-hidden="true"><img src="../../../assets/home/ic-chevron-white.svg" alt=""></span><span class="ic-chev ic-chev--on" aria-hidden="true"><img src="../../../assets/home/ic-chevron-orange.svg" alt=""></span></a></li></ul></div>
+        </nav>
+        <div class="mnav__feat"><a href="../../../vi/tin-tuc/son-tinh-dien-hay-anode/" class="mnav__feat-img" tabindex="-1"><img src="../../../assets/home/menu-card.jpg" alt="" loading="lazy"></a><h3 class="mnav__feat-title"><a href="../../../vi/tin-tuc/son-tinh-dien-hay-anode/">Chọn sơn tĩnh điện hay anode cho vỏ thiết bị?</a></h3><p class="mnav__feat-text">So sánh độ bền, chi phí và ứng dụng của hai phương pháp phổ biến.</p><a href="../../../vi/tin-tuc/son-tinh-dien-hay-anode/" class="hbtn hbtn--glass">Xem chi tiết<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../../../assets/home/ic-arrow-white-sm.svg" alt=""></span></a></div>
       </div>
-      <div class="topbar__right">
-        <a href="../../../vi/tim-kiem/" class="topbar__search" aria-label="Tìm kiếm">⌕ <span>Tìm kiếm</span></a>
-        <span class="topbar__member">Thành viên CNCTech</span>
-        <div class="lang">
-          <a href="../../../vi/gioi-thieu/khach-hang-doi-tac/" class="lang__item is-active" lang="vi" hreflang="vi">VI</a>
-          <span class="lang__sep">|</span>
-          <a href="../../../en/about/clients-partners/" class="lang__item" lang="en" hreflang="en">EN</a>
+      <div class="mnav__bottom">
+        <a href="tel:+84868208111" class="mnav__hotline">Hotline: (+84) 868 208 111</a>
+        <div class="mnav__lang">
+          <a href="../../../vi/gioi-thieu/khach-hang-doi-tac/" class="mnav__lang-item is-active" lang="vi" hreflang="vi"><img src="../../../assets/home/flag-vn.svg" alt="" width="28" height="20">VIETNAMESE</a>
+          <span class="mnav__lang-sep" aria-hidden="true"></span>
+          <a href="../../../en/about/clients-partners/" class="mnav__lang-item" lang="en" hreflang="en"><img src="../../../assets/home/flag-gb.svg" alt="" width="28" height="20">ENGLISH</a>
         </div>
       </div>
     </div>
   </div>
-
-  <header class="header" id="header">
-    <div class="container header__inner">
-      <a href="../../../vi/" class="header__logo" aria-label="SMCTech – Trang chủ">
-        <img src="../../../assets/img/logo-smc-orange.svg" alt="SMCTech" width="250" height="58">
-      </a>
-      <nav class="nav" id="nav" aria-label="Menu chính">
-        <a href="../../../vi/gioi-thieu/" class="nav__link is-active">Giới thiệu</a><div class="nav__item has-sub"><a href="../../../vi/dich-vu/" class="nav__link">Dịch vụ <span class="nav__caret">▾</span></a><div class="nav__sub"><a href="../../../vi/dich-vu/sheet-metal-fabrication/">Sheet Metal Fabrication</a><a href="../../../vi/dich-vu/machine-frame-manufacturing/">Machine Frame Manufacturing</a><a href="../../../vi/dich-vu/surface-treatment/">Surface Treatment</a><a href="../../../vi/dich-vu/">Tất cả dịch vụ</a></div></div><div class="nav__item has-sub"><a href="../../../vi/nganh/" class="nav__link">Ngành phục vụ <span class="nav__caret">▾</span></a><div class="nav__sub"><a href="../../../vi/nganh/ban-dan/">Thiết bị bán dẫn</a><a href="../../../vi/nganh/tu-dong-hoa/">Tự động hóa</a><a href="../../../vi/nganh/dien-dien-tu/">Thiết bị điện – điện tử</a><a href="../../../vi/nganh/">Tất cả ngành</a></div></div><a href="../../../vi/nang-luc/" class="nav__link">Năng lực &amp; QC</a><a href="../../../vi/du-an/" class="nav__link">Dự án</a><a href="../../../vi/tai-lieu/" class="nav__link">Tài liệu</a><a href="../../../vi/tin-tuc/" class="nav__link">Tin tức</a><a href="../../../vi/lien-he/" class="nav__link">Liên hệ</a>
-        <a href="../../../vi/bao-gia/" class="btn btn--primary nav__cta-mobile">Yêu cầu báo giá <span>→</span></a>
-      </nav>
-      <a href="../../../vi/bao-gia/" class="btn btn--primary header__cta">Yêu cầu báo giá <span>→</span></a>
-      <button class="header__toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="nav"
-        data-label-open="Mở menu" data-label-close="Đóng menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
 
   <main>
 <section class="page-hero"><div class="container page-hero__inner"><div class="page-hero__text"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../../vi/">Trang chủ</a><span class="breadcrumb__sep" aria-hidden="true">/</span><a href="../../../vi/gioi-thieu/">Giới thiệu</a><span class="breadcrumb__sep" aria-hidden="true">/</span><span aria-current="page">Khách hàng &amp; đối tác</span></nav><p class="eyebrow">KHÁCH HÀNG &amp; ĐỐI TÁC</p><h1 class="page-hero__title">Được tin chọn bởi các nhà sản xuất trong và ngoài nước</h1><p class="page-hero__lead">SMCTech đồng hành cùng nhà sản xuất thiết bị tự động hóa, bán dẫn và điện – điện tử.</p></div></div></section><nav class="subnav" aria-label="Mục con"><div class="container subnav__inner"><a href="../../../vi/gioi-thieu/" class="subnav__link">Câu chuyện SMCTech</a><a href="../../../vi/gioi-thieu/he-sinh-thai-cnctech/" class="subnav__link">Hệ sinh thái CNCTech</a><a href="../../../vi/gioi-thieu/nha-may-kcn-ba-thien/" class="subnav__link">Nhà máy KCN Bá Thiện</a><a href="../../../vi/gioi-thieu/chung-chi-chat-luong/" class="subnav__link">Chứng chỉ &amp; chất lượng</a><a href="../../../vi/gioi-thieu/khach-hang-doi-tac/" class="subnav__link is-active" aria-current="page">Khách hàng &amp; đối tác</a><a href="../../../vi/gioi-thieu/tuyen-dung/" class="subnav__link">Tuyển dụng</a></div></nav><section class="section section--partners"><div class="container"><ul class="logos"><li><img src="../../../assets/img/logo-ipg.png" alt="IPG" loading="lazy"></li><li><img src="../../../assets/img/logo-hyosung.png" alt="Hyosung" loading="lazy"></li><li><img src="../../../assets/img/logo-canon.png" alt="Canon" loading="lazy"></li><li><img src="../../../assets/img/logo-ges.png" alt="GES" loading="lazy"></li><li><img src="../../../assets/img/logo-fab9.png" alt="Fab9" loading="lazy"></li><li><img src="../../../assets/img/logo-ard1.png" alt="ARD1" loading="lazy"></li></ul><p class="note">Logo đối tác lấy từ smctech.vn – cần khách hàng xác nhận quyền sử dụng.</p></div></section><section class="section section--gray"><div class="container"><div class="heading"><p class="eyebrow">HÌNH THỨC HỢP TÁC</p><h2 class="heading__title">Linh hoạt theo nhu cầu của bạn</h2></div><div class="features features--3"><div class="feature"><span class="feature__num">01</span><h3 class="feature__title">Gia công theo bản vẽ</h3><p>Sản xuất chính xác theo bản vẽ và tiêu chuẩn của khách hàng.</p></div><div class="feature"><span class="feature__num">02</span><h3 class="feature__title">Mẫu thử đến hàng loạt</h3><p>Hỗ trợ từ mẫu thử, chạy thử đến đơn hàng lặp lại.</p></div><div class="feature"><span class="feature__num">03</span><h3 class="feature__title">Đối tác OEM dài hạn</h3><p>Kế hoạch sản xuất ổn định, lưu kho theo nhu cầu.</p></div></div></div></section><section class="section "><div class="container"><div class="section__head"><div class="heading"><p class="eyebrow">NGÀNH PHỤC VỤ</p><h2 class="heading__title">Lĩnh vực khách hàng của chúng tôi</h2></div><a href="../../../vi/nganh/" class="btn btn--outline-light">Xem tất cả ngành <span>→</span></a></div><div class="grid-3"><a href="../../../vi/nganh/ban-dan/" class="industry">
@@ -76,49 +75,46 @@
 </a></div></div></section><section class="cta-band"><div class="container cta-band__inner"><div class="cta-band__text"><h2 class="cta-band__title">Có bản vẽ? Gửi ngay để nhận báo giá nhanh.</h2><p class="cta-band__lead">Hỗ trợ file STEP, IGES, DWG, DXF, PDF. Kỹ sư SMCTech sẽ phản hồi kèm góp ý DFM nếu cần.</p></div><div class="cta-band__actions"><a href="../../../vi/bao-gia/" class="btn btn--white">Yêu cầu báo giá <span>→</span></a><a href="../../../vi/lien-he/" class="btn btn--ghost">Liên hệ kỹ sư</a></div></div></section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <img src="../../../assets/img/logo-smc-white.svg" alt="SMCTech" width="220" height="51">
-          <p class="footer__about">SMCTech – thành viên CNCTech. Gia công kim loại tấm, khung máy và xử lý bề mặt cho ngành tự động hóa, bán dẫn, điện – điện tử.</p>
-          <ul class="footer__contact">
-            <li>Nhà xưởng số 3, KCN Bá Thiện – Khu 1, Bình Nguyên, Phú Thọ</li>
-            <li><a href="tel:+84868208111">(+84) 868 208 111</a></li>
-            <li><a href="mailto:hello@cnctech.vn">hello@cnctech.vn</a></li>
+  <footer class="ft">
+    <div class="ft__main">
+      <div class="ft__row">
+        <div class="ft__brand">
+          <img class="ft__logo" src="../../../assets/home/logo-white.svg" alt="SMCTech" width="220" height="51">
+          <p class="ft__about">SMCTech – thành viên CNCTech. Gia công kim loại tấm, khung máy và xử lý bề mặt cho ngành tự động hóa, bán dẫn, điện – điện tử.</p>
+          <ul class="ft__contact">
+            <li><span class="ic" aria-hidden="true"><img src="../../../assets/home/ic-location.svg" alt=""></span><span>Nhà xưởng số 3, KCN Bá Thiện – Khu 1, Bình Nguyên, Phú Thọ</span></li>
+            <li><span class="ic" aria-hidden="true"><img src="../../../assets/home/ic-call.svg" alt=""></span><a href="tel:+84868208111">(+84) 868 208 111</a></li>
+            <li><span class="ic" aria-hidden="true"><img src="../../../assets/home/ic-mail.svg" alt=""></span><a href="mailto:hello@smc.com.vn">hello@smc.com.vn</a></li>
+            <li><span class="ic" aria-hidden="true"><img src="../../../assets/home/ic-web.svg" alt=""></span><a href="https://www.smc.com.vn" rel="noopener">www.smc.com.vn</a></li>
           </ul>
         </div>
-        <nav class="footer__col" aria-label="Dịch vụ">
-          <h4>DỊCH VỤ</h4><a href="../../../vi/dich-vu/sheet-metal-fabrication/">Sheet Metal Fabrication</a><a href="../../../vi/dich-vu/machine-frame-manufacturing/">Machine Frame Manufacturing</a><a href="../../../vi/dich-vu/surface-treatment/">Surface Treatment</a>
-        </nav>
-        <nav class="footer__col" aria-label="Ngành phục vụ">
-          <h4>NGÀNH PHỤC VỤ</h4><a href="../../../vi/nganh/ban-dan/">Thiết bị bán dẫn</a><a href="../../../vi/nganh/tu-dong-hoa/">Tự động hóa</a><a href="../../../vi/nganh/dien-dien-tu/">Thiết bị điện – điện tử</a>
-        </nav>
-        <nav class="footer__col" aria-label="Công ty">
-          <h4>CÔNG TY</h4>
-          <a href="../../../vi/gioi-thieu/">Câu chuyện SMCTech</a>
-          <a href="../../../vi/gioi-thieu/nha-may-kcn-ba-thien/">Nhà máy KCN Bá Thiện</a>
-          <a href="../../../vi/gioi-thieu/chung-chi-chat-luong/">Chứng chỉ &amp; chất lượng</a>
-          <a href="../../../vi/gioi-thieu/tuyen-dung/">Tuyển dụng</a>
-        </nav>
-        <nav class="footer__col" aria-label="Tài nguyên">
-          <h4>TÀI NGUYÊN</h4>
-          <a href="../../../vi/tai-lieu/">Tài liệu tải về</a>
-          <a href="../../../vi/tin-tuc/">Tin tức &amp; DFM</a>
-          <a href="../../../vi/faq/">FAQ</a>
-          <a href="../../../vi/bao-gia/">Yêu cầu báo giá</a>
-          <a href="../../../vi/lien-he/">Liên hệ</a>
-        </nav>
-      </div>
-      <div class="footer__bottom">
-        <p>© 2026 SMCTech. Thành viên CNCTech Group.</p>
-        <div class="footer__links">
-          <a href="../../../vi/chinh-sach-bao-mat/">Chính sách bảo mật</a>
-          <a href="../../../vi/dieu-khoan-su-dung/">Điều khoản sử dụng</a>
-          <a href="#">Facebook</a>
-          <a href="#">YouTube</a>
+        <span class="ft__vline" aria-hidden="true"></span>
+        <div class="ft__map">
+          <a class="ft__map-img" href="https://www.google.com/maps/search/?api=1&query=KCN+B%C3%A1+Thi%E1%BB%87n+B%C3%ACnh+Nguy%C3%AAn+Ph%C3%BA+Th%E1%BB%8D" target="_blank" rel="noopener" aria-label="Mở bản đồ Google Maps">
+            <img src="../../../assets/home/map.jpg" alt="" loading="lazy">
+          </a>
+          <div class="ft__map-bar">
+            <p>Bản đồ chỉ đường tới SMC Tech</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=KCN+B%C3%A1+Thi%E1%BB%87n+B%C3%ACnh+Nguy%C3%AAn+Ph%C3%BA+Th%E1%BB%8D" target="_blank" rel="noopener" class="hbtn hbtn--line-gray">Xem chỉ đường trên Google Maps<span class="ic-arr ic-arr--sm" aria-hidden="true"><img src="../../../assets/home/ic-arrow-gray.svg" alt=""></span></a>
+          </div>
         </div>
       </div>
+      <span class="ft__hline" aria-hidden="true"></span>
+      <div class="ft__row">
+        <div class="ft__social">
+          <p class="ft__title">Kết nối với chúng tôi qua mạng xã hội</p>
+          <div class="ft__socs"><a href="#" class="ft__soc ft__soc--fb" aria-label="Facebook"><img src="../../../assets/home/soc-facebook.svg" alt="" width="40" height="40"></a><a href="#" class="ft__soc" aria-label="YouTube"><img src="../../../assets/home/soc-youtube.svg" alt="" width="22" height="16"></a><a href="#" class="ft__soc" aria-label="TikTok"><img src="../../../assets/home/soc-tiktok.svg" alt="" width="18" height="20"></a><a href="#" class="ft__soc" aria-label="Zalo"><img src="../../../assets/home/soc-zalo.svg" alt="" width="20" height="19"></a></div>
+        </div>
+        <span class="ft__vline" aria-hidden="true"></span>
+        <div class="ft__cols">
+          <nav class="ft__col" aria-label="Dịch vụ"><p class="ft__title">Dịch vụ</p><a href="../../../vi/dich-vu/sheet-metal-fabrication/">Sheet Metal Fabrication</a><a href="../../../vi/dich-vu/machine-frame-manufacturing/">Machine Frame Manufacturing</a><a href="../../../vi/dich-vu/surface-treatment/">Surface Treatment</a></nav>
+          <nav class="ft__col" aria-label="Ngành phục vụ"><p class="ft__title">Ngành phục vụ</p><a href="../../../vi/nganh/ban-dan/">Thiết bị bán dẫn</a><a href="../../../vi/nganh/tu-dong-hoa/">Tự động hóa</a><a href="../../../vi/nganh/dien-dien-tu/">Thiết bị điện – điện tử</a></nav>
+        </div>
+      </div>
+    </div>
+    <div class="ft__bar">
+      <p>© 2026 Bản quyền thuộc về SMC Tech</p>
+      <p><a href="../../../vi/chinh-sach-bao-mat/">Chính sách bảo mật</a> · <a href="../../../vi/dieu-khoan-su-dung/">Điều khoản sử dụng</a></p>
     </div>
   </footer>
 

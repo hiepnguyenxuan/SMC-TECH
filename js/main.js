@@ -11,22 +11,109 @@
     onScroll();
   }
 
-  /* Menu mobile */
+  /* Menu toàn màn hình (thiết kế mới) */
   var toggle = document.getElementById('navToggle');
-  var nav = document.getElementById('nav');
-  if (toggle && nav) {
-    var setLabel = function (open) {
+  var mnav = document.getElementById('mnav');
+  if (toggle && mnav) {
+    var label = toggle.querySelector('.hd__menu-label');
+    var setOpen = function (open) {
+      mnav.classList.toggle('is-open', open);
+      document.body.classList.toggle('menu-open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? toggle.dataset.labelClose : toggle.dataset.labelOpen);
+      if (label) label.textContent = open ? toggle.dataset.labelClose : toggle.dataset.labelOpen;
+      if (open) { mnav.hidden = false; } else { setTimeout(function () { if (!mnav.classList.contains('is-open')) mnav.hidden = true; }, 250); }
     };
-    var closeNav = function () { nav.classList.remove('is-open'); setLabel(false); };
-    toggle.addEventListener('click', function () { setLabel(nav.classList.toggle('is-open')); });
-    nav.addEventListener('click', function (e) { if (e.target.closest('a')) closeNav(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
+    toggle.addEventListener('click', function () { setOpen(!mnav.classList.contains('is-open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mnav.classList.contains('is-open')) { setOpen(false); toggle.focus(); } });
+
+    var panelLinks = mnav.querySelectorAll('[data-panel]');
+    var showPanel = function (id) {
+      panelLinks.forEach(function (l) {
+        var on = l.dataset.panel === id;
+        l.classList.toggle('is-on', on);
+        l.setAttribute('aria-expanded', String(on));
+      });
+      mnav.querySelectorAll('[data-panel-id]').forEach(function (p) { p.classList.toggle('is-active', p.dataset.panelId === id); });
+    };
+    var canHover = window.matchMedia('(hover: hover) and (min-width: 901px)');
+    panelLinks.forEach(function (l) {
+      l.addEventListener('mouseenter', function () { if (canHover.matches) showPanel(l.dataset.panel); });
+      l.addEventListener('focus', function () { showPanel(l.dataset.panel); });
+      l.addEventListener('click', function (e) {
+        if (!l.classList.contains('is-on')) { e.preventDefault(); showPanel(l.dataset.panel); }
+      });
+    });
+    mnav.querySelectorAll('.mnav__main > .mnav__item > .mnav__link:not([data-panel])').forEach(function (l) {
+      l.addEventListener('mouseenter', function () { if (canHover.matches) showPanel(null); });
+    });
+    var cur = mnav.querySelector('.mnav__item.is-current [data-panel]');
+    showPanel(cur ? cur.dataset.panel : 'svc');
   }
 
+  /* Slider ảnh Hero */
+  document.querySelectorAll('[data-slider]').forEach(function (el) {
+    var slides = el.querySelectorAll('.h2-hero__slide');
+    var dots = el.querySelectorAll('.h2-dot');
+    if (slides.length < 2) return;
+    var i = 0, timer;
+    var go = function (n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
+      dots.forEach(function (d, k) { d.classList.toggle('is-active', k === i); d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    };
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var restart = function () { clearInterval(timer); if (!reduce) timer = setInterval(function () { go(i + 1); }, 6000); };
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); restart(); }); });
+    var next = el.querySelector('[data-slide-next]');
+    if (next) next.addEventListener('click', function () { go(i + 1); restart(); });
+    restart();
+  });
+
+  /* Năng lực thiết bị: chọn máy → đổi ảnh, thanh cuộn tự vẽ */
+  document.querySelectorAll('[data-cap]').forEach(function (el) {
+    var items = el.querySelectorAll('.h2-eq');
+    var slides = el.querySelectorAll('.h2-cap__slide');
+    var dots = el.querySelectorAll('.h2-cap__dots .h2-dot');
+    var list = el.querySelector('[data-cap-list]');
+    var thumb = el.querySelector('[data-cap-thumb]');
+    var pick = function (btn) {
+      var n = +btn.dataset.index;
+      items.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      slides.forEach(function (s, k) { s.classList.toggle('is-active', k === n); });
+      dots.forEach(function (d, k) { d.classList.toggle('is-active', k === n); });
+    };
+    items.forEach(function (b) {
+      b.addEventListener('click', function () { pick(b); });
+      b.addEventListener('mouseenter', function () { if (window.matchMedia('(hover: hover)').matches) pick(b); });
+    });
+    if (list && thumb) {
+      var sync = function () {
+        var max = list.scrollHeight - list.clientHeight;
+        var track = list.clientHeight - thumb.offsetHeight;
+        thumb.parentNode.style.display = max > 0 ? '' : 'none';
+        thumb.style.transform = 'translateY(' + (max > 0 ? (list.scrollTop / max) * track : 0) + 'px)';
+      };
+      list.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+      sync();
+    }
+  });
+
+  /* Carousel ngang (dự án, tin tức): nút → cuộn một thẻ */
+  document.querySelectorAll('[data-carousel]').forEach(function (el) {
+    var track = el.querySelector('.h2-track');
+    var next = el.querySelector('[data-carousel-next]');
+    if (!track || !next) return;
+    next.addEventListener('click', function () {
+      var card = track.firstElementChild;
+      var step = card ? card.getBoundingClientRect().width + 24 : track.clientWidth;
+      var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + step });
+    });
+  });
+
   /* Ghi nhớ ngôn ngữ đã chọn (trang gốc dùng để chuyển hướng) */
-  document.querySelectorAll('.lang__item').forEach(function (a) {
+  document.querySelectorAll('.lang__item, .mnav__lang-item').forEach(function (a) {
     a.addEventListener('click', function () {
       try { localStorage.setItem('smc-lang', a.getAttribute('lang')); } catch (e) {}
     });
