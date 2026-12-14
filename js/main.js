@@ -217,7 +217,7 @@
       mark(h.querySelector('.h2-head__action'), 'right');
     });
     all('.h2-about__text > *', function (el) { mark(el, 'left'); });
-    mark(document.querySelector('.h2-about__img'), 'wipe-r', 'rv-scan');
+    mark(document.querySelector('.h2-about__img'), 'wipe-r');
     all('.h2-stat', function (el, i) { mark(el, i % 2 ? 'right' : 'left'); });
     mark(document.querySelector('.h2-ruler'), 'wipe');
 
@@ -226,19 +226,19 @@
       var kids = g.children, n = kids.length;
       Array.prototype.forEach.call(kids, function (el, i) {
         var dir = i === 0 ? 'left' : i === n - 1 ? 'right' : 'up';
-        mark(el, dir, el.classList.contains('h2-card') ? 'rv-scan rv-hud' : 'rv-scan');
+        mark(el, dir, el.classList.contains('h2-card') ? 'rv-hud' : '');
       });
     });
     // Carousel: xen kẽ hai bên
-    all('.h2-track > .h2-card', function (el, i) { mark(el, i % 2 ? 'right' : 'left', 'rv-scan rv-hud'); });
+    all('.h2-track > .h2-card', function (el, i) { mark(el, i % 2 ? 'right' : 'left', 'rv-hud'); });
 
     all('.h2-process__head > *', function (el) { mark(el, 'up'); });
     all('.h2-step', function (el, i) { mark(el, i % 2 ? 'right' : 'left'); });
     all('.h2-cap__list li', function (el) { mark(el, 'left'); });
-    mark(document.querySelector('.h2-cap__media'), 'wipe-r', 'rv-scan');
+    mark(document.querySelector('.h2-cap__media'), 'wipe-r');
     all('.h2-marquee', function (el, i) { mark(el, i % 2 ? 'right' : 'left'); });
     all('.h2-rfq__text > *', function (el) { mark(el, 'left'); });
-    mark(document.querySelector('.h2-rfq__form'), 'right', 'rv-scan rv-hud');
+    mark(document.querySelector('.h2-rfq__form'), 'right', 'rv-hud');
     all('.ft__row', function (r) {
       var kids = r.querySelectorAll(':scope > :not(.ft__vline)');
       kids.forEach(function (el, i) { mark(el, i ? 'right' : 'left'); });
