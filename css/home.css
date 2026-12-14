@@ -640,3 +640,25 @@ body.video-open { overflow: hidden; }
   .h2-about__text > .h2-title, .h2-rfq__text > .h2-title { margin-top: -8px; }
   .h2-about__text > .h2-lead, .h2-rfq__text > .h2-lead { margin-top: -20px; }
 }
+
+/* ================= FOOTER THEO COMPONENT MỚI (Figma 64:2744) =================
+   Lề 72px, cột trái 520px, khoảng cách 32px, 2 cột link chia đều, thanh bản quyền 32/72. */
+.ft__main { max-width: none; padding: 72px var(--h-pad); gap: 32px; }
+.ft__row { gap: 32px; }
+.ft__brand, .ft__social { flex: 0 0 520px; }
+.ft__map { gap: 24px; }
+.ft__map-img { flex: none; height: 229px; min-height: 0; }
+.ft__map-bar { flex-wrap: nowrap; }
+.ft__socs { gap: 10px; }
+.ft__cols { gap: 24px; }
+.ft__col { gap: 8px; }
+.ft__col .ft__title { margin-bottom: 4px; }
+.ft__bar { padding: 32px var(--h-pad); font-size: 16px; }
+@media (max-width: 1280px) {
+  .ft__brand, .ft__social { flex: none; }
+  .ft__map-bar { flex-wrap: wrap; }
+}
+@media (max-width: 640px) {
+  .ft__main { padding: 48px var(--h-pad); }
+  .ft__bar { padding: 24px var(--h-pad); font-size: 14px; }
+}
