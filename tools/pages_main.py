@@ -368,7 +368,7 @@ def home():
 
     # ---- 10. RFQ
     rfq = f'''<section class="h2-rfq" id="rfq">
-  <div class="h2-rfq__bg" aria-hidden="true"><img src="{img_h("rfq-bg.jpg")}" alt="" loading="lazy"></div>
+  <div class="h2-rfq__bg" aria-hidden="true"><video src="{img_h("rfq-bg.mp4")}" poster="{img_h("rfq-poster.jpg")}" autoplay muted loop playsinline preload="metadata"></video></div>
   <div class="h2-rfq__shade" aria-hidden="true"></div>
   <div class="h2-rfq__inner">
     <div class="h2-rfq__text">

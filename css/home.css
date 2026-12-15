@@ -1035,3 +1035,8 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
 }
 /* Bản đồ nhúng Google Maps thật */
 .ft__map-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+/* Báo giá: nền video chạy vòng lặp, nằm dưới lớp gradient cam */
+.h2-rfq__bg video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Báo giá theo Figma mới (124:850): cao 860, lớp phủ xám thay cho cam */
+.h2-rfq { min-height: 860px; }
+.h2-rfq__shade { background: linear-gradient(90deg, rgba(0,0,0,.24) 0%, rgba(0,0,0,.12) 30.5%, rgba(0,0,0,0) 60.9%); }
