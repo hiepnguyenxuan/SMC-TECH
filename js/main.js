@@ -277,6 +277,7 @@
     all('.svd-cap--r', function (el) { mark(el, 'right'); });
     all('.svd-caps__img', function (el) { mark(el, 'zoom'); });
     all('.svd-gal__viewport, .svd-gal__nav', function (el) { mark(el, 'up'); });
+    all('.svd-more__card', function (el, i) { mark(el, i === 0 ? 'left' : i === 2 ? 'right' : 'up'); });
 
     var targets = document.querySelectorAll('[data-rv]');
     if (!targets.length) return;

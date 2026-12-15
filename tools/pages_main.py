@@ -747,6 +747,22 @@ def svd_gallery(pages, name):
 </div>'''
 
 
+def svd_more_card(s):
+    """Thẻ dọc gọn cho mục Dịch vụ khác: ảnh trên, số – tên – mô tả – nút."""
+    import blocks as B
+    from engine import img_h
+    im, pos = {"svc-frame": ("svc-frame.jpg", "50% 50%")}.get(s["key"], SVCP_IMG[s["key"]][:2])
+    return f'''<article class="svd-more__card">
+  <a href="{u(s["key"])}" class="svd-more__img" tabindex="-1" aria-hidden="true"><img src="{img_h(im)}" alt="" loading="lazy" style="object-position:{pos}"></a>
+  <div class="svd-more__body">
+    <p class="svd-more__num">[ {s["num"]} ]</p>
+    <h3 class="svd-more__title"><a href="{u(s["key"])}">{s["name"]}</a></h3>
+    <p class="svd-more__desc">{svc_line(s)}</p>
+    {B.detail(u(s["key"]))}
+  </div>
+</article>'''
+
+
 def make_service(s):
     def render():
         import blocks as B
@@ -786,7 +802,7 @@ def make_service(s):
   {svd_gallery(d["gallery"], s["name"])}
 </section>'''
         more = (f'<section class="svp-list svp-list--more"><h2 class="svp-list__title">{t("Dịch vụ khác", "Other services")}</h2>'
-                + "".join(svp_card(o, rev=bool(i % 2), tag="h3") for i, o in enumerate(SERVICES)) + "</section>")
+                + '<div class="svd-more">' + "".join(svd_more_card(o) for o in SERVICES) + "</div></section>")
         body = (svp_crumbs([(t("Dịch vụ", "Services"), "services"), (s["name"], None)])
                 + '<div class="h2 svp svd">' + main + more + B.rfq_section() + "</div>")
         return page(s["name"], L(s["desc"]), "services", body)
