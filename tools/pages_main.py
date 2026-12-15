@@ -366,19 +366,8 @@ def home():
 </section>'''
 
     # ---- 10. RFQ
-    rfq = f'''<section class="h2-rfq" id="rfq">
-  <div class="h2-rfq__bg" aria-hidden="true"><video src="{img_h("rfq-bg.mp4")}" poster="{img_h("rfq-poster.jpg")}" autoplay muted loop playsinline preload="metadata"></video></div>
-  <div class="h2-rfq__shade" aria-hidden="true"></div>
-  <div class="h2-rfq__inner">
-    <div class="h2-rfq__text">
-      {gim(t("YÊU CẦU BÁO GIÁ", "REQUEST A QUOTE"), light=True)}
-      <h2 class="h2-title">{t("Bạn có bản vẽ?<br>Gửi ngay để nhận báo giá nhanh", "Have a drawing?<br>Send it for a fast quote")}</h2>
-      <p class="h2-lead">{t("Hỗ trợ file STEP, IGES, DWG, DXF, PDF. Kỹ sư SMCTech sẽ phản hồi kèm góp ý DFM nếu cần.", "We accept STEP, IGES, DWG, DXF and PDF files. SMCTech engineers will reply with DFM feedback where needed.")}</p>
-      <a href="{PHONE_HREF}" class="hbtn hbtn--white hbtn--lg"><img src="{img_h("ic-call-orange.svg")}" alt="" width="20" height="20">{PHONE}</a>
-    </div>
-    <div class="h2-rfq__form">{rfq_form_short()}</div>
-  </div>
-</section>'''
+    import blocks as B
+    rfq = B.rfq_section()
 
     body = '<div class="h2">' + hero + about + services + process + industries + capability + projects + clients + news + rfq + "</div>"
     p = page(t("SMCTech – Gia công kim loại tấm &amp; cơ khí chính xác", "SMCTech – Precision sheet metal &amp; machine frame manufacturing"),
@@ -658,67 +647,148 @@ def services():
                   "SMCTech services: sheet metal fabrication, machine frame manufacturing and surface treatment under one roof."), "services", body)
 
 
+# Chi tiết dịch vụ v3 (Figma 148:10731): banner · tiêu đề · Dịch vụ chính · Năng lực máy · Sản phẩm (slider + popup) · Dịch vụ khác · RFQ
+# cards: (tiêu đề, ảnh) · caps: (tiêu đề, dòng 1, dòng 2) – 3 trái + 3 phải · gallery: các trang 5 ảnh (ảnh đầu = ảnh lớn)
+SVD = {
+    "svc-sheet": dict(
+        banner=("svcp-sheet.jpg", "50% 65%"),
+        cards=[(("Cắt laser fiber", "Fiber laser cutting"), "svd-laser-cut.jpg"),
+               (("Máy chấn CNC", "Press brake machine"), "svd-operator.jpg"),
+               (("Máy đột CNC", "Turret punch press machine"), "svd-perforating.jpg"),
+               (("Hàn laser fiber", "Fiber laser welding machine"), "cap-2.jpg"),
+               (("Sơn tĩnh điện, sơn ướt", "Powder coating, Spray painting"), "svc-surface.jpg"),
+               (("Anode, Alodine", "Anodizing, Alodine coating"), "svd-prd-2.jpg")],
+        caps=[(("Cắt laser fiber · Bystronic DNE-1530", "Fiber laser · Bystronic DNE-1530"),
+               ("Khổ bàn: 1.500 × 3.000 mm", "Bed size: 1,500 × 3,000 mm"), ("Thép, inox, nhôm", "Steel, stainless, aluminium")),
+              (("Đột CNC · Amada VIPROS 255", "CNC punching · Amada VIPROS 255"),
+               ("Đột lỗ, tạo hình, louver", "Punching, forming, louvres"), ("Độ lặp lại cao cho hàng loạt", "High repeatability for volume runs")),
+              (("Chấn CNC · Amada HM1003", "CNC bending · Amada HM1003"),
+               ("Số lượng: 03 máy", "Quantity: 3 units"), ("Chi tiết nhiều đường chấn", "Multi-bend parts")),
+              (("Ép PEM · PEMserter Series 4", "PEM insertion · PEMserter Series 4"),
+               ("Số lượng: 02 máy", "Quantity: 2 units"), ("Đai ốc, vít cấy, trụ đỡ", "Nuts, studs, standoffs")),
+              (("Vật liệu", "Materials"),
+               ("Thép SPCC / SECC, thép mạ kẽm", "SPCC / SECC steel, galvanized steel"), ("Inox SUS304 / SUS316, nhôm AL5052 / AL6061", "SUS304 / SUS316 stainless, AL5052 / AL6061")),
+              (("Lead time gia công", "Production lead time"),
+               ("1–3 ngày (tùy độ phức tạp)", "1–3 days (depending on complexity)"), ("File: STEP, IGES, DWG, DXF, PDF", "Files: STEP, IGES, DWG, DXF, PDF"))],
+        gallery=[[("svd-laser-tube.jpg", "56% 70%"), "svd-perforating.jpg", "svd-drilling.jpg", "svd-operator.jpg", "svd-laser-cut.jpg"],
+                 ["svd-prd-1.jpg", "svd-prd-2.jpg", "svd-prd-3.jpg", "svd-prd-4.jpg", "svd-prd-5.jpg"],
+                 ["svc-sheet.jpg", "cap-1.jpg", "cap-3.jpg", "prj-cabinet.jpg", "cap-4.jpg"]]),
+    "svc-frame": dict(
+        banner=("svcp-frame.jpg", "50% 7%"),
+        cards=[(("Hàn TIG / MIG", "TIG / MIG welding"), "cap-2.jpg"),
+               (("Robot hàn Yaskawa", "Yaskawa welding robot"), "prj-auto.jpg"),
+               (("Gia công cơ sau hàn", "Post-weld machining"), "cap-4.jpg"),
+               (("Cắt laser fiber", "Fiber laser cutting"), "cap-1.jpg"),
+               (("Cắt phôi, cưa định hình", "Profile cutting &amp; sawing"), "svcp-frame.jpg"),
+               (("Sơn hoàn thiện &amp; lắp ráp", "Finishing &amp; assembly"), "svc-frame.jpg")],
+        caps=[(("Robot hàn MIG · Yaskawa Motoman", "MIG robot · Yaskawa Motoman"),
+               ("Số lượng: 01 robot", "Quantity: 1 robot"), ("Mối hàn đồng đều cho đơn lặp lại", "Consistent welds on repeat orders")),
+              (("Máy hàn TIG / MIG · JASIC", "TIG / MIG welders · JASIC"),
+               ("Số lượng: 12 máy", "Quantity: 12 units"), ("Thép, inox, nhôm", "Steel, stainless, aluminium")),
+              (("Cắt laser fiber · Bystronic DNE-1530", "Fiber laser · Bystronic DNE-1530"),
+               ("Khổ bàn: 1.500 × 3.000 mm", "Bed size: 1,500 × 3,000 mm"), ("Cắt phôi khung, tấm che", "Frame blanks and covers")),
+              (("Chấn CNC · Amada HM1003", "CNC bending · Amada HM1003"),
+               ("Số lượng: 03 máy", "Quantity: 3 units"), ("Tấm che, giá đỡ, bát liên kết", "Covers, brackets, gussets")),
+              (("Vật liệu", "Materials"),
+               ("Thép hộp, thép hình, thép tấm", "Steel tube, structural steel, plate"), ("Inox, nhôm định hình", "Stainless, aluminium profile")),
+              (("Hoàn thiện", "Finishing"),
+               ("Sơn tĩnh điện, sơn ướt", "Powder coating, liquid painting"), ("Kích thước khung: theo bản vẽ", "Frame size: to drawing"))],
+        gallery=[["svc-frame.jpg", "cap-2.jpg", "prj-auto.jpg", "cap-4.jpg", "svcp-frame.jpg"],
+                 ["svd-laser-cut.jpg", "cap-1.jpg", "svd-drilling.jpg", "cap-3.jpg", "svd-operator.jpg"]]),
+    "svc-surface": dict(
+        banner=("svcp-surface.jpg", "50% 60%"),
+        cards=[(("Sơn tĩnh điện", "Powder coating"), "svc-surface.jpg"),
+               (("Sơn ướt", "Spray painting"), "prj-cabinet.jpg"),
+               (("Anode, anode cứng", "Anodizing, hard anodizing"), "svd-prd-2.jpg"),
+               (("Alodine, chromate", "Alodine, chromate coating"), "svd-prd-4.jpg"),
+               (("In lụa", "Silk screen printing"), "svd-prd-5.jpg"),
+               (("Tiền xử lý bề mặt", "Surface pre-treatment"), "cap-3.jpg")],
+        caps=[(("Dây chuyền sơn tĩnh điện", "Powder coating line"),
+               ("Thép: 3.500 × 1.500 × 1.500 mm", "Steel: 3,500 × 1,500 × 1,500 mm"), ("Nhôm: 2.500 × 1.000 × 1.500 mm", "Aluminium: 2,500 × 1,000 × 1,500 mm")),
+              (("Anode, 5 – 22 µm", "Anodizing, 5 to 22 µm"),
+               ("Anode cứng: 25 – 40 µm", "Hard anodizing: 25 to 40 µm"), ("Kích thước: 3.000 × 1.000 × 1.200 mm", "Size: 3,000 × 1,000 × 1,200 mm")),
+              (("Alodine, dưới 5 µm", "Alodine coating, under 5 µm"),
+               ("CT3796, CT3700, Alodine vàng", "CT3796, CT3700, Yellow alodine"), ("Kích thước: 3.000 × 1.000 × 1.200 mm", "Size: 3,000 × 1,000 × 1,200 mm")),
+              (("Sơn ướt", "Spray painting"),
+               ("Sơn lót + sơn phủ theo mã RAL", "Primer + top coat to RAL code"), ("Chi tiết lớn, khung máy", "Large parts, machine frames")),
+              (("Chromate", "Chromate coating"),
+               ("Chống ăn mòn cho thép mạ, nhôm", "Corrosion protection for plated steel, aluminium"), ("Kích thước: 1.500 × 800 × 1.000 mm", "Size: 1,500 × 800 × 1,000 mm")),
+              (("In lụa", "Silk screen printing"),
+               ("Logo, ký hiệu trên mặt tủ, tấm panel", "Logos and markings on panels"), ("Đồng màu theo mẫu duyệt", "Colour-matched to approved sample"))],
+        gallery=[["svc-surface.jpg", "prj-cabinet.jpg", "svd-prd-5.jpg", "svd-prd-2.jpg", "svd-prd-4.jpg"],
+                 ["svd-prd-1.jpg", "svd-prd-3.jpg", "cap-3.jpg", "svd-perforating.jpg", "svc-sheet.jpg"]]),
+}
+
+
+def svd_gallery(pages, name):
+    """Slider ảnh sản phẩm: mỗi trang 1 ảnh lớn + lưới 2×2; bấm ảnh mở popup (js: data-gal / data-lb)."""
+    from engine import img_h
+    zoom = f'<span class="svd-gal__zoom">{t("Xem ảnh lớn", "View larger")}<img src="{img_h("ic-zoom.svg")}" alt="" width="24" height="24"></span>'
+    n, html_pages = 0, []
+    for pi, imgs in enumerate(pages):
+        items = []
+        for k, im in enumerate(imgs):
+            im, pos = im if isinstance(im, tuple) else (im, "50% 50%")
+            n += 1
+            alt = esc(f'{name} – {t("ảnh", "image")} {n}')
+            items.append(f'<button type="button" class="svd-gal__item{" svd-gal__item--big" if k == 0 else ""}" data-lb="{img_h(im)}" '
+                         f'aria-label="{t("Xem ảnh lớn", "View larger")}: {alt}"><img src="{img_h(im)}" alt="{alt}" loading="lazy" style="object-position:{pos}">{zoom}</button>')
+        html_pages.append(f'<div class="svd-gal__page" role="group" aria-label="{pi + 1} / {len(pages)}"{"" if pi == 0 else " inert"}>'
+                          f'{items[0]}<div class="svd-gal__grid">{"".join(items[1:])}</div></div>')
+    dots = "".join(f'<span class="svd-gal__dot{" is-on" if i == 0 else ""}"></span>' for i in range(len(pages)))
+    chev = lambda c: f'<img src="{img_h("ic-chevron-" + c + ".svg")}" alt="" width="8" height="14">'
+    return f'''<div class="svd-gal" data-gal>
+  <div class="svd-gal__viewport"><div class="svd-gal__track">{"".join(html_pages)}</div></div>
+  <div class="svd-gal__nav">
+    <button type="button" class="svd-gal__btn svd-gal__btn--prev" data-gal-prev aria-label="{t("Trang trước", "Previous")}">{chev("gray")}</button>
+    <span class="svd-gal__dots" aria-hidden="true">{dots}</span>
+    <button type="button" class="svd-gal__btn svd-gal__btn--next" data-gal-next aria-label="{t("Trang sau", "Next")}">{chev("white")}</button>
+  </div>
+</div>'''
+
+
 def make_service(s):
     def render():
         import blocks as B
-        from engine import img_h, ic_arrow
-        im, _, pos = SVCP_IMG[s["key"]]
+        from engine import img_h
+        d = SVD[s["key"]]
+        bimg, bpos = d["banner"]
 
-        def sub(label):
-            return f'<h2 class="svd-sub"><span>{label}</span></h2>'
-        feats = "".join(f'<li><h3>{L(a)}</h3><p>{L(b)}</p></li>' for a, b in s["caps"])
-        specs = "".join(f'<tr><th scope="row">{L(k)}</th><td>{L(v)}</td></tr>' for k, v in s["specs"])
-        eq = []
-        for k in s["equipment"]:
-            name, model, qty, _ = EQUIPMENT[k]
-            unit = t("dây chuyền", "lines") if k == "surface" else t("máy", "unit" if qty.lstrip("0") == "1" else "units")
-            eq.append(f'<tr><th scope="row"><span class="svd-eq__name">{L(name)}</span><span class="svd-eq__model">{L(model)}</span></th><td>{qty} {unit}</td></tr>')
-        main = f'''<section class="svd">
-  <div class="svd__inner">
-    <div class="svd__top">
-      <div class="svd__head">
-        <h1 class="svd__title">{s["name"]}</h1>
-        <p class="svd__lead">{svc_line(s)}</p>
-      </div>
-      <div class="svd__img"><img src="{img_h(im)}" alt="{esc(L(s["alt"]))}" style="object-position:{pos}"></div>
-    </div>
-    <div class="svd__row">
-      <div class="svd__main">
-        <div class="svd__block">
-          {sub(t("Tổng quan", "Overview"))}
-          <p class="svd__text">{L(s["intro"])}</p>
-        </div>
-        <div class="svd__block">
-          {sub(t("Năng lực chính", "Key capabilities"))}
-          <ul class="svd-feats">{feats}</ul>
-        </div>
-        <div class="svd__block">
-          {sub(t("Thông số tham khảo", "Reference specifications"))}
-          <table class="svd-spec"><tbody>{specs}</tbody></table>
-        </div>
-        <div class="svd__block">
-          {sub(t("Thiết bị sử dụng", "Equipment used"))}
-          <p class="svd__text">{t("Thiết bị từ các hãng hàng đầu Nhật Bản, Thụy Sĩ, bảo trì định kỳ và hiệu chuẩn theo ISO 9001:2015.",
-                                    "Equipment from leading Japanese and Swiss makers, maintained and calibrated to ISO 9001:2015.")}</p>
-          <table class="svd-spec svd-eq"><tbody>{"".join(eq)}</tbody></table>
-        </div>
-      </div>
-      <aside class="svd__aside">
-        <div class="svd-quote">
-          <div class="svd-quote__text">
-            <p class="svd-quote__title">{t("Bạn có bản vẽ?<br>Gửi ngay để nhận báo giá nhanh", "Have a drawing?<br>Send it now for a fast quote")}</p>
-            <p>{t("Gửi file STEP, DWG, DXF hoặc PDF, kỹ sư SMCTech sẽ phản hồi kèm góp ý DFM.", "Send STEP, DWG, DXF or PDF files and SMCTech engineers will reply with DFM feedback.")}</p>
-          </div>
-          <a href="{u("rfq")}" class="hbtn svd-quote__btn">{t("Gửi bản vẽ ngay", "Send drawing now")}{ic_arrow("dark")}</a>
-        </div>
-      </aside>
-    </div>
+        def h(label):
+            return f'<h2 class="svd-h">{label}</h2>'
+        cards = "".join(f'<li class="svd-card"><div class="svd-card__img"><img src="{img_h(im)}" alt="" loading="lazy"></div>'
+                        f'<h3 class="svd-card__title">{L(ti)}</h3></li>' for ti, im in d["cards"])
+
+        def cap(c, side):
+            return (f'<li class="svd-cap svd-cap--{side}"><h3 class="svd-cap__title">{L(c[0])}</h3>'
+                    f'<p>{L(c[1])}</p><p>{L(c[2])}</p></li>')
+        caps_l = "".join(cap(c, "l") for c in d["caps"][:3])
+        caps_r = "".join(cap(c, "r") for c in d["caps"][3:])
+        main = f'''<section class="svd-banner" aria-hidden="true"><img src="{img_h(bimg)}" alt="" style="object-position:{bpos}"></section>
+<section class="svd-intro">
+  <h1 class="svd-intro__title">{s["name"]}</h1>
+  <p class="svd-intro__lead">{svc_line(s)}</p>
+</section>
+<section class="svd-sec svd-sec--gray">
+  {h(t("Dịch vụ chính", "Our main services"))}
+  <ul class="svd-cards">{cards}</ul>
+</section>
+<section class="svd-sec svd-sec--white">
+  {h(t("Năng lực máy &amp; dung sai", "Machine Capacities and Tolerances"))}
+  <div class="svd-caps">
+    <ul class="svd-caps__col">{caps_l}</ul>
+    <div class="svd-caps__img"><img src="{img_h("svd-cube.png")}" alt="" width="306" height="312" loading="lazy"></div>
+    <ul class="svd-caps__col">{caps_r}</ul>
   </div>
+</section>
+<section class="svd-sec svd-sec--gray">
+  {h(t("Sản phẩm", "Product"))}
+  {svd_gallery(d["gallery"], s["name"])}
 </section>'''
         more = (f'<section class="svp-list svp-list--more"><h2 class="svp-list__title">{t("Dịch vụ khác", "Other services")}</h2>'
                 + "".join(svp_card(o, rev=bool(i % 2), tag="h3") for i, o in enumerate(SERVICES)) + "</section>")
         body = (svp_crumbs([(t("Dịch vụ", "Services"), "services"), (s["name"], None)])
-                + '<div class="h2 svp">' + main + more + "</div>")
+                + '<div class="h2 svp svd">' + main + more + B.rfq_section() + "</div>")
         return page(s["name"], L(s["desc"]), "services", body)
     return render
 

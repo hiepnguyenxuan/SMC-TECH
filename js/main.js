@@ -532,3 +532,98 @@
   }, true);
   document.querySelectorAll('a[href]').forEach(function (a) { if (!allowed(a)) a.setAttribute('data-locked', ''); });
 })();
+
+/* ---- Chi tiết dịch vụ: slider ảnh sản phẩm + popup xem ảnh lớn ---- */
+(function () {
+  var gals = document.querySelectorAll('[data-gal]');
+  if (!gals.length) return;
+  var vi = (document.documentElement.lang || 'vi').indexOf('vi') === 0;
+  var svg = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+
+  gals.forEach(function (g) {
+    var track = g.querySelector('.svd-gal__track');
+    var pages = g.querySelectorAll('.svd-gal__page');
+    var dots = g.querySelectorAll('.svd-gal__dot');
+    var cur = 0;
+    if (pages.length < 2) g.classList.add('svd-gal--single');
+    var go = function (i) {
+      cur = (i + pages.length) % pages.length;
+      track.style.transform = 'translateX(' + (-100 * cur) + '%)';
+      pages.forEach(function (p, k) { if (k === cur) p.removeAttribute('inert'); else p.setAttribute('inert', ''); });
+      dots.forEach(function (d, k) { d.classList.toggle('is-on', k === cur); });
+    };
+    g.querySelector('[data-gal-prev]').addEventListener('click', function () { go(cur - 1); });
+    g.querySelector('[data-gal-next]').addEventListener('click', function () { go(cur + 1); });
+    // vuốt trên điện thoại
+    var x0 = null;
+    track.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
+    });
+  });
+
+  // Popup dùng chung
+  var lb = document.createElement('div');
+  lb.className = 'lb';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.setAttribute('aria-label', vi ? 'Xem ảnh lớn' : 'Image viewer');
+  lb.innerHTML = '<figure class="lb__fig"><img class="lb__img" alt=""><figcaption class="lb__count"></figcaption></figure>'
+    + '<button type="button" class="lb__btn lb__close" aria-label="' + (vi ? 'Đóng' : 'Close') + '">' + svg('M6 6l12 12M18 6L6 18') + '</button>'
+    + '<button type="button" class="lb__btn lb__prev" aria-label="' + (vi ? 'Ảnh trước' : 'Previous image') + '">' + svg('M15 5l-7 7 7 7') + '</button>'
+    + '<button type="button" class="lb__btn lb__next" aria-label="' + (vi ? 'Ảnh sau' : 'Next image') + '">' + svg('M9 5l7 7-7 7') + '</button>';
+  document.body.appendChild(lb);
+  var lbImg = lb.querySelector('.lb__img'), lbCount = lb.querySelector('.lb__count');
+  var list = [], idx = 0, opener = null;
+
+  var show = function (i) {
+    idx = (i + list.length) % list.length;
+    var it = list[idx];
+    lbImg.classList.add('is-loading');
+    lbImg.onload = function () { lbImg.classList.remove('is-loading'); };
+    lbImg.src = it.getAttribute('data-lb');
+    lbImg.alt = (it.querySelector('img') || {}).alt || '';
+    lbCount.textContent = (idx + 1) + ' / ' + list.length;
+  };
+  var open = function (btn) {
+    list = Array.prototype.slice.call(btn.closest('[data-gal]').querySelectorAll('[data-lb]'));
+    opener = btn;
+    show(list.indexOf(btn));
+    lb.classList.add('is-open');
+    document.documentElement.classList.add('lb-lock');
+    lb.querySelector('.lb__close').focus();
+  };
+  var close = function () {
+    lb.classList.remove('is-open');
+    document.documentElement.classList.remove('lb-lock');
+    if (opener) opener.focus();
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-lb]');
+    if (b) open(b);
+  });
+  lb.querySelector('.lb__close').addEventListener('click', close);
+  lb.querySelector('.lb__prev').addEventListener('click', function () { show(idx - 1); });
+  lb.querySelector('.lb__next').addEventListener('click', function () { show(idx + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb__fig')) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('is-open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'ArrowRight') show(idx + 1);
+    else if (e.key === 'Tab') {  // giữ focus trong popup
+      var f = lb.querySelectorAll('button'), first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+  });
+})();
