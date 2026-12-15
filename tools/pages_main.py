@@ -706,10 +706,10 @@ def make_service(s):
       <aside class="svd__aside">
         <div class="svd-quote">
           <div class="svd-quote__text">
-            <p class="svd-quote__title">{t("Bạn có bản vẽ? Gửi ngay để nhận báo giá nhanh", "Have a drawing? Send it now for a fast quote")}</p>
+            <p class="svd-quote__title">{t("Bạn có bản vẽ?<br>Gửi ngay để nhận báo giá nhanh", "Have a drawing?<br>Send it now for a fast quote")}</p>
             <p>{t("Gửi file STEP, DWG, DXF hoặc PDF, kỹ sư SMCTech sẽ phản hồi kèm góp ý DFM.", "Send STEP, DWG, DXF or PDF files and SMCTech engineers will reply with DFM feedback.")}</p>
           </div>
-          <a href="{u("rfq")}" class="hbtn svd-quote__btn">{t("Gửi bản vẽ ngay", "Send drawing now")}{ic_arrow("dark", "sm")}</a>
+          <a href="{u("rfq")}" class="hbtn svd-quote__btn">{t("Gửi bản vẽ ngay", "Send drawing now")}{ic_arrow("dark")}</a>
         </div>
       </aside>
     </div>

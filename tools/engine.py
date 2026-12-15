@@ -272,7 +272,7 @@ def img_h(name):
 def ic_arrow(color="white", size="md"):
     """Mũi tên → của thiết kế (svg mũi tên xuống, xoay -90°)."""
     name = {"white": "ic-arrow-white.svg" if size == "md" else "ic-arrow-white-sm.svg",
-            "orange": "ic-arrow-orange.svg", "gray": "ic-arrow-gray.svg", "dark": "ic-arrow-dark.svg"}[color]
+            "orange": "ic-arrow-orange.svg", "gray": "ic-arrow-gray.svg", "dark": "ic-arrow-dark.svg" if size == "sm" else "ic-arrow-dark-md.svg"}[color]
     return f'<span class="ic-arr ic-arr--{size}" aria-hidden="true"><img src="{img_h(name)}" alt=""></span>'
 
 

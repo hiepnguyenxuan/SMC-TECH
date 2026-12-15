@@ -1133,3 +1133,7 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
   .svd-eq td { width: auto; padding-top: 16px; white-space: nowrap; }
   .svd-eq .svd-eq__name { font-size: 16px; line-height: 24px; }
 }
+/* Box báo giá chi tiết dịch vụ (Figma 146:10505): tiêu đề SemiBold 20/32, gradient dọc, mũi tên 24px */
+.svd-quote { background: linear-gradient(180deg, #f58320 0%, #f45201 100%); }
+.svd-quote .svd-quote__title { font: 600 20px/32px var(--f-body); }
+.svd-quote__btn { gap: 4px; border: 0; }
