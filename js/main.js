@@ -511,6 +511,7 @@
     var url = new URL(href, location.href);
     if (url.origin !== location.origin) return true;
     if (/\/(vi|en)\/(index\.html)?$/.test(url.pathname)) return true;      // trang chủ VI / EN
+    if (/\/(vi\/dich-vu|en\/services)\//.test(url.pathname)) return true;  // nhóm trang Dịch vụ đã mở
     if (url.pathname === location.pathname) return true;                    // neo trên cùng trang
     return false;
   };
@@ -519,7 +520,9 @@
     if (!a || allowed(a)) return;
     e.preventDefault();
     var rfq = document.getElementById('rfq');
-    if (rfq && /\/(bao-gia|request-a-quote)\/(index\.html)?$/.test(new URL(a.href).pathname)) {
+    var isRfq = /\/(bao-gia|request-a-quote)\/(index\.html)?$/.test(new URL(a.href).pathname);
+    if (!rfq && isRfq) { location.href = root.getAttribute('data-home') + '#rfq'; return; }  // trang không có form: về form ở trang chủ
+    if (rfq && isRfq) {
       var mnav = document.getElementById('mnav'), tog = document.getElementById('navToggle');
       if (mnav && mnav.classList.contains('is-open') && tog) tog.click();
       rfq.scrollIntoView({ behavior: 'smooth', block: 'start' });

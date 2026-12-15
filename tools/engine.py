@@ -445,7 +445,14 @@ def fab():
 #           truy cập thẳng URL trang con sẽ tự chuyển về trang chủ.
 #   False = mở lại toàn bộ site (đổi thành False rồi chạy lại build.py).
 HOME_ONLY = True
-OPEN_KEYS = {"home", "rfq-thanks"}
+OPEN_KEYS = {"home", "rfq-thanks", "services", "svc-sheet", "svc-frame", "svc-surface"}  # đã mở nhóm Dịch vụ
+
+
+def asset_v(path):
+    """Mã phiên bản theo nội dung file, để trình duyệt tải lại CSS/JS khi có thay đổi."""
+    import hashlib, os
+    full = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), path)
+    return hashlib.md5(open(full, "rb").read()).hexdigest()[:8]
 
 
 def layout(page):
@@ -469,8 +476,8 @@ def layout(page):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500&family=Manrope:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{rel()}css/style.css">
-  <link rel="stylesheet" href="{rel()}css/home.css">
+  <link rel="stylesheet" href="{rel()}css/style.css?v={asset_v("css/style.css")}">
+  <link rel="stylesheet" href="{rel()}css/home.css?v={asset_v("css/home.css")}">
 </head>
 <body class="{page.get("body_class", "")}">
 {header(page.get("nav", ""))}
@@ -481,7 +488,7 @@ def layout(page):
 {footer()}
 {fab()}
 
-  <script src="{rel()}js/main.js"></script>
+  <script src="{rel()}js/main.js?v={asset_v("js/main.js")}"></script>
 </body>
 </html>
 '''
