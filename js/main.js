@@ -576,21 +576,37 @@
     var dots = g.querySelectorAll('.svd-gal__dot');
     var cur = 0;
     if (pages.length < 2) g.classList.add('svd-gal--single');
-    var go = function (i) {
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var go = function (i, dir) {
+      var prev = cur;
       cur = (i + pages.length) % pages.length;
+      if (cur === prev) return;
+      dir = dir || (cur > prev ? 1 : -1);
+      // nhảy thẳng sang trang mới, rồi cho từng ảnh bay mờ vào lần lượt
+      track.style.transition = 'none';
       track.style.transform = 'translateX(' + (-100 * cur) + '%)';
+      void track.offsetWidth;
+      track.style.transition = '';
+      if (!still && pages[cur].animate) {
+        pages[cur].querySelectorAll('.svd-gal__item').forEach(function (it, k) {
+          it.animate([
+            { opacity: 0, transform: 'translateX(' + (dir * 64) + 'px) scale(.96)', filter: 'blur(8px)' },
+            { opacity: 1, transform: 'none', filter: 'blur(0)' }
+          ], { duration: 700, delay: k * 110, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+        });
+      }
       pages.forEach(function (p, k) { if (k === cur) p.removeAttribute('inert'); else p.setAttribute('inert', ''); });
       dots.forEach(function (d, k) { d.classList.toggle('is-on', k === cur); });
     };
-    g.querySelector('[data-gal-prev]').addEventListener('click', function () { go(cur - 1); });
-    g.querySelector('[data-gal-next]').addEventListener('click', function () { go(cur + 1); });
+    g.querySelector('[data-gal-prev]').addEventListener('click', function () { go(cur - 1, -1); });
+    g.querySelector('[data-gal-next]').addEventListener('click', function () { go(cur + 1, 1); });
     // vuốt trên điện thoại
     var x0 = null;
     track.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     track.addEventListener('touchend', function (e) {
       if (x0 === null) return;
       var dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
     });
   });
 

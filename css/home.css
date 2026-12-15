@@ -212,7 +212,7 @@ body.menu-open .hd__menu-ic--close { display: inline-flex; }
   color: #fff; font: 500 14px/20px "Inter", var(--f-body); letter-spacing: .04em;
   transition: background .2s;
 }
-.h2-hero__video:hover { background: rgba(240,104,38,.85); }
+.h2-hero__video:hover { background: rgba(244,82,1,.88); border-color: rgba(255,255,255,.32); }
 .h2-hero__dots { position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%); display: flex; gap: 8px; }
 .h2-dot { width: 48px; height: 4px; padding: 0; border: 0; background: rgba(255,255,255,.2); cursor: pointer; transition: background .2s; }
 .h2-dot.is-active { background: #fff; }
