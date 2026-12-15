@@ -177,7 +177,7 @@ def home():
     # ---- 2. About + stats
     stats = [("2018", t("Năm thành lập", "Founded")),
              ("100+", t("Kỹ sư &amp; Công nhân", "Engineers &amp; workers")),
-             (t("8.000m²", "8,000m²"), t("Diện tích nhà xưởng", "Factory floor area")),
+             (t("8000m2", "8000m2"), t("Diện tích nhà xưởng", "Factory floor area")),
              ("ISO 9001", t("Hệ thống QMS 2015", "QMS 2015 system"))]
     stat_html = "".join(f'<div class="h2-stat"><strong>{a}</strong><span>{b}</span></div>' for a, b in stats)
     about = f'''<section class="h2-about" id="gioi-thieu">
@@ -195,7 +195,6 @@ def home():
   </div>
   <div class="h2-stats">
     <div class="h2-stats__row">{stat_html}</div>
-    <div class="h2-ruler" aria-hidden="true"></div>
   </div>
 </section>'''
 
