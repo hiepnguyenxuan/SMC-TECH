@@ -600,8 +600,13 @@ def careers():
 
 # Ảnh + vị trí cắt theo Figma (DICH VU 136:5532 / chi tiết 136:5338)
 SVCP_IMG = {"svc-sheet": ("svcp-sheet.jpg", "50% 10%", "50% 62%"),
-            "svc-frame": ("svcp-frame.jpg", "50% 50%", "50% 50%"),
+            "svc-frame": ("svcp-frame.jpg", "50% 50%", "50% 7%"),
             "svc-surface": ("svcp-surface.jpg", "50% 50%", "50% 60%")}
+
+
+def svc_line(s):
+    """Dòng mô tả ngắn: VI = 'Nhóm dịch vụ: mô tả'; EN chỉ mô tả (tên dịch vụ đã là tiếng Anh)."""
+    return t(f'{L(s["sub"])}: {L(s["desc"])}', L(s["desc"]))
 
 
 def svp_crumbs(items):
@@ -624,7 +629,7 @@ def svp_card(s, rev=False, tag="h2"):
     <div class="svp-card__text">
       <p class="svp-card__num">[ {s["num"]} ]</p>
       <{tag} class="svp-card__title"><a href="{u(s["key"])}">{s["name"]}</a></{tag}>
-      <p class="svp-card__desc">{L(s["sub"])}: {L(s["desc"])}</p>
+      <p class="svp-card__desc">{svc_line(s)}</p>
     </div>
     {B.detail(u(s["key"]))}
   </div>
@@ -664,36 +669,46 @@ def make_service(s):
             return f'<h2 class="svd-sub"><span>{label}</span></h2>'
         feats = "".join(f'<li><h3>{L(a)}</h3><p>{L(b)}</p></li>' for a, b in s["caps"])
         specs = "".join(f'<tr><th scope="row">{L(k)}</th><td>{L(v)}</td></tr>' for k, v in s["specs"])
-        others = [o for o in SERVICES if o is not s]
+        eq = []
+        for k in s["equipment"]:
+            name, model, qty, _ = EQUIPMENT[k]
+            unit = t("dây chuyền", "lines") if k == "surface" else t("máy", "unit" if qty.lstrip("0") == "1" else "units")
+            eq.append(f'<tr><th scope="row"><span class="svd-eq__name">{L(name)}</span><span class="svd-eq__model">{L(model)}</span></th><td>{qty} {unit}</td></tr>')
         main = f'''<section class="svd">
   <div class="svd__inner">
-    <div class="svd__img"><img src="{img_h(im)}" alt="{esc(L(s["alt"]))}" style="object-position:{pos}"></div>
+    <div class="svd__top">
+      <div class="svd__head">
+        <h1 class="svd__title">{s["name"]}</h1>
+        <p class="svd__lead">{svc_line(s)}</p>
+      </div>
+      <div class="svd__img"><img src="{img_h(im)}" alt="{esc(L(s["alt"]))}" style="object-position:{pos}"></div>
+    </div>
     <div class="svd__row">
       <div class="svd__main">
-        <div class="svd__head">
-          <h1 class="svd__title">{s["name"]}</h1>
-          <p class="svd__lead">{L(s["sub"])}: {L(s["desc"])}</p>
-        </div>
         <div class="svd__block">
           {sub(t("Tổng quan", "Overview"))}
           <p class="svd__text">{L(s["intro"])}</p>
         </div>
         <div class="svd__block">
           {sub(t("Năng lực chính", "Key capabilities"))}
-          <p class="svd__text">{t("Thiết bị từ các hãng hàng đầu Nhật Bản, Thụy Sĩ, bảo trì định kỳ và hiệu chuẩn theo ISO 9001:2015.",
-                                    "Equipment from leading Japanese and Swiss makers, maintained and calibrated to ISO 9001:2015.")}</p>
           <ul class="svd-feats">{feats}</ul>
         </div>
         <div class="svd__block">
           {sub(t("Thông số tham khảo", "Reference specifications"))}
           <table class="svd-spec"><tbody>{specs}</tbody></table>
         </div>
+        <div class="svd__block">
+          {sub(t("Thiết bị sử dụng", "Equipment used"))}
+          <p class="svd__text">{t("Thiết bị từ các hãng hàng đầu Nhật Bản, Thụy Sĩ, bảo trì định kỳ và hiệu chuẩn theo ISO 9001:2015.",
+                                    "Equipment from leading Japanese and Swiss makers, maintained and calibrated to ISO 9001:2015.")}</p>
+          <table class="svd-spec svd-eq"><tbody>{"".join(eq)}</tbody></table>
+        </div>
       </div>
       <aside class="svd__aside">
         <div class="svd-quote">
           <div class="svd-quote__text">
-            <p class="svd-quote__title">{t("Bạn có bản vẽ? Gửi ngay để nhận báo giá nhanh", "Have a drawing? Send it for a fast quote")}</p>
-            <p>{t("Gửi file STEP, DWG, DXF hoặc PDF, kỹ sư SMCTech sẽ phản hồi kèm góp ý DFM.", "Send STEP, DWG, DXF or PDF files and our engineers will reply with DFM feedback.")}</p>
+            <p class="svd-quote__title">{t("Bạn có bản vẽ? Gửi ngay để nhận báo giá nhanh", "Have a drawing? Send it now for a fast quote")}</p>
+            <p>{t("Gửi file STEP, DWG, DXF hoặc PDF, kỹ sư SMCTech sẽ phản hồi kèm góp ý DFM.", "Send STEP, DWG, DXF or PDF files and SMCTech engineers will reply with DFM feedback.")}</p>
           </div>
           <a href="{u("rfq")}" class="hbtn svd-quote__btn">{t("Gửi bản vẽ ngay", "Send drawing now")}{ic_arrow("dark", "sm")}</a>
         </div>
@@ -702,7 +717,7 @@ def make_service(s):
   </div>
 </section>'''
         more = (f'<section class="svp-list svp-list--more"><h2 class="svp-list__title">{t("Dịch vụ khác", "Other services")}</h2>'
-                + "".join(svp_card(o, rev=(i == 0), tag="h3") for i, o in enumerate(others)) + "</section>")
+                + "".join(svp_card(o, rev=bool(i % 2), tag="h3") for i, o in enumerate(SERVICES)) + "</section>")
         body = (svp_crumbs([(t("Dịch vụ", "Services"), "services"), (s["name"], None)])
                 + '<div class="h2 svp">' + main + more + "</div>")
         return page(s["name"], L(s["desc"]), "services", body)

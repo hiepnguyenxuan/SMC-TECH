@@ -1144,3 +1144,16 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
   .svd-spec th { width: auto; padding-bottom: 0; }
   .svd-spec td { padding-top: 4px; }
 }
+/* Chi tiết dịch vụ v2 (Figma 142:8132): tiêu đề trên ảnh, thêm bảng Thiết bị sử dụng */
+.svd__top { display: flex; flex-direction: column; gap: 24px; }
+.svd-eq th { width: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 24px; }
+.svd-eq .svd-eq__name { font: 600 20px/32px var(--f-body); color: var(--h-ink); }
+.svd-eq .svd-eq__model { font: 400 16px/28px var(--f-body); color: var(--h-gray); }
+.svd-eq td { width: 168px; }
+.svd-spec td { max-width: 430px; }
+@media (max-width: 640px) {
+  .svd-eq tr { flex-direction: row; justify-content: space-between; align-items: center; }
+  .svd-eq th { padding-bottom: 16px; }
+  .svd-eq td { width: auto; padding-top: 16px; white-space: nowrap; }
+  .svd-eq .svd-eq__name { font-size: 16px; line-height: 24px; }
+}
