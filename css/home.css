@@ -4,7 +4,7 @@
    ========================================================= */
 :root {
   --h-orange: #f45201;
-  --h-cta: #f06826;
+  --h-cta: #f45201;
   --h-ink: #1c1b1c;
   --h-dark: #1a1d21;
   --h-gray: #939290;
@@ -33,9 +33,8 @@
 }
 .hbtn--lg { padding: 16px 24px; font-size: 16px; gap: 12px; }
 .hbtn--cta { background: var(--h-cta); color: #fff; }
-.hbtn--cta:hover { background: #d9561a; }
 .hbtn--orange { background: var(--h-orange); color: #fff; font: 700 14px/24px var(--f-ui); }
-.hbtn--orange:hover { background: var(--h-cta); }
+.hbtn--orange:hover, .hbtn--cta:hover { background: #d94800; }
 .hbtn--line-dark { background: #fff; color: var(--h-ink); border-color: var(--h-ink); }
 .hbtn--line-dark:hover { background: var(--h-ink); color: #fff; }
 .hbtn--line-dark:hover img { filter: invert(1); }
@@ -362,7 +361,9 @@ body.menu-open .hd__menu-ic--close { display: inline-flex; }
 .h2-rfq__form input { height: 52px; }
 .h2-rfq__form textarea { height: 104px; }
 .h2-rfq__form .upload { background: #fef6f0; border: 1px dashed var(--h-orange); border-radius: 2px; }
-.h2-rfq__form .btn--primary { background: var(--h-cta); border-radius: 2px; font-family: var(--f-body); font-weight: 500; }
+.h2-rfq__form .btn--primary { background: var(--h-orange); border-radius: 2px; font-family: var(--f-body); font-weight: 500; }
+.h2-rfq__form .btn--primary:hover { background: #d94800; }
+.h2-rfq__form .upload__icon { color: var(--h-orange); }
 .h2-rfq__form .rfq-form__privacy { color: var(--h-gray); font-family: var(--f-body); }
 
 /* ================= RESPONSIVE ================= */

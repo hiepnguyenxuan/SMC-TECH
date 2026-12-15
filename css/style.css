@@ -4,7 +4,7 @@
    ========================================================= */
 :root {
   --orange: #f45201;        /* brand/orange */
-  --orange-cta: #f06826;    /* brand/orange-cta */
+  --orange-cta: #f45201;    /* brand/orange-cta */
   --white: #ffffff;
 
   --ink-900: #1a1d21;
@@ -67,7 +67,7 @@ ul, ol { padding: 0; list-style: none; }
 .btn span { transition: transform .2s; }
 .btn:hover span { transform: translateX(3px); }
 .btn--primary { background: var(--orange-cta); color: var(--white); }
-.btn--primary:hover { background: #d9561a; }
+.btn--primary:hover { background: #d94800; }
 .btn--outline-dark { background: var(--ink-900); color: var(--white); border-color: rgba(255,255,255,.6); }
 .btn--outline-dark:hover { border-color: var(--white); }
 .btn--outline-light { background: transparent; color: var(--ink-800); border-color: rgba(51,55,61,.35); }
