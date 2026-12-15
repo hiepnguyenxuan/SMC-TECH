@@ -272,7 +272,7 @@ def img_h(name):
 def ic_arrow(color="white", size="md"):
     """Mũi tên → của thiết kế (svg mũi tên xuống, xoay -90°)."""
     name = {"white": "ic-arrow-white.svg" if size == "md" else "ic-arrow-white-sm.svg",
-            "orange": "ic-arrow-orange.svg", "gray": "ic-arrow-gray.svg"}[color]
+            "orange": "ic-arrow-orange.svg", "gray": "ic-arrow-gray.svg", "dark": "ic-arrow-dark.svg"}[color]
     return f'<span class="ic-arr ic-arr--{size}" aria-hidden="true"><img src="{img_h(name)}" alt=""></span>'
 
 
@@ -397,8 +397,7 @@ def footer():
             <iframe class="ft__map-frame" src="{MAPS_EMBED}" title="{t("Bản đồ vị trí SMC Tech", "SMC Tech location map")}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             <span class="ft__map-blur" aria-hidden="true"></span>
             <div class="ft__map-bar">
-              <p>{t("Bản đồ chỉ đường tới SMC Tech", "Directions to SMC Tech")}</p>
-              <a href="{MAPS_URL}" target="_blank" rel="noopener" class="hbtn hbtn--white-sm">{t("Xem Google Maps", "View Google Maps")}{ic_arrow("gray", "sm")}</a>
+              <a href="{MAPS_URL}" target="_blank" rel="noopener" class="hbtn hbtn--white-sm">{t("Bản đồ chỉ đường tới SMC", "Directions to SMC")}{ic_arrow("dark", "sm")}</a>
             </div>
           </div>
         </div>

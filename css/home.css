@@ -939,7 +939,7 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
 /* Đổ bóng theo Figma: 0 12 24 rgba(0,0,0,.12) cho form và nút gọi */
 .h2-rfq__form .rfq-form, .h2-rfq__text .hbtn--white { box-shadow: 0 12px 24px rgba(0,0,0,.12); }
 /* Bóng form đậm hơn Figma để thấy rõ trên nền ảnh sáng (theo yêu cầu) */
-.h2-rfq__form .rfq-form { box-shadow: 0 24px 48px rgba(0,0,0,.22), 0 4px 12px rgba(0,0,0,.08); }
+.h2-rfq__form .rfq-form { box-shadow: 0 12px 24px rgba(0,0,0,.12); } /* đúng Figma 124:879 */
 /* Menu thu gọn: giảm trong suốt (nền trắng 92%, blur mạnh hơn) */
 .hd.is-compact { background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%); }
 /* Cờ ngôn ngữ: mờ khi chưa chọn, sáng khi đang chọn hoặc hover */
@@ -1040,3 +1040,8 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
 /* Báo giá theo Figma mới (124:850): cao 860, lớp phủ xám thay cho cam */
 .h2-rfq { min-height: 860px; }
 .h2-rfq__shade { background: linear-gradient(90deg, rgba(0,0,0,.24) 0%, rgba(0,0,0,.12) 30.5%, rgba(0,0,0,0) 60.9%); }
+/* Nút bản đồ chân trang (Figma 124:973): một nút trắng, chữ #1a1d21 */
+.hbtn--white-sm { color: var(--h-dark); }
+/* Reveal xong thì bỏ clip-path/filter để bóng đổ (form báo giá, card…) không bị cắt */
+.rv-on [data-rv].is-in:not([data-rv^="wipe"]) { clip-path: none; }
+.rv-on [data-rv].rv-done { clip-path: none; filter: none; }
