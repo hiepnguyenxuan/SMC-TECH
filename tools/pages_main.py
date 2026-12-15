@@ -681,28 +681,25 @@ SVD = {
                (("Anode, Alodine", "Anodizing, Alodine coating"), "svd-f-anodizing.jpg"),
                (("Sơn tĩnh điện, sơn ướt", "Powder coating, spray painting"), "svd-m-painting.jpg"),
                (("Máy hàn laser, MIG", "Laser, MIG welding machines"), "svd-f-welding.jpg")],
-        caps=[(("Robot hàn MIG · Yaskawa Motoman", "MIG robot · Yaskawa Motoman"),
-               ("Số lượng: 01 robot", "Quantity: 1 robot"), ("Mối hàn đồng đều cho đơn lặp lại", "Consistent welds on repeat orders")),
-              (("Máy hàn TIG / MIG · JASIC", "TIG / MIG welders · JASIC"),
-               ("Số lượng: 12 máy", "Quantity: 12 units"), ("Thép, inox, nhôm", "Steel, stainless, aluminium")),
-              (("Cắt laser fiber · Bystronic DNE-1530", "Fiber laser · Bystronic DNE-1530"),
-               ("Khổ bàn: 1.500 × 3.000 mm", "Bed size: 1,500 × 3,000 mm"), ("Cắt phôi khung, tấm che", "Frame blanks and covers")),
-              (("Chấn CNC · Amada HM1003", "CNC bending · Amada HM1003"),
-               ("Số lượng: 03 máy", "Quantity: 3 units"), ("Tấm che, giá đỡ, bát liên kết", "Covers, brackets, gussets")),
+        caps_title=("Kích thước &amp; đặc điểm khung", "Frame size and features"),
+        caps=[(("Khung thép", "Steel frames"),
+               ("Kích thước tới 2,5 × 1,2 × 1,2 m", "Up to 2.5 × 1.2 × 1.2 m"), ("Hoàn thiện bề mặt tại nhà máy", "Finishing capability at our factory")),
+              (("Khung nhôm, đồ gá", "Aluminum frames, fixtures"),
+               ("Kích thước tới 1,5 × 0,8 × 1,0 m", "Up to 1.5 × 0.8 × 1.0 m"), ("Hoàn thiện bề mặt tại nhà máy", "Finishing capability at our factory")),
+              (("Khung inox", "Stainless steel frames"),
+               ("Kích thước tới 2,0 × 1,0 × 1,5 m", "Up to 2.0 × 1.0 × 1.5 m")),
               (("Vật liệu", "Materials"),
-               ("Thép hộp, thép hình, thép tấm", "Steel tube, structural steel, plate"), ("Inox, nhôm định hình", "Stainless, aluminium profile")),
-              (("Hoàn thiện", "Finishing"),
-               ("Sơn tĩnh điện, sơn ướt", "Powder coating, liquid painting"), ("Kích thước khung: theo bản vẽ", "Frame size: to drawing"))],
+               ("Thép hộp, thép hình, thép tấm", "Steel tube, structural steel, plate"), ("Inox, nhôm định hình", "Stainless, aluminium profile"))],
         gallery=[["svc-frame.jpg", "cap-2.jpg", "prj-auto.jpg", "cap-4.jpg", "svcp-frame.jpg"],
                  ["svd-laser-cut.jpg", "cap-1.jpg", "svd-drilling.jpg", "cap-3.jpg", "svd-operator.jpg"]]),
     "svc-surface": dict(
         banner=("svcp-surface.jpg", "50% 60%"),
-        cards=[(("Sơn tĩnh điện", "Powder coating"), "svc-surface.jpg"),
-               (("Sơn ướt", "Spray painting"), "prj-cabinet.jpg"),
-               (("Anode, anode cứng", "Anodizing, hard anodizing"), "svd-prd-2.jpg"),
-               (("Alodine, chromate", "Alodine, chromate coating"), "svd-prd-4.jpg"),
-               (("In lụa", "Silk screen printing"), "svd-prd-5.jpg"),
-               (("Tiền xử lý bề mặt", "Surface pre-treatment"), "cap-3.jpg")],
+        cards=[(("Sơn ướt", "Spray Painting"), "svd-s-spray.jpg"),
+               (("Sơn tĩnh điện", "Powder Coating"), "svd-m-painting.jpg"),
+               (("Anode &amp; anode cứng", "Anodizing &amp; Hard Anodizing"), "svd-m-anodizing.jpg"),
+               (("Chromate", "Chromate Conversion"), "svd-s-chromate.jpg"),
+               (("In lụa", "Silk Screen Printing"), "svd-s-silk.jpg"),
+               (("Phun cát", "Sandblasting"), "svd-s-sandblast.jpg")],
         caps=[(("Dây chuyền sơn tĩnh điện", "Powder coating line"),
                ("Thép: 3.500 × 1.500 × 1.500 mm", "Steel: 3,500 × 1,500 × 1,500 mm"), ("Nhôm: 2.500 × 1.000 × 1.500 mm", "Aluminium: 2,500 × 1,000 × 1,500 mm")),
               (("Anode, 5 – 22 µm", "Anodizing, 5 to 22 µm"),
@@ -781,9 +778,10 @@ def make_service(s):
 
         def cap(c, side):
             return (f'<li class="svd-cap svd-cap--{side}"><h3 class="svd-cap__title">{L(c[0])}</h3>'
-                    f'<p>{L(c[1])}</p><p>{L(c[2])}</p></li>')
-        caps_l = "".join(cap(c, "l") for c in d["caps"][:3])
-        caps_r = "".join(cap(c, "r") for c in d["caps"][3:])
+                    + "".join(f'<p>{L(x)}</p>' for x in c[1:]) + '</li>')
+        half = (len(d["caps"]) + 1) // 2
+        caps_l = "".join(cap(c, "l") for c in d["caps"][:half])
+        caps_r = "".join(cap(c, "r") for c in d["caps"][half:])
         main = f'''<section class="svd-banner" aria-hidden="true"><img src="{img_h(bimg)}" alt="" style="object-position:{bpos}"></section>
 <section class="svd-intro">
   <h1 class="svd-intro__title">{s["name"]}</h1>
@@ -794,7 +792,7 @@ def make_service(s):
   <ul class="svd-cards">{cards}</ul>
 </section>
 <section class="svd-sec svd-sec--white">
-  {h(t("Năng lực máy &amp; dung sai", "Machine Capacities and Tolerances"))}
+  {h(L(d.get("caps_title", ("Năng lực máy &amp; dung sai", "Machine Capacities and Tolerances"))))}
   <div class="svd-caps">
     <ul class="svd-caps__col">{caps_l}</ul>
     <div class="svd-caps__img"><img src="{img_h("svd-cube.svg")}" alt="" width="306" height="312" loading="lazy"></div>

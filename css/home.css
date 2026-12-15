@@ -1100,7 +1100,7 @@ body:has(.hd.is-compact) .mnav { top: 64px; }
 .svd-card__title { font: 600 20px/32px var(--f-body); color: var(--h-ink); margin: 0; padding: 32px; }
 
 .svd-caps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.svd-caps__col { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px; }
+.svd-caps__col { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px; justify-content: center; }
 .svd-cap { display: flex; flex-direction: column; padding: 12px 24px; border-left: 4px solid #f45201; background: linear-gradient(90deg, #f6e7df, #fff); }
 .svd-cap--r { border-left: 0; border-right: 4px solid #f45201; background: linear-gradient(90deg, #fff, #f6e7df); text-align: right; }
 .svd-cap__title { font: 600 20px/32px var(--f-body); color: var(--h-ink); margin: 0 0 8px; }
