@@ -3,7 +3,7 @@
    Design tokens lấy từ Figma "SMC TECH Ai" (frame 1920px)
    ========================================================= */
 :root {
-  --orange: #f58320;        /* brand/orange */
+  --orange: #f45201;        /* brand/orange */
   --orange-cta: #f06826;    /* brand/orange-cta */
   --white: #ffffff;
 
@@ -300,7 +300,7 @@ a:hover .link-arrow span, .link-arrow:hover span { transform: translateX(3px); }
   font-weight: 800; font-size: 16px;
 }
 .step.is-active .step__num { background: var(--orange); color: var(--white); }
-.step__line { flex: 1; height: 2px; background: rgba(245,131,32,.35); }
+.step__line { flex: 1; height: 2px; background: rgba(244,82,1,.35); }
 .step h3 { font-weight: 800; font-size: 20px; }
 .step p { font-size: 15px; line-height: 24px; color: var(--ink-600); }
 
@@ -805,7 +805,7 @@ a:hover .link-arrow span, .link-arrow:hover span { transform: translateX(3px); }
 
 /* ---------- About ---------- */
 .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
-.timeline__item { position: relative; padding-top: 32px; border-top: 2px solid rgba(245,131,32,.35); }
+.timeline__item { position: relative; padding-top: 32px; border-top: 2px solid rgba(244,82,1,.35); }
 .timeline__item::before { content: ""; position: absolute; top: -9px; left: 0; width: 16px; height: 16px; border-radius: 999px; background: var(--orange); }
 .timeline__year { display: block; margin-bottom: 10px; font-weight: 800; font-size: 28px; color: var(--orange); }
 .timeline__item p { font-size: 16px; line-height: 26px; color: var(--ink-600); }

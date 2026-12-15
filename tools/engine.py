@@ -55,8 +55,13 @@ def u_other(key):
     return rel() + ROUTES[key][1 if LANG == "vi" else 0]
 
 
+def _svgv(folder, name):
+    """SVG đổi màu nhưng giữ tên file: thêm ?v=<hash> để trình duyệt tải lại."""
+    return f"?v={asset_v(folder + name)}" if name.endswith(".svg") else ""
+
+
 def img(name):
-    return rel() + "assets/img/" + name
+    return rel() + "assets/img/" + name + _svgv("assets/img/", name)
 
 
 def esc(s):
@@ -266,7 +271,7 @@ def rfq_form_short():
 
 def img_h(name):
     """Ảnh/icon của bộ thiết kế mới (assets/home)."""
-    return rel() + "assets/home/" + name
+    return rel() + "assets/home/" + name + _svgv("assets/home/", name)
 
 
 def ic_arrow(color="white", size="md"):
@@ -448,6 +453,7 @@ HOME_ONLY = True
 OPEN_KEYS = {"home", "rfq-thanks", "services", "svc-sheet", "svc-frame", "svc-surface"}  # đã mở nhóm Dịch vụ
 
 
+@__import__("functools").lru_cache(maxsize=None)
 def asset_v(path):
     """Mã phiên bản theo nội dung file, để trình duyệt tải lại CSS/JS khi có thay đổi."""
     import hashlib, os
