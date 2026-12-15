@@ -264,6 +264,20 @@
     all('.h2-equip li', function (el) { mark(el, 'left'); });
     all('.h2-faq__item', function (el) { mark(el, 'up'); });
 
+    // Trang Dịch vụ (danh sách + chi tiết v3)
+    all('.svp-hero__content > *, .svd-intro > *, .svp-list__title', function (el) { mark(el, 'up'); });
+    all('.svp-card', function (c) {
+      var rev = c.classList.contains('svp-card--rev');
+      mark(c.querySelector('.svp-card__img'), rev ? 'right' : 'left');
+      c.querySelectorAll('.svp-card__text > *, .svp-card__body > a').forEach(function (el) { mark(el, rev ? 'left' : 'right'); });
+    });
+    all('.svd-h', function (el) { mark(el, 'left'); });
+    all('.svd-cards > li', function (el, i) { mark(el, i % 3 === 0 ? 'left' : i % 3 === 2 ? 'right' : 'up'); });
+    all('.svd-cap--l', function (el) { mark(el, 'left'); });
+    all('.svd-cap--r', function (el) { mark(el, 'right'); });
+    all('.svd-caps__img', function (el) { mark(el, 'zoom'); });
+    all('.svd-gal__viewport, .svd-gal__nav', function (el) { mark(el, 'up'); });
+
     var targets = document.querySelectorAll('[data-rv]');
     if (!targets.length) return;
     root.classList.add('rv-on');
@@ -316,6 +330,21 @@
         proxies.get(p).push(el);
       } else io.observe(el);
     });
+    // Cuộn nhảy (neo, kéo thanh cuộn) vượt qua phần tử: hiện luôn những gì đã nằm phía trên màn hình
+    var sweepT = null;
+    window.addEventListener('scroll', function () {
+      if (sweepT) return;
+      sweepT = setTimeout(function () {
+        sweepT = null;
+        document.querySelectorAll('[data-rv]:not(.is-in)').forEach(function (el) {
+          var box = /^wipe/.test(el.getAttribute('data-rv')) ? el.parentElement : el;
+          if (box.getBoundingClientRect().bottom < 0) {
+            el.classList.add('is-in', 'rv-done');
+            io.unobserve(el);
+          }
+        });
+      }, 200);
+    }, { passive: true });
   })();
 
   /* Ghi nhớ ngôn ngữ đã chọn (trang gốc dùng để chuyển hướng) */
