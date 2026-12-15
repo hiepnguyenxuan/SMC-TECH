@@ -299,7 +299,7 @@ def header(active):
         item("home", t("Trang chủ", "Home")),
         item("about", t("Giới thiệu", "About")),
         item("services", t("Dịch vụ", "Services"), "svc"),
-        item("industries", t("Ngành phục vụ", "Industries"), "ind"),
+        item("industries", t("Ngành dịch vụ", "Industries"), "ind"),
         item("capability", t("Năng lực thiết bị &amp; QC", "Equipment &amp; QC")),
         item("projects", t("Dự án &amp; Thư viện", "Projects &amp; Gallery")),
         item("downloads", t("Tài liệu tải về", "Downloads")),
@@ -412,7 +412,7 @@ def footer():
         <div class="ft__cols">
           <nav class="ft__col" aria-label="{t("Danh mục", "Quick links")}"><p class="ft__title">{t("Danh mục", "Quick links")}</p>{cat}</nav>
           <nav class="ft__col" aria-label="{t("Dịch vụ", "Services")}"><p class="ft__title">{t("Dịch vụ", "Services")}</p>{svc}</nav>
-          <nav class="ft__col" aria-label="{t("Ngành phục vụ", "Industries")}"><p class="ft__title">{t("Ngành phục vụ", "Industries")}</p>{ind}</nav>
+          <nav class="ft__col" aria-label="{t("Ngành dịch vụ", "Industries")}"><p class="ft__title">{t("Ngành dịch vụ", "Industries")}</p>{ind}</nav>
         </div>
       </div>
     </div>

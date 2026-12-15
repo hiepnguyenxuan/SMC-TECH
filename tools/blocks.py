@@ -124,7 +124,7 @@ def ind_tile(key):
 
 def industries_section(keys, eyebrow=None, title=None, gray=False):
     return f'''<section class="h2-sec{" h2-sec--gray" if gray else ""}">
-  {head(eyebrow or t("NGÀNH PHỤC VỤ", "INDUSTRIES"), title or t("Phục vụ các ngành", "Industries served"), None,
+  {head(eyebrow or t("NGÀNH DỊCH VỤ", "INDUSTRIES"), title or t("Phục vụ các ngành", "Industries served"), None,
         more(t("Xem tất cả ngành", "View all industries"), u("industries")))}
   <div class="h2-grid3">{"".join(ind_tile(k) for k in keys)}</div>
 </section>'''

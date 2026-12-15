@@ -1,4 +1,4 @@
-"""Trang chủ, Giới thiệu (1.x), Dịch vụ (2.x), Ngành phục vụ (3.x)."""
+"""Trang chủ, Giới thiệu (1.x), Dịch vụ (2.x), Ngành dịch vụ (3.x)."""
 import engine as E
 from engine import (t, L, u, img, esc, btn, link_arrow, heading, section_head, section, page_hero,
                     subnav, cta_band, tags, badges, note, check_list, spec_table, feature_grid, steps,
@@ -266,7 +266,7 @@ def home():
       </span>
     </a>''' for i in INDUSTRIES)
     industries = f'''<section class="h2-sec" id="nganh">
-  {head(t("NGÀNH PHỤC VỤ", "INDUSTRIES"), t("Đối tác của nhà sản xuất thiết bị<br>công nghiệp", "Partner to industrial equipment makers"), None,
+  {head(t("NGÀNH DỊCH VỤ", "INDUSTRIES"), t("Đối tác của nhà sản xuất thiết bị<br>công nghiệp", "Partner to industrial equipment makers"), None,
         more(t("Xem tất cả ngành", "View all industries"), u("industries")))}
   <div class="h2-grid3">{ind_cards}</div>
 </section>'''
@@ -555,7 +555,7 @@ def clients():
                          ("02", t("Mẫu thử đến hàng loạt", "Prototype to volume"), t("Hỗ trợ từ mẫu thử, chạy thử đến đơn hàng lặp lại.", "From prototypes and pilot runs to repeat orders.")),
                          ("03", t("Đối tác OEM dài hạn", "Long-term OEM partner"), t("Kế hoạch sản xuất ổn định, lưu kho theo nhu cầu.", "Stable production planning and stock held to demand.")),
                      ]), "section--gray")
-    inds = section(section_head(t("NGÀNH PHỤC VỤ", "INDUSTRIES"), t("Lĩnh vực khách hàng của chúng tôi", "Where our customers work"), None,
+    inds = section(section_head(t("NGÀNH DỊCH VỤ", "INDUSTRIES"), t("Lĩnh vực khách hàng của chúng tôi", "Where our customers work"), None,
                                 btn(t("Xem tất cả ngành", "All industries"), u("industries"), "outline-light"))
                    + '<div class="grid-3">' + "".join(industry_tile(i) for i in INDUSTRIES) + "</div>")
     body = hero + about_subnav("clients") + logos + models + inds + cta_band()
@@ -704,10 +704,10 @@ for _s in SERVICES:
 
 @route("industries", "vi/nganh/", "en/industries/")
 def industries():
-    hero = page_hero(t("NGÀNH PHỤC VỤ", "INDUSTRIES"), t("Đối tác của nhà sản xuất thiết bị công nghiệp", "Trusted partner to industrial equipment makers"),
+    hero = page_hero(t("NGÀNH DỊCH VỤ", "INDUSTRIES"), t("Đối tác của nhà sản xuất thiết bị công nghiệp", "Trusted partner to industrial equipment makers"),
                      t("Hiểu yêu cầu riêng của từng ngành giúp SMCTech gia công đúng ngay từ lần đầu.",
                        "Understanding each industry's needs helps SMCTech get it right first time."),
-                     [(t("Ngành phục vụ", "Industries"), None)])
+                     [(t("Ngành dịch vụ", "Industries"), None)])
     tiles = section('<div class="grid-3">' + "".join(industry_tile(i) for i in INDUSTRIES) + "</div>")
     common = section(heading(t("CAM KẾT CHUNG", "OUR COMMITMENT"), t("Điều mọi ngành đều cần", "What every industry needs"))
                      + feature_grid([
@@ -716,7 +716,7 @@ def industries():
                          ("03", t("Hỗ trợ kỹ thuật", "Engineering support"), t("Góp ý DFM để tối ưu chi phí.", "DFM feedback to optimise cost.")),
                      ]), "section--gray")
     body = hero + tiles + common + cta_band()
-    return page(t("Ngành phục vụ", "Industries"),
+    return page(t("Ngành dịch vụ", "Industries"),
                 t("SMCTech phục vụ ngành thiết bị bán dẫn, tự động hóa và điện – điện tử.",
                   "SMCTech serves semiconductor equipment, automation and electrical industries."), "industries", body)
 
@@ -724,8 +724,8 @@ def industries():
 def make_industry(i):
     def render():
         name = L(i["name"])
-        hero = page_hero(t("NGÀNH PHỤC VỤ", "INDUSTRY"), name, L(i["desc"]),
-                         [(t("Ngành phục vụ", "Industries"), "industries"), (name, None)], i["img"],
+        hero = page_hero(t("NGÀNH DỊCH VỤ", "INDUSTRY"), name, L(i["desc"]),
+                         [(t("Ngành dịch vụ", "Industries"), "industries"), (name, None)], i["img"],
                          btn(t("Gửi bản vẽ nhận báo giá", "Send a drawing for a quote"), u("rfq")))
         overview = f'''<section class="section"><div class="container layout-aside">
   <div class="layout-aside__main">
