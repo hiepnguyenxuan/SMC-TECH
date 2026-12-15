@@ -652,12 +652,12 @@ def services():
 SVD = {
     "svc-sheet": dict(
         banner=("svcp-sheet.jpg", "50% 65%"),
-        cards=[(("Cắt laser fiber", "Fiber laser cutting"), "svd-laser-cut.jpg"),
-               (("Máy chấn CNC", "Press brake machine"), "svd-operator.jpg"),
-               (("Máy đột CNC", "Turret punch press machine"), "svd-perforating.jpg"),
-               (("Hàn laser fiber", "Fiber laser welding machine"), "cap-2.jpg"),
-               (("Sơn tĩnh điện, sơn ướt", "Powder coating, Spray painting"), "svc-surface.jpg"),
-               (("Anode, Alodine", "Anodizing, Alodine coating"), "svd-prd-2.jpg")],
+        cards=[(("Máy cắt laser fiber", "Fiber laser cutting machine"), ("svd-m-laser.jpg", "contain")),
+               (("Máy chấn CNC", "Press brake machine"), ("svd-m-brake.jpg", "contain")),
+               (("Máy đột CNC", "Turret punch press machine"), "svd-m-punch.jpg"),
+               (("Máy hàn laser fiber", "Fiber laser welding machine"), "svd-m-welding.jpg"),
+               (("Sơn tĩnh điện, sơn ướt", "Powder coating, Spray painting"), "svd-m-painting.jpg"),
+               (("Anode, Alodine", "Anodizing, Alodine coating"), "svd-m-anodizing.jpg")],
         caps=[(("Cắt laser fiber · Bystronic DNE-1530", "Fiber laser · Bystronic DNE-1530"),
                ("Khổ bàn: 1.500 × 3.000 mm", "Bed size: 1,500 × 3,000 mm"), ("Thép, inox, nhôm", "Steel, stainless, aluminium")),
               (("Đột CNC · Amada VIPROS 255", "CNC punching · Amada VIPROS 255"),
@@ -675,12 +675,12 @@ SVD = {
                  ["svc-sheet.jpg", "cap-1.jpg", "cap-3.jpg", "prj-cabinet.jpg", "cap-4.jpg"]]),
     "svc-frame": dict(
         banner=("svcp-frame.jpg", "50% 7%"),
-        cards=[(("Hàn TIG / MIG", "TIG / MIG welding"), "cap-2.jpg"),
-               (("Robot hàn Yaskawa", "Yaskawa welding robot"), "prj-auto.jpg"),
-               (("Gia công cơ sau hàn", "Post-weld machining"), "cap-4.jpg"),
-               (("Cắt laser fiber", "Fiber laser cutting"), "cap-1.jpg"),
-               (("Cắt phôi, cưa định hình", "Profile cutting &amp; sawing"), "svcp-frame.jpg"),
-               (("Sơn hoàn thiện &amp; lắp ráp", "Finishing &amp; assembly"), "svc-frame.jpg")],
+        cards=[(("Khung máy &amp; chi tiết nhôm", "Aluminum machine frames and parts"), ("svd-f-alu.jpg", "contain")),
+               (("Khung inox / thép hợp kim", "Stainless steel / alloy steel frames"), "svd-f-steel.jpg"),
+               (("Phun cát, đánh bóng, xước hairline", "Sandblasting, polishing, hairline finishing"), "svd-f-finish.jpg"),
+               (("Anode, Alodine", "Anodizing, Alodine coating"), "svd-f-anodizing.jpg"),
+               (("Sơn tĩnh điện, sơn ướt", "Powder coating, spray painting"), "svd-m-painting.jpg"),
+               (("Máy hàn laser, MIG", "Laser, MIG welding machines"), "svd-f-welding.jpg")],
         caps=[(("Robot hàn MIG · Yaskawa Motoman", "MIG robot · Yaskawa Motoman"),
                ("Số lượng: 01 robot", "Quantity: 1 robot"), ("Mối hàn đồng đều cho đơn lặp lại", "Consistent welds on repeat orders")),
               (("Máy hàn TIG / MIG · JASIC", "TIG / MIG welders · JASIC"),
@@ -772,8 +772,12 @@ def make_service(s):
 
         def h(label):
             return f'<h2 class="svd-h">{label}</h2>'
-        cards = "".join(f'<li class="svd-card"><div class="svd-card__img"><img src="{img_h(im)}" alt="" loading="lazy"></div>'
-                        f'<h3 class="svd-card__title">{L(ti)}</h3></li>' for ti, im in d["cards"])
+        def card(ti, im):
+            im, fit = im if isinstance(im, tuple) else (im, "")
+            cls = " svd-card__img--contain" if fit == "contain" else ""
+            return (f'<li class="svd-card"><div class="svd-card__img{cls}"><img src="{img_h(im)}" alt="{esc(L(ti))}" loading="lazy"></div>'
+                    f'<h3 class="svd-card__title">{L(ti)}</h3></li>')
+        cards = "".join(card(ti, im) for ti, im in d["cards"])
 
         def cap(c, side):
             return (f'<li class="svd-cap svd-cap--{side}"><h3 class="svd-cap__title">{L(c[0])}</h3>'
