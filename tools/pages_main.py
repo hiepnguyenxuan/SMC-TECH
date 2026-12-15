@@ -727,7 +727,8 @@ def svd_gallery(pages, name):
             alt = esc(f'{name} – {t("ảnh", "image")} {n}')
             items.append(f'<button type="button" class="svd-gal__item{" svd-gal__item--big" if k == 0 else ""}" data-lb="{img_h(im)}" '
                          f'aria-label="{t("Xem ảnh lớn", "View larger")}: {alt}"><img src="{img_h(im)}" alt="{alt}" loading="lazy" style="object-position:{pos}">{zoom}</button>')
-        html_pages.append(f'<div class="svd-gal__page" role="group" aria-label="{pi + 1} / {len(pages)}"{"" if pi == 0 else " inert"}>'
+        mid = " svd-gal__page--mid" if pi % 3 == 1 else ""   # slide 2: ảnh lớn nằm giữa cho đổi nhịp
+        html_pages.append(f'<div class="svd-gal__page{mid}" role="group" aria-label="{pi + 1} / {len(pages)}"{"" if pi == 0 else " inert"}>'
                           f'{items[0]}<div class="svd-gal__grid">{"".join(items[1:])}</div></div>')
     dots = "".join(f'<span class="svd-gal__dot{" is-on" if i == 0 else ""}"></span>' for i in range(len(pages)))
     chev = lambda c: f'<img src="{img_h("ic-chevron-" + c + ".svg")}" alt="" width="8" height="14">'
