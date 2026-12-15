@@ -777,7 +777,7 @@ def make_service(s):
   {h(t("Năng lực máy &amp; dung sai", "Machine Capacities and Tolerances"))}
   <div class="svd-caps">
     <ul class="svd-caps__col">{caps_l}</ul>
-    <div class="svd-caps__img"><img src="{img_h("svd-cube.png")}" alt="" width="306" height="312" loading="lazy"></div>
+    <div class="svd-caps__img"><img src="{img_h("svd-cube.svg")}" alt="" width="306" height="312" loading="lazy"></div>
     <ul class="svd-caps__col">{caps_r}</ul>
   </div>
 </section>
