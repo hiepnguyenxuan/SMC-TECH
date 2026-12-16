@@ -701,7 +701,7 @@ SVD = {
                (("Chromate", "Chromate Conversion"), "svd-s-chromate.jpg"),
                (("In lụa", "Silk Screen Printing"), "svd-s-silk.jpg"),
                (("Phun cát", "Sandblasting"), "svd-s-sandblast.jpg")],
-        caps_title=("System capacity and product dimensions", "System capacity and product dimensions"),
+        caps_title=("Năng lực hệ thống và kích thước sản phẩm", "System capacity and product dimensions"),
         caps=[(("Khối lượng sản phẩm", "Product weight"), ("Tới khoảng 500 kg", "Up to approximately 500 kg")),
               (("Độ dày lớp anode", "Anodizing thickness"), ("5 – 22 µm", "5 to 22 µm")),
               (("Độ dày lớp anode cứng", "Hard anodizing thickness"), ("25 – 40 µm", "25 to 40 µm")),
