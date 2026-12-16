@@ -372,7 +372,7 @@ MAPS_EMBED = "https://maps.google.com/maps?q=Khu+c%C3%B4ng+nghi%E1%BB%87p+B%C3%A
 
 def footer():
     from content_data import SERVICES, INDUSTRIES
-    svc = "".join(f'<a href="{u(s["key"])}">{s["name"]}</a>' for s in SERVICES)
+    svc = f'<a href="{u("services")}">{t("Danh sách dịch vụ", "All services")}</a>' + "".join(f'<a href="{u(s["key"])}">{s["name"]}</a>' for s in SERVICES)
     ind = "".join(f'<a href="{u(i["key"])}">{L(i["name"])}</a>' for i in INDUSTRIES)
     cat = "".join(f'<a href="{u(k)}">{lb}</a>' for k, lb in [
         ("about", t("Giới thiệu", "About")), ("projects", t("Dự án & Thư viện", "Projects & Library")),
