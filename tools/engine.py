@@ -316,7 +316,7 @@ def header(active):
         lis = "".join(f'<li class="mnav__item"><a href="{u(k)}" class="mnav__link">{lb}</a></li>' for k, lb in links)
         return f'<ul class="mnav__list mnav__panel" data-panel-id="{pid}">{lis}</ul>'
 
-    panels = (panel("svc", [(s["key"], s["name"]) for s in SERVICES])
+    panels = (panel("svc", [("services", t("Danh sách dịch vụ", "All services"))] + [(s["key"], s["name"]) for s in SERVICES])
               + panel("ind", [(i["key"], L(i["name"])) for i in INDUSTRIES]))
     a = ARTICLES[1]
     feat = (f'<div class="mnav__feat">'
