@@ -199,7 +199,7 @@ def home():
 </section>'''
 
     # ---- 3. Services
-    svc_img = {"svc-sheet": "svc-sheet.jpg", "svc-frame": "svc-frame.jpg", "svc-surface": "svc-surface.jpg"}
+    svc_img = {"svc-sheet": "home-svc-sheet.jpg", "svc-frame": "home-svc-frame.jpg", "svc-surface": "home-svc-surface.jpg"}
     svc_desc = {
         "svc-sheet": t("Gia công kim loại tấm: Cắt laser fiber, đột CNC, chấn và ép PEM cho chi tiết tấm, vỏ máy, tủ điện.", "Fiber laser cutting, CNC punching, bending and PEM insertion for sheet parts, machine covers and electrical cabinets."),
         "svc-frame": t("Chế tạo khung máy: Khung máy, giá đỡ và kết cấu hàn cho thiết bị tự động hóa và bán dẫn.", "Machine frames, stands and welded structures for automation and semiconductor equipment."),
