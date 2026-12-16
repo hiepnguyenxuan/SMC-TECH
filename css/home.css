@@ -655,7 +655,7 @@ body:has(.mnav.is-open) .fab { opacity: 0; pointer-events: none; }
 }
 
 /* ================= ÁNH SÁNG LƯỚT QUA NÚT =================
-   Hover: vệt sáng chéo chạy qua mọi nút. Nút cam: tự lóe sáng định kỳ.
+   Chỉ khi hover: vệt sáng chéo chạy qua nút (không tự chạy). Màu đậm khi hover giữ nguyên.
    Chỉ animate transform (GPU) nên nhẹ, không giật. */
 .hbtn, .btn { position: relative; overflow: hidden; isolation: isolate; }
 .hbtn::after, .btn::after {
@@ -668,12 +668,6 @@ body:has(.mnav.is-open) .fab { opacity: 0; pointer-events: none; }
 }
 .hbtn:hover::after, .btn:hover::after, .hbtn:focus-visible::after, .btn:focus-visible::after {
   transition: transform .75s cubic-bezier(.3,.7,.2,1); transform: translateX(260%) skewX(-18deg);
-}
-.hbtn--orange::after, .hbtn--cta::after, .btn--primary::after { animation: btnShine 4.5s ease-in-out 1.5s infinite; }
-.hbtn--orange:hover::after, .hbtn--cta:hover::after, .btn--primary:hover::after { animation: btnShine .8s cubic-bezier(.3,.7,.2,1) 1; }
-@keyframes btnShine {
-  0% { transform: translateX(-180%) skewX(-18deg); }
-  22%, 100% { transform: translateX(260%) skewX(-18deg); }
 }
 .hbtn > *, .btn > * { position: relative; z-index: 2; }
 @media (prefers-reduced-motion: reduce) {
