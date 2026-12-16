@@ -690,8 +690,9 @@ SVD = {
                ("Kích thước tới 2,0 × 1,0 × 1,5 m", "Up to 2.0 × 1.0 × 1.5 m")),
               (("Vật liệu", "Materials"),
                ("Thép hộp, thép hình, thép tấm", "Steel tube, structural steel, plate"), ("Inox, nhôm định hình", "Stainless, aluminium profile"))],
-        gallery=[["svc-frame.jpg", "cap-2.jpg", "prj-auto.jpg", "cap-4.jpg", "svcp-frame.jpg"],
-                 ["svd-laser-cut.jpg", "cap-1.jpg", "svd-drilling.jpg", "cap-3.jpg", "svd-operator.jpg"]]),
+        # ảnh mục Product Gallery trên smctech.vn/machine-frame-manufacturing (svd-fp-1..6)
+        gallery=[["svd-fp-1.jpg", "svd-fp-2.jpg", "svd-fp-3.jpg", "svd-fp-4.jpg", "svd-fp-5.jpg"],
+                 ["svd-fp-6.jpg", "cap-2.jpg", "prj-auto.jpg", "cap-4.jpg", "svcp-frame.jpg"]]),
     "svc-surface": dict(
         banner=("svcp-surface.jpg", "50% 60%"),
         cards=[(("Sơn ướt", "Spray Painting"), "svd-s-spray.jpg"),
