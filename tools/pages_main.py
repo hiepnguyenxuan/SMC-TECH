@@ -709,8 +709,9 @@ SVD = {
               (("Năng lực sơn tĩnh điện", "Powder coating capacity"), ("Tới 1.000 tấn", "Up to 1,000 tons")),
               (("Sơn tĩnh điện", "Powder coating"), ("Cho thép và nhôm", "For steel and aluminum")),
               (("In lụa", "Silk screen printing"), ("Trên cả bề mặt phẳng và cong", "On both flat and curved surfaces"))],
-        gallery=[["svc-surface.jpg", "prj-cabinet.jpg", "svd-prd-5.jpg", "svd-prd-2.jpg", "svd-prd-4.jpg"],
-                 ["svd-prd-1.jpg", "svd-prd-3.jpg", "cap-3.jpg", "svd-perforating.jpg", "svc-sheet.jpg"]]),
+        # ảnh mục Product trên smctech.vn/surface-treatment (svd-sp-1..6)
+        gallery=[["svd-sp-6.jpg", ("svd-sp-1.jpg", "50% 35%"), ("svd-sp-2.jpg", "50% 40%"), ("svd-sp-3.jpg", "50% 45%"), "svd-sp-4.jpg"],
+                 ["svd-sp-5.jpg", "svd-prd-5.jpg", "svd-prd-2.jpg", "svd-prd-4.jpg", "svd-prd-1.jpg"]]),
 }
 
 
